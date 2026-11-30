@@ -251,5 +251,5 @@ Demande de Youri : ajouter Divided (« fais tout comme tu veux ») et Maison Sil
 - Les deux projets sont aussi dans le Parcours (`projetsAcademiques` de `profil.ts`), avec un lien « Voir le projet ». Ils ne sont pas sur le CV du 26/10/2026.
 - Les projets académiques se lisent maintenant par leur slug (`projets.ts`, `[entreprise].astro`), plus par leur position.
 - Le même jour : quatre fichiers avaient disparu du dossier (CV publié, portrait détouré, favicon.ico, apple-touch-icon.png). Remis depuis git. `node_modules` manquait aussi : réinstallé avec `npm ci`. `sources/CV_Youri_Karamyan.pdf` est absent de `sources/` (non versionné) : à remettre par Youri.
-- Pas encore envoyé sur GitHub ni en ligne : à valider par Youri.
+- En ligne le 30/11/2026 (accord de Youri) : commit 4e5f8fa envoyé sur GitHub, publié par Vercel. Vérifié : /projets/divided/, /projets/maison-sillage/, leurs images de partage et le CV répondent 200.
 

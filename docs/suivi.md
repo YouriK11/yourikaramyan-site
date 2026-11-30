@@ -242,3 +242,14 @@ Youri : « Le site est un portfolio professionnel. Il ne recopie pas le CV : il 
 - **27/10/2026** : la phrase « Relevé du 25 octobre 2026, sauf les abonnés TikTok (17 octobre 2026). » est retirée (Youri), de la page de l'application et de /col-macarthur. La ligne de l'accueil « Vues TikTok relevées le 25 octobre 2026, abonnés TikTok le 17 octobre 2026. » reste.
 - **27/10/2026** : la ligne de l'accueil « Vues TikTok relevées le 25 octobre 2026, abonnés TikTok le 17 octobre 2026. » est aussi retirée (Youri). Plus aucune date de relevé affichée sur le site ; les dates restent notées ici.
 - **27/10/2026** : section « Mes résultats » retirée de l'accueil (Youri : « ça sert à rien »). `Resultats.astro` supprimé. Les chiffres restent sur les pages projets et sur /col-macarthur.
+
+## Ajout de Divided et Maison Sillage (30/11/2026)
+
+Demande de Youri : ajouter Divided (« fais tout comme tu veux ») et Maison Sillage (« débrouille-toi »).
+- **Divided** : application web de partage de dépenses (type Tricount), faite seul par Youri pour le cours de Flux de données à la HEPL (bases de données, gestion électronique des documents, sécurité web, PHP, SQL), mars-juin 2026. En ligne : https://divided.hepl-e-business.be/. Les fonctions décrites sur la page viennent du code public de l'app (index.html, app.js) : Vue 3, API `api/backend.php` en JSON, sessions, message d'inscription générique, suppression réservée au créateur du groupe, tickets de caisse en image ou PDF. Captures : la vraie interface, remplie de données de démonstration dans le navigateur seulement (aucun compte, aucun envoi au serveur). Originaux dans `captures/divided/`.
+- **Maison Sillage** : marque fictive de la formation IA de novembre 2026. Visuels repris du dossier du projet : monogramme, accueils du site V1 et V2, quatre photos Higgsfield, étiquette, image du teaser. Exclus : le visage de Luca (accord nécessaire), le moodboard Unsplash, les portraits de Hugo et Léa, le storyboard. Chiffres affichés, tirés des fichiers du projet : 5 personas, 5 produits, 2 versions du site, teaser de 41 s.
+- Les deux projets sont aussi dans le Parcours (`projetsAcademiques` de `profil.ts`), avec un lien « Voir le projet ». Ils ne sont pas sur le CV du 26/10/2026.
+- Les projets académiques se lisent maintenant par leur slug (`projets.ts`, `[entreprise].astro`), plus par leur position.
+- Le même jour : quatre fichiers avaient disparu du dossier (CV publié, portrait détouré, favicon.ico, apple-touch-icon.png). Remis depuis git. `node_modules` manquait aussi : réinstallé avec `npm ci`. `sources/CV_Youri_Karamyan.pdf` est absent de `sources/` (non versionné) : à remettre par Youri.
+- Pas encore envoyé sur GitHub ni en ligne : à valider par Youri.
+

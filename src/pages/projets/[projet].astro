@@ -9,6 +9,7 @@ import Entete from '../../components/Entete.astro';
 import PiedDePage from '../../components/PiedDePage.astro';
 import Chiffres from '../../components/Chiffres.astro';
 import Eventail from '../../components/Eventail.astro';
+import Flux from '../../components/Flux.astro';
 import Telephone from '../../components/Telephone.astro';
 import { PROJETS, lienProjet } from '../../data/projets';
 import { typo } from '../../data/typographie';
@@ -26,7 +27,7 @@ const { projet, suivant } = Astro.props;
 const logo = projet.visuels?.find((v) => v.logo);
 const captures = projet.visuels?.filter((v) => v.telephone) ?? [];
 const images = projet.visuels?.filter((v) => !v.telephone && !v.logo) ?? [];
-const aDesVisuels = projet.eventail || captures.length > 0 || images.length > 0;
+const aDesVisuels = projet.eventail || projet.flux || captures.length > 0 || images.length > 0;
 ---
 
 <Base
@@ -142,8 +143,13 @@ const aDesVisuels = projet.eventail || captures.length > 0 || images.length > 0;
                 <Eventail />
               </div>
             )}
+            {projet.flux && (
+              <div class="visuels__flux">
+                <Flux />
+              </div>
+            )}
             {captures.length > 0 && (
-              <div class="visuels__telephones">
+              <div class:list={['visuels__telephones', { 'visuels__telephones--trois': captures.length === 3 }]}>
                 {captures.map((c) => (
                   <Telephone
                     src={c.src}
@@ -156,7 +162,7 @@ const aDesVisuels = projet.eventail || captures.length > 0 || images.length > 0;
               </div>
             )}
             {images.length > 0 && (
-              <div class="visuels__images">
+              <div class:list={['visuels__images', { 'visuels__images--mosaique': images.length > 2 }]}>
                 {images.map((v) => (
                   <figure class="visuel">
                     <Picture
@@ -376,6 +382,10 @@ const aDesVisuels = projet.eventail || captures.length > 0 || images.length > 0;
     margin-top: clamp(3rem, 2rem + 3vw, 5rem);
   }
 
+  .visuels__flux {
+    margin-top: 2.5rem;
+  }
+
   .visuels__images {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -385,6 +395,25 @@ const aDesVisuels = projet.eventail || captures.length > 0 || images.length > 0;
 
   .visuel {
     margin: 0;
+  }
+
+  /* Many images of mixed formats (Maison Sillage): a mosaic in columns, each image whole */
+  .visuels__images--mosaique {
+    display: block;
+    columns: 2;
+    column-gap: 1rem;
+  }
+
+  .visuels__images--mosaique .visuel {
+    margin-bottom: 1.25rem;
+    break-inside: avoid;
+  }
+
+  @media (min-width: 64em) {
+    .visuels__images--mosaique {
+      columns: 3;
+      column-gap: 1.5rem;
+    }
   }
 
   .visuel__image {
@@ -514,6 +543,11 @@ const aDesVisuels = projet.eventail || captures.length > 0 || images.length > 0;
 
     .visuels__telephones {
       grid-template-columns: repeat(2, minmax(0, 21rem));
+    }
+
+    /* Three screens of one app: side by side, a little narrower */
+    .visuels__telephones--trois {
+      grid-template-columns: repeat(3, minmax(0, 17rem));
     }
   }
 

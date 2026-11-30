@@ -1,0 +1,198 @@
+---
+// Divided's data flow, drawn in HTML: the interface, the PHP server and the SQL database, with what travels between
+// them. Facts read in the app's own code (index.html, app.js, api/backend.php actions) on 30/11/2026.
+// Static on purpose: the site keeps only two animated moments.
+const etapes = [
+  {
+    couche: 'Interface',
+    titre: 'Vue 3',
+    points: ['Accueil et connexion', 'Groupes et soldes', 'Ajout d’une dépense'],
+  },
+  {
+    couche: 'Serveur',
+    titre: 'API en PHP',
+    points: ['Session de l’utilisateur', 'Contrôle de chaque action', 'Envoi des tickets de caisse'],
+  },
+  {
+    couche: 'Base de données',
+    titre: 'SQL',
+    points: ['Utilisateurs et groupes', 'Dépenses et parts de chacun', 'Tickets liés aux dépenses'],
+  },
+];
+const liens = ['Requêtes en JSON', 'Requêtes SQL'];
+---
+
+<figure class="flux">
+  <ol class="flux__chaine" role="list">
+    {
+      etapes.map((e, i) => (
+        <>
+          <li class="flux__bloc">
+            <p class="flux__couche">{e.couche}</p>
+            <p class="flux__titre">{e.titre}</p>
+            <ul class="flux__points" role="list">
+              {e.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </li>
+          {i < liens.length && (
+            <li class="flux__lien" aria-hidden="true">
+              <span class="flux__fleche" />
+              <span class="flux__etiquette">{liens[i]}</span>
+            </li>
+          )}
+        </>
+      ))
+    }
+  </ol>
+  <figcaption class="flux__legende">
+    Le trajet des données dans Divided : l’interface envoie chaque action au serveur, qui lit et écrit dans la base.
+  </figcaption>
+</figure>
+
+<style>
+  .flux {
+    margin: 0;
+  }
+
+  .flux__chaine {
+    display: grid;
+    justify-items: stretch;
+  }
+
+  .flux__bloc {
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-top: 3px solid var(--abricot);
+    border-radius: var(--rayon);
+    background: var(--nuit-clair);
+  }
+
+  .flux__couche {
+    color: var(--abricot);
+    font-family: var(--police-titre);
+    font-size: var(--texte-s);
+    font-weight: 720;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .flux__titre {
+    margin-top: 0.25rem;
+    font-family: var(--police-titre);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 760;
+    font-stretch: 90%;
+    line-height: 1.1;
+  }
+
+  .flux__points {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 1rem;
+    color: var(--brume-sur-nuit);
+  }
+
+  .flux__points li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  /* Small apricot square, as the CV's bullets */
+  .flux__points li::before {
+    content: '';
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 1px;
+    background: var(--abricot);
+  }
+
+  /* Link between two blocks: a vertical arrow on phones, horizontal on wide screens */
+  .flux__lien {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 0 0.875rem 1.5rem;
+  }
+
+  .flux__fleche {
+    position: relative;
+    width: 2px;
+    height: 2.5rem;
+    background: var(--abricot);
+  }
+
+  .flux__fleche::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-right: 2px solid var(--abricot);
+    border-bottom: 2px solid var(--abricot);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  .flux__etiquette {
+    color: var(--brume-sur-nuit);
+    font-size: var(--texte-s);
+    font-weight: 600;
+  }
+
+  .flux__legende {
+    max-width: 60ch;
+    margin-top: 1.25rem;
+    color: var(--brume-sur-nuit);
+    font-size: var(--texte-s);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 64em) {
+    .flux__chaine {
+      grid-template-columns: minmax(0, 1fr) 8rem minmax(0, 1fr) 8rem minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .flux__bloc {
+      height: 100%;
+    }
+
+    .flux__lien {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 0.5rem;
+      padding: 0 0.75rem;
+      text-align: center;
+    }
+
+    .flux__fleche {
+      order: 2;
+      width: 100%;
+      height: 2px;
+    }
+
+    .flux__fleche::after {
+      top: 50%;
+      right: -1px;
+      bottom: auto;
+      left: auto;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+  }
+
+  @media print {
+    .flux__bloc {
+      background: none;
+    }
+
+    .flux__couche {
+      color: #000;
+    }
+  }
+</style>

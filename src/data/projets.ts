@@ -1,4 +1,4 @@
-// The four project pages (/projets/<slug>/), in display order, and their card on the home page.
+// The six project pages (/projets/<slug>/), in display order, and their card on the home page.
 // Youri, 26/10/2026: the site is a professional portfolio. It shows what he did, what he achieved and with which
 // tools. Titles and dates come from the CV (sources/CV_Youri_Karamyan.pdf); figures only from the validated list in
 // docs/suivi.md (Youri's answers of 27/10/2026 included). Nothing is made up: what is missing is listed in
@@ -11,6 +11,18 @@ import statsTiktok from '../assets/monarc/tiktok-stats.jpg';
 import logoBoutique from '../assets/projets/boutique-logo.jpg';
 import gobeletsGobeat from '../assets/projets/gobeat-gobelets.jpg';
 import enseigneGobeat from '../assets/projets/gobeat-enseigne.jpg';
+import dividedGroupe from '../assets/divided/groupe.png';
+import dividedDepenses from '../assets/divided/depenses.png';
+import dividedNouvelleDepense from '../assets/divided/nouvelle-depense.png';
+import sillageLogo from '../assets/sillage/logo.png';
+import sillageUnique from '../assets/sillage/l-unique.png';
+import sillageCarnet from '../assets/sillage/le-carnet.png';
+import sillageBoite from '../assets/sillage/la-boite.png';
+import sillageCercle from '../assets/sillage/le-cercle.png';
+import sillageEtiquette from '../assets/sillage/etiquette.png';
+import sillageSiteV1 from '../assets/sillage/site-v1.webp';
+import sillageSiteV2 from '../assets/sillage/site-v2.webp';
+import sillageTeaser from '../assets/sillage/teaser.webp';
 import { PROFIL } from './profil';
 
 export interface Chiffre {
@@ -60,12 +72,17 @@ export interface Projet {
   outils: string[];
   /** The mobile app's fan of three screens (src/components/Eventail.astro). */
   eventail?: boolean;
+  /** Divided's data-flow diagram (src/components/Flux.astro). */
+  flux?: boolean;
   visuels?: Image[];
   boutons?: { texte: string; href: string }[];
 }
 
 const [application, boutique, freelance] = PROFIL.experiences;
-const [, yep] = PROFIL.projetsAcademiques;
+const academique = (slug: string) => PROFIL.projetsAcademiques.find((p) => p.projet === slug)!;
+const sillage = academique('maison-sillage');
+const divided = academique('divided');
+const yep = academique('young-enterprise-project');
 
 /** The mobile app's validated figures (docs/suivi.md), shared by its page, "Mes résultats" and the company pages. */
 export const CHIFFRES_APPLICATION = {
@@ -179,6 +196,213 @@ export const PROJETS: Projet[] = [
       { texte: "Voir MonArc sur l'App Store", href: PROFIL.monarc.appStore },
       { texte: 'Voir MonArc sur Google Play', href: PROFIL.monarc.googlePlay },
     ],
+  },
+  {
+    // Youri, 30/11/2026: a fictional brand made during a three-day AI course in November 2026. Facts from the
+    // project's files (OneDrive\Bureau\03 - Business\Maison Sillage): brief v1.2, golden circle, value propositions,
+    // graphic charter, Higgsfield README, site and site-v2, teaser (41.5 s), presentation (14 slides, 15 min).
+    // Left out on purpose: Luca's face (his agreement is needed), the Unsplash moodboard, the portraits of Hugo and Léa.
+    slug: sillage.projet,
+    titre: sillage.titre,
+    periode: `${sillage.lieu}, novembre ${sillage.periode}`,
+    role: "J'ai créé une marque fictive de parfums, de la stratégie aux contenus.",
+    resultat: 'Une marque complète : stratégie, identité, site et teaser vidéo.',
+    description:
+      "Maison Sillage, projet de Youri Karamyan : une marque fictive de parfums créés à partir d'un souvenir, avec sa stratégie, son identité visuelle, son site et son teaser vidéo.",
+    carte: { image: sillageUnique, cadrage: '50% 55%' },
+    contexte: [
+      "En novembre 2026, j'ai suivi une formation de trois jours à l'intelligence artificielle.",
+      "Pour cette formation, j'ai créé Maison Sillage, une marque fictive.",
+      "Maison Sillage vend en ligne des parfums créés à partir d'un souvenir. Le client raconte un souvenir. Une IA le traduit en formule. Un parfumeur valide chaque formule.",
+      'Son slogan : « Chaque souvenir a son parfum. »',
+    ],
+    fait: [
+      {
+        titre: 'Poser la stratégie',
+        texte: [
+          "J'ai rédigé le brief de la marque : concept, gamme, prix et concurrence.",
+          "J'ai construit le Golden Circle de la marque et les propositions de valeur de cinq personas.",
+        ],
+      },
+      {
+        titre: "Créer l'identité visuelle",
+        texte: [
+          "J'ai défini la charte graphique : logo, couleurs, typographies, étiquettes et packaging.",
+          'Chaque étiquette raconte le souvenir : son titre, le lieu, la date et la composition du parfum.',
+        ],
+      },
+      {
+        titre: 'Produire les photos de produit',
+        texte: [
+          "J'ai généré cinq photos réalistes des produits avec Higgsfield.",
+          'Elles partent du flacon, des étiquettes et de la boîte dessinés pour la marque.',
+        ],
+      },
+      {
+        titre: 'Construire le site',
+        texte: [
+          "J'ai créé un site vitrine d'une page, avec une animation du spray.",
+          'Une deuxième version ouvre sur un flacon en 3D. À chaque tour, un nouveau souvenir apparaît.',
+        ],
+      },
+      {
+        titre: 'Préparer la campagne',
+        texte: [
+          "J'ai réalisé un teaser vidéo de 41 secondes, avec son propre design sonore.",
+          "J'ai préparé le moodboard et le storyboard du film de promotion.",
+        ],
+      },
+      {
+        titre: 'Présenter le projet',
+        texte: ["J'ai préparé une présentation animée de 15 minutes, en 14 diapositives."],
+      },
+    ],
+    accompli: {
+      chiffres: [
+        { valeur: 5, libelle: 'personas analysés' },
+        { valeur: 5, libelle: 'produits dans la gamme' },
+        { valeur: 2, libelle: 'versions du site' },
+        { valeur: 41, suffixe: ' s', lecture: '41 secondes', libelle: 'de teaser vidéo, son compris' },
+      ],
+      textes: ['Une marque fictive complète, créée pour une formation.'],
+    },
+    outils: ['Claude Code', 'ChatGPT', 'Gemini', 'Higgsfield', 'three.js'],
+    visuels: [
+      {
+        src: sillageLogo,
+        alt: "Monogramme MS de Maison Sillage, à l'encre.",
+        legende: 'Le monogramme de la marque',
+        logo: true,
+      },
+      {
+        src: sillageSiteV1,
+        alt: 'Accueil du site vitrine : « Chaque souvenir a son parfum. », un flacon sous une arche, sur fond ambré.',
+        legende: "L'accueil du site vitrine",
+      },
+      {
+        src: sillageSiteV2,
+        alt: 'Accueil de la deuxième version du site : un flacon devant un coucher de soleil sur la mer, souvenir de Nazaré.',
+        legende: 'La deuxième version : le souvenir naît autour du flacon',
+      },
+      {
+        src: sillageUnique,
+        alt: "Flacon L'Unique posé sur du lin, avec une figue et du bois flotté.",
+        legende: "L'Unique, photo de produit",
+      },
+      {
+        src: sillageCarnet,
+        alt: 'Le Carnet : un étui et trois fioles, Lumière, Fidèle et Profonde.',
+        legende: 'Le Carnet, trois versions du même souvenir',
+      },
+      {
+        src: sillageBoite,
+        alt: 'La boîte ouverte comme un livre : le récit du souvenir à gauche, le flacon à droite.',
+        legende: 'La boîte, ouverte comme un livre',
+      },
+      {
+        src: sillageCercle,
+        alt: "Cinq flacons du Cercle, chacun au prénom d'une personne, sur une carte routière.",
+        legende: 'Le Cercle : un souvenir partagé à cinq',
+      },
+      {
+        src: sillageEtiquette,
+        alt: 'Étiquette « Nazaré, 18 août 2019 » : lieu, date, récit et composition du parfum.',
+        legende: "L'étiquette, qui raconte le souvenir",
+      },
+      {
+        src: sillageTeaser,
+        alt: 'Image du teaser vidéo : un flacon vaporise une brume dorée sur fond noir.',
+        legende: 'Le teaser vidéo',
+      },
+    ],
+  },
+  {
+    // Youri, 30/11/2026: made alone for the "Flux de données" course (databases, electronic document management, web
+    // security, PHP, SQL), March to June 2026. Features read in the app's own code (index.html, app.js) the same day.
+    // The three screens are the real interface, filled with demonstration data in the browser only (no account).
+    slug: divided.projet,
+    titre: divided.titre,
+    periode: `${divided.lieu}, mars-juin ${divided.periode}`,
+    role: "J'ai conçu et développé seul l'application, de la base de données à l'interface.",
+    resultat: 'Une application web complète, en ligne.',
+    description:
+      'Divided, projet de Youri Karamyan à la HEPL : une application web de partage de dépenses entre amis, développée seul en PHP, SQL et Vue 3 pour le cours de Flux de données.',
+    carte: { image: dividedGroupe, cadrage: '50% 34%' },
+    contexte: [
+      "Pour le cours de Flux de données, à la HEPL, j'ai créé Divided entre mars et juin 2026.",
+      'Le cours couvre les bases de données, la gestion électronique des documents, la sécurité web, PHP et SQL.',
+      "Divided sert à partager des dépenses entre amis, en colocation ou en voyage. Chacun indique ce qu'il a payé. L'application calcule qui doit combien à qui.",
+    ],
+    fait: [
+      {
+        titre: 'Modéliser les données',
+        texte: [
+          "J'ai conçu la base de données en SQL : utilisateurs, groupes, membres et dépenses.",
+          'Chaque dépense garde son payeur, ses participants et la part due par chacun.',
+        ],
+      },
+      {
+        titre: 'Écrire le serveur en PHP',
+        texte: [
+          "Le serveur répond à chaque action de l'interface en JSON : connexion, groupes, membres et dépenses.",
+          "Une session garde l'utilisateur connecté.",
+        ],
+      },
+      {
+        titre: "Sécuriser l'application",
+        texte: [
+          "À l'inscription, le message reste le même pour un nom d'utilisateur libre ou déjà pris. Il ne révèle aucun compte existant.",
+          "Seul le créateur d'un groupe peut le supprimer.",
+        ],
+      },
+      {
+        titre: 'Gérer les documents',
+        texte: [
+          'Chaque dépense peut recevoir son ticket de caisse, en image ou en PDF.',
+          'Le fichier est envoyé au serveur et reste lié à sa dépense.',
+        ],
+      },
+      {
+        titre: "Construire l'interface",
+        texte: [
+          "J'ai construit l'interface avec Vue 3. Elle échange avec le serveur sans recharger la page.",
+          "Les soldes de chaque membre s'affichent en vert ou en rouge.",
+        ],
+      },
+      {
+        titre: 'Mettre en ligne',
+        texte: ["L'application est en ligne et accessible à tous."],
+      },
+    ],
+    accompli: {
+      textes: [
+        'Une application web complète, conçue et développée seul.',
+        "Tout le trajet des données : la base, le serveur, la sécurité et l'interface.",
+      ],
+    },
+    flux: true,
+    outils: ['PHP', 'SQL', 'Vue 3', 'JavaScript', 'HTML', 'CSS'],
+    visuels: [
+      {
+        src: dividedGroupe,
+        alt: "Écran d'un groupe « Week-end à Barcelone » : quatre membres et leur solde, en vert ou en rouge.",
+        legende: 'Les membres et leurs soldes',
+        telephone: { camera: false },
+      },
+      {
+        src: dividedDepenses,
+        alt: 'Liste des dépenses du groupe : payeur, date, part de chaque participant et tickets de caisse joints.',
+        legende: 'Les dépenses et leurs tickets',
+        telephone: { camera: false },
+      },
+      {
+        src: dividedNouvelleDepense,
+        alt: "Formulaire d'ajout d'une dépense : description, montant, payeur et participants.",
+        legende: "L'ajout d'une dépense",
+        telephone: { camera: false },
+      },
+    ],
+    boutons: [{ texte: 'Voir Divided en ligne', href: 'https://divided.hepl-e-business.be/' }],
   },
   {
     slug: boutique.projet,

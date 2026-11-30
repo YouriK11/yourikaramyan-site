@@ -85,6 +85,28 @@ export const PROFIL = {
   ],
 
   projetsAcademiques: [
+    // Divided and Maison Sillage are not on the CV of 26/10/2026: added at Youri's request on 30/11/2026.
+    // Their timeline lines only link to their pages, so their points are not shown.
+    {
+      titre: 'Maison Sillage',
+      projet: 'maison-sillage',
+      lieu: "Formation à l'intelligence artificielle",
+      role: 'Marque fictive de parfums créés à partir d’un souvenir',
+      periode: '2026',
+      debut: 2026,
+      fin: 2026,
+      points: [],
+    },
+    {
+      titre: 'Divided',
+      projet: 'divided',
+      lieu: 'HEPL',
+      role: 'Application web de partage de dépenses, cours de Flux de données',
+      periode: '2026',
+      debut: 2026,
+      fin: 2026,
+      points: [],
+    },
     {
       titre: 'Ressourcerie du Pays de Liège',
       projet: 'ressourcerie-du-pays-de-liege',

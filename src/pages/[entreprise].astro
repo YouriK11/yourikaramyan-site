@@ -44,7 +44,9 @@ const chiffres = [
 
 // The CV at a glance: the most relevant lines, from src/data/profil.ts, ongoing first, then by end year.
 const [application, boutique, freelance] = PROFIL.experiences;
-const [ressourcerie, yep] = PROFIL.projetsAcademiques;
+const academique = (slug: string) => PROFIL.projetsAcademiques.find((p) => p.projet === slug)!;
+const ressourcerie = academique('ressourcerie-du-pays-de-liege');
+const yep = academique('young-enterprise-project');
 const cv = [
   { titre: PROFIL.formation[0].titre, lieu: PROFIL.formation[0].lieu, periode: PROFIL.formation[0].periode },
   { titre: application.titre, lieu: '', periode: application.periode },

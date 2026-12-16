@@ -11,8 +11,6 @@ export const PROFIL = {
     prenom: 'Youri',
     nom: 'Karamyan',
     titre: 'Étudiant en 3e bachelier E-Business, HEPL',
-    // The CV says "Stage en marketing digital, de janvier à mai 2027." The site says it in the first person.
-    recherche: 'Je cherche un stage en marketing digital, de janvier à mai 2027.',
     age: '22 ans',
     mobilite: 'Permis B et véhicule',
     lieu: 'Vivegnis, Liège',
@@ -22,8 +20,8 @@ export const PROFIL = {
     email: 'yourikaramyan@gmail.com',
     telephone: `+32${NBSP}472${NBSP}65${NBSP}04${NBSP}03`,
     telephoneLien: 'tel:+32472650403',
-    linkedin: 'https://www.linkedin.com/in/youri-karamyan/',
-    linkedinAffiche: 'linkedin.com/in/youri-karamyan',
+    linkedin: 'https://www.linkedin.com/in/youri-karamyan-4458a4249/',
+    linkedinAffiche: 'Youri Karamyan',
   },
 
   cv: {
@@ -115,7 +113,7 @@ export const PROFIL = {
       periode: '2026',
       debut: 2026,
       fin: 2026,
-      points: ["Élaboration d'un plan de communication pour l'entreprise.", "Proposition d'un nouveau site internet."],
+      points: ["Plan de communication.", "Proposition de refonte du site."],
     },
     {
       titre: 'Young Enterprise Project',
@@ -149,15 +147,7 @@ export const PROFIL = {
     { groupe: 'Outils', detail: 'Shopify, Canva, Microsoft Office, ChatGPT, Claude, Gemini' },
   ],
 
-  qualites: [
-    'Esprit entrepreneurial',
-    'Créativité',
-    'Sens commercial',
-    "Capacité d'analyse",
-    'Autonomie',
-    'Discrétion',
-    "Esprit d'équipe",
-  ],
+  qualites: ['Autonomie', 'Sens commercial', "Esprit d'équipe"],
 
   langues: [
     { langue: 'Arménien', niveau: 'langue maternelle' },

@@ -15,7 +15,7 @@ import { typo } from '../data/typographie';
 import { PORTRAIT, PORTRAIT_DETOURE } from '../data/portrait';
 
 export const getStaticPaths = (async () => {
-  const entreprises = await getCollection('entreprises');
+  const entreprises = await getCollection('entreprises', ({ id }) => id !== 'col-macarthur');
   return entreprises.map((entree) => ({ params: { entreprise: entree.id }, props: { entree } }));
 }) satisfies GetStaticPaths;
 

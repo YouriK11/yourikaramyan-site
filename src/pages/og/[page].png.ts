@@ -9,13 +9,13 @@ import sharp from 'sharp';
 import { PORTRAIT_DETOURE, FICHIER_PORTRAIT_OG } from '../../data/portrait';
 import { PROJETS } from '../../data/projets';
 
-const NUIT = '#18214F';
-const ABRICOT = '#EE9A35';
+const NUIT = '#20211F';
+const ABRICOT = '#FF7445';
 const BLANC = '#FFFFFF';
-const BRUME_SUR_NUIT = '#C3C9DF';
+const BRUME_SUR_NUIT = '#E4E1DA';
 
 export const getStaticPaths = (async () => {
-  const entreprises = await getCollection('entreprises');
+  const entreprises = await getCollection('entreprises', ({ id }) => id !== 'col-macarthur');
   return [
     { params: { page: 'accueil' }, props: { titre: null, sousTitre: null } },
     // A project: its title in apricot, then its dates
@@ -85,10 +85,9 @@ function image(titre: string | null, sousTitre: string | null): Noeud {
         div({ display: 'flex', flexShrink: 0, marginTop: 18, color: BRUME_SUR_NUIT, fontSize: 30 }, sousTitre ?? ''),
       ]
     : [
-        div({ display: 'flex', marginTop: 34, color: BLANC, fontSize: 34 }, 'Étudiant en E-Business à la HEPL (Liège)'),
-        // Two set lines: in one, "2027" ended up alone on the second line
-        div({ display: 'flex', marginTop: 12, color: BRUME_SUR_NUIT, fontSize: 30 }, 'Stage en marketing digital'),
-        div({ display: 'flex', marginTop: 4, color: BRUME_SUR_NUIT, fontSize: 30 }, 'de janvier à mai 2027'),
+        div({ display: 'flex', marginTop: 34, color: BLANC, fontSize: 34 }, 'Portfolio de projets'),
+        div({ display: 'flex', marginTop: 12, color: BRUME_SUR_NUIT, fontSize: 30 }, 'Web, applications et création visuelle'),
+        div({ display: 'flex', marginTop: 4, color: BRUME_SUR_NUIT, fontSize: 30 }, 'Liège, Belgique'),
       ];
 
   return div(

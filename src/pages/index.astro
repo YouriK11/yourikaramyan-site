@@ -4,8 +4,6 @@ import Entete from '../components/Entete.astro';
 import Accueil from '../components/Accueil.astro';
 import APropos from '../components/APropos.astro';
 import Projets from '../components/Projets.astro';
-import Parcours from '../components/Parcours.astro';
-import Competences from '../components/Competences.astro';
 import Contact from '../components/Contact.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import { PROFIL } from '../data/profil';
@@ -27,7 +25,7 @@ const personne = {
     name: 'HEPL',
     address: { '@type': 'PostalAddress', addressLocality: 'Liège', addressCountry: 'BE' },
   },
-  address: { '@type': 'PostalAddress', addressLocality: 'Vivegnis', addressRegion: 'Liège', addressCountry: 'BE' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Liège', addressRegion: 'Liège', addressCountry: 'BE' },
   email: `mailto:${PROFIL.contact.email}`,
   sameAs: [PROFIL.contact.linkedin],
   knowsLanguage: PROFIL.langues.map((l) => CODES_LANGUES[l.langue] ?? l.langue),
@@ -39,10 +37,8 @@ const personne = {
   <Entete />
   <main id="contenu">
     <Accueil />
-    <APropos />
     <Projets />
-    <Parcours />
-    <Competences />
+    <APropos />
     <Contact />
   </main>
   <PiedDePage />

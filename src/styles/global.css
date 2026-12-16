@@ -6,15 +6,15 @@
 
 :root {
   /* Colors */
-  --nuit: #18214f;
-  --nuit-clair: #263171;
-  --abricot: #ee9a35;
-  --abricot-clair: #f3ad58;
+  --nuit: #20211f;
+  --nuit-clair: #323431;
+  --abricot: #ff7445;
+  --abricot-clair: #ff966f;
   --blanc: #ffffff;
-  --brume: #eef1f8;
-  --ardoise: #5b6386; /* secondary text: 5.9:1 on white, 5.2:1 on --brume */
-  --trait: #dde2ee; /* hairlines */
-  --brume-sur-nuit: #c3c9df; /* secondary text on --nuit: 9.3:1 */
+  --brume: #f4f3ef;
+  --ardoise: #60615c; /* secondary text: 5.9:1 on white, 5.2:1 on --brume */
+  --trait: #deded8; /* hairlines */
+  --brume-sur-nuit: #dbdcd7; /* secondary text on --nuit: 9.3:1 */
 
   /* Type (the --font-* variables come from Astro's Fonts API) */
   --police-titre: var(--font-display);
@@ -28,7 +28,7 @@
 
   /* Layout */
   --gouttiere: clamp(1rem, -0.25rem + 3.2vw, 3rem);
-  --largeur: 75rem; /* about 1200 px of content on desktop */
+  --largeur: 80rem; /* about 1200 px of content on desktop */
   --section: clamp(4rem, 2.6rem + 6vw, 8rem);
   --hauteur-entete: 4rem;
   --rayon: 14px;

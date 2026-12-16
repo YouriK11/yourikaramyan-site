@@ -77,14 +77,14 @@ const aDesVisuels = projet.eventail || projet.flux || captures.length > 0 || ima
       </div>
     </section>
 
-    <section class="section recit" aria-label="Le contexte et ce que j'ai fait">
+    <section class="section recit" aria-label="Présentation du projet">
       <div class="conteneur recit__grille">
         <div>
-          <h2 class="titre-section">Le contexte</h2>
+          <h2 class="titre-section">Le projet</h2>
           {projet.contexte.map((paragraphe) => <p class="recit__texte" set:html={typo(paragraphe)} />)}
         </div>
         <div>
-          <h2 class="titre-section">Ce que j'ai fait</h2>
+          <h2 class="titre-section">Mon travail</h2>
           <ol class="etapes" role="list">
             {
               projet.fait.map((etape, i) => (
@@ -104,25 +104,16 @@ const aDesVisuels = projet.eventail || projet.flux || captures.length > 0 || ima
       </div>
     </section>
 
-    <section class="section sur-nuit accompli" aria-labelledby="titre-accompli">
-      <div class="conteneur">
-        <h2 id="titre-accompli" class="titre-section">Ce que j'ai accompli</h2>
-        {projet.accompli.chiffres && (
+    {projet.accompli && (
+      <section class="section sur-nuit accompli" aria-labelledby="titre-accompli">
+        <div class="conteneur">
+          <h2 id="titre-accompli" class="titre-section">En chiffres</h2>
           <div class="accompli__chiffres">
             <Chiffres chiffres={projet.accompli.chiffres} releve={projet.accompli.releve} />
           </div>
-        )}
-        {
-          projet.accompli.textes && (
-            <ul class="accompli__textes" role="list">
-              {projet.accompli.textes.map((t) => (
-                <li set:html={typo(t)} />
-              ))}
-            </ul>
-          )
-        }
-      </div>
-    </section>
+        </div>
+      </section>
+    )}
 
     <section class="section section--brume outils" aria-labelledby="titre-outils">
       <div class="conteneur outils__grille">
@@ -315,37 +306,6 @@ const aDesVisuels = projet.eventail || projet.flux || captures.length > 0 || ima
   /* What he achieved */
   .accompli__chiffres {
     margin-top: 2.5rem;
-  }
-
-  .accompli__textes {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 52ch;
-    margin-top: 2rem;
-  }
-
-  .accompli__chiffres + .accompli__textes {
-    margin-top: 3rem;
-  }
-
-  .accompli__textes li {
-    position: relative;
-    padding-left: 1.25rem;
-    font-size: var(--texte-l);
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  /* Small apricot square, as the CV's bullets */
-  .accompli__textes li::before {
-    content: '';
-    position: absolute;
-    top: 0.62em;
-    left: 0;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    border-radius: 1px;
-    background: var(--abricot);
   }
 
   /* Tools: one label each */

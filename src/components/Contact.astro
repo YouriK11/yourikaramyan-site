@@ -1,7 +1,6 @@
 ---
-// Contact: e-mail with a one-click copy button, phone, LinkedIn, CV.
+// Contact: e-mail with a one-click copy button, phone and LinkedIn.
 import { PROFIL } from '../data/profil';
-import IconeTelechargement from './IconeTelechargement.astro';
 import { typo } from '../data/typographie';
 
 interface Props {
@@ -18,7 +17,7 @@ const lienEmail = objet ? `mailto:${email}?subject=${encodeURIComponent(objet)}`
   <div class="conteneur contact__grille">
     <div class="contact__intro">
       <h2 id="titre-contact" class="titre-section">Contact</h2>
-      <p class="contact__chapo" set:html={typo(`${PROFIL.identite.recherche} Écrivez-moi ou appelez-moi.`)} />
+      <p class="contact__chapo" set:html={typo("Vous avez un projet en tête ? Écrivez-moi pour en discuter.")} />
     </div>
 
     <div class="contact__moyens">
@@ -51,17 +50,12 @@ const lienEmail = objet ? `mailto:${email}?subject=${encodeURIComponent(objet)}`
         <div>
           <dt>Lieu</dt>
           <dd>
-            {PROFIL.identite.lieu}
-            <span class="contact__precision">{PROFIL.identite.age}</span>
-            <span class="contact__precision">{PROFIL.identite.mobilite}</span>
+            Liège, Belgique
           </dd>
         </div>
       </dl>
 
-      <a class="bouton bouton--contour contact__cv" href={PROFIL.cv.fichier} download={PROFIL.cv.nomTelechargement}>
-        <IconeTelechargement />
-        Télécharger mon CV
-      </a>
+
     </div>
   </div>
 </section>
@@ -159,12 +153,7 @@ const lienEmail = objet ? `mailto:${email}?subject=${encodeURIComponent(objet)}`
     font-weight: 600;
   }
 
-  .contact__precision {
-    display: block;
-    color: var(--brume-sur-nuit);
-    font-size: var(--texte-s);
-    font-weight: 400;
-  }
+
 
   .contact__liste a {
     display: inline-block;
@@ -176,9 +165,7 @@ const lienEmail = objet ? `mailto:${email}?subject=${encodeURIComponent(objet)}`
     text-underline-offset: 0.22em;
   }
 
-  .contact__cv {
-    margin-top: 1.5rem;
-  }
+
 
   @media (min-width: 64em) {
     /* The address as large as its column allows (it is about 11.1em wide): up to about 60 px */

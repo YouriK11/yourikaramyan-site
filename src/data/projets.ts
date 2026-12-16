@@ -68,7 +68,7 @@ export interface Projet {
   contexte: string[];
   fait: Etape[];
   /** releve: when the figures were read, shown right under them (Youri, 27/10/2026). */
-  accompli: { chiffres?: Chiffre[]; releve?: string; textes?: string[] };
+  accompli?: { chiffres: Chiffre[]; releve?: string };
   outils: string[];
   /** The mobile app's fan of three screens (src/components/Eventail.astro). */
   eventail?: boolean;
@@ -106,9 +106,9 @@ export const VENTES_BOUTIQUE = { valeur: 21000, prefixe: '+', suffixe: ' €', l
 export const PROJETS: Projet[] = [
   {
     slug: application.projet,
-    titre: application.titre,
+    titre: 'MonArc',
     periode: application.periode,
-    role: "J'ai conçu le produit et piloté son développement.",
+    role: 'J’ai conçu une appli pour suivre ses habitudes.',
     resultat: 'Plus de 1 000 inscrits en 3 semaines.',
     description:
       "Projet d'application mobile de Youri Karamyan : MonArc, une application de suivi d'habitudes lancée le 1er octobre 2026, avec plus de 1 000 inscrits en 3 semaines.",
@@ -116,52 +116,25 @@ export const PROJETS: Projet[] = [
     // Mechanics as described on the App Store listing (checked 19/10/2026); dates, users and tools: Youri, 27/10/2026.
     // No number of habits or grades: neither is validated.
     contexte: [
-      "MonArc est une application de suivi d'habitudes. Elle est sortie le 1er octobre 2026 sur l'App Store et en version web, puis sur Google Play.",
-      "Chaque participant choisit ses habitudes et leur rythme. Chaque jour, il valide ce qu'il a fait. Une preuve photo lui rapporte tous les points. Un classement le compare aux autres participants.",
+      'Chaque jour, on peut ajouter une photo pour prouver qu’on a tenu son engagement. Elle rapporte tous les points du jour et compte pour le classement de la semaine.',
     ],
     fait: [
       {
-        titre: 'Concevoir le produit',
+        titre: 'Développement',
         texte: [
-          "J'ai piloté la conception et le développement de l'application avec Claude Code.",
-          "L'application combine la preuve photo, un classement hebdomadaire, des grades et des arcs privés.",
+          'Avec Claude Code, j’ai développé MonArc et configuré Supabase pour la connexion par e-mail et le stockage des photos.',
         ],
       },
       {
-        titre: 'Construire la base technique',
+        titre: 'Lancement',
         texte: [
-          "Sur Supabase, j'ai mis en place la base de données, la connexion par code reçu par e-mail et le stockage des photos.",
-          "J'ai défini les règles d'accès aux données et la modération : signalements, blocages et retrait de preuves.",
+          'Le 1er octobre 2026, j’ai lancé MonArc sur le web et sur iPhone. Après un test avec environ 150 personnes, la version Android est sortie le 21 octobre.',
         ],
       },
       {
-        titre: 'Préparer le lancement',
+        titre: 'TikTok et e-mail',
         texte: [
-          "Avant le lancement, j'ai constitué sur Brevo une liste d'attente de plus de 1 700 inscrits.",
-          "J'ai authentifié le domaine getmonarcapp.com pour l'envoi des e-mails.",
-        ],
-      },
-      {
-        titre: "Lancer l'application",
-        texte: [
-          "MonArc est sortie le 1er octobre 2026 sur l'App Store et en version web.",
-          'Environ 540 personnes se sont inscrites le jour même.',
-          'Sur Google Play, un test fermé a réuni environ 150 testeurs dès début octobre.',
-          "L'application y est disponible pour tous depuis le 21 octobre 2026.",
-        ],
-      },
-      {
-        titre: 'Animer la communauté chaque jour',
-        texte: [
-          'Je publie une vidéo TikTok par jour, construite à partir des preuves photo des utilisateurs.',
-          'Sur Instagram, je partage régulièrement les preuves du jour.',
-        ],
-      },
-      {
-        titre: 'Fidéliser par e-mail',
-        texte: [
-          "Sur Brevo, j'envoie l'annonce du lancement, les bilans de la semaine et des relances aux inscrits inactifs.",
-          'Les listes de destinataires sont tirées de la base de données.',
+          'Je monte une vidéo par jour à partir des photos des participants. Avec Brevo, j’envoie un bilan hebdomadaire et je relance les inscrits inactifs.',
         ],
       },
     ],
@@ -169,7 +142,7 @@ export const PROJETS: Projet[] = [
       chiffres: [
         { ...CHIFFRES_APPLICATION.lancement, libelle: 'inscrits le jour du lancement' },
         { ...CHIFFRES_APPLICATION.inscrits, libelle: 'inscrits en 3 semaines' },
-        { ...CHIFFRES_APPLICATION.actifs, libelle: 'personnes environ, actives chaque semaine' },
+        { ...CHIFFRES_APPLICATION.actifs, libelle: 'utilisateurs actifs par semaine environ' },
         { ...CHIFFRES_APPLICATION.attente, libelle: "inscrits sur la liste d'attente avant le lancement" },
         { ...CHIFFRES_APPLICATION.vues, libelle: 'de vues sur TikTok' },
         { ...CHIFFRES_APPLICATION.abonnes, libelle: 'abonnés sur TikTok' },
@@ -205,56 +178,32 @@ export const PROJETS: Projet[] = [
     slug: sillage.projet,
     titre: sillage.titre,
     periode: `${sillage.lieu}, novembre ${sillage.periode}`,
-    role: "J'ai créé une marque fictive de parfums, de la stratégie aux contenus.",
-    resultat: 'Une marque complète : stratégie, identité, site et teaser vidéo.',
+    role: 'Une marque fictive de parfums inspirés de souvenirs.',
+    resultat: 'Deux versions du site et un teaser de 41 secondes.',
     description:
       "Maison Sillage, projet de Youri Karamyan : une marque fictive de parfums créés à partir d'un souvenir, avec sa stratégie, son identité visuelle, son site et son teaser vidéo.",
     carte: { image: sillageUnique, cadrage: '50% 55%' },
     contexte: [
-      "En novembre 2026, j'ai suivi une formation de trois jours à l'intelligence artificielle.",
-      "Pour cette formation, j'ai créé Maison Sillage, une marque fictive.",
-      "Maison Sillage vend en ligne des parfums créés à partir d'un souvenir. Le client raconte un souvenir. Une IA le traduit en formule. Un parfumeur valide chaque formule.",
-      'Son slogan : « Chaque souvenir a son parfum. »',
+      'Pendant une formation de trois jours, j’ai imaginé un service de parfumerie sur mesure. Une IA propose une formule à partir du récit du client, puis un parfumeur la valide.',
     ],
     fait: [
       {
-        titre: 'Poser la stratégie',
+        titre: 'Du souvenir au flacon',
         texte: [
-          "J'ai rédigé le brief de la marque : concept, gamme, prix et concurrence.",
-          "J'ai construit le Golden Circle de la marque et les propositions de valeur de cinq personas.",
+          'Sur chaque étiquette, j’ai repris la date et le lieu du souvenir. J’ai généré les photos avec Higgsfield à partir des dessins du flacon et de son emballage.',
         ],
       },
       {
-        titre: "Créer l'identité visuelle",
+        titre: 'Deux versions du site',
         texte: [
-          "J'ai défini la charte graphique : logo, couleurs, typographies, étiquettes et packaging.",
-          'Chaque étiquette raconte le souvenir : son titre, le lieu, la date et la composition du parfum.',
+          'Dans la première, le flacon vaporise une brume. Dans la seconde, il tourne en 3D et dévoile un souvenir à chaque tour.',
         ],
       },
       {
-        titre: 'Produire les photos de produit',
+        titre: 'Vidéo',
         texte: [
-          "J'ai généré cinq photos réalistes des produits avec Higgsfield.",
-          'Elles partent du flacon, des étiquettes et de la boîte dessinés pour la marque.',
+          'J’ai réalisé le teaser et créé sa bande-son.',
         ],
-      },
-      {
-        titre: 'Construire le site',
-        texte: [
-          "J'ai créé un site vitrine d'une page, avec une animation du spray.",
-          'Une deuxième version ouvre sur un flacon en 3D. À chaque tour, un nouveau souvenir apparaît.',
-        ],
-      },
-      {
-        titre: 'Préparer la campagne',
-        texte: [
-          "J'ai réalisé un teaser vidéo de 41 secondes, avec son propre design sonore.",
-          "J'ai préparé le moodboard et le storyboard du film de promotion.",
-        ],
-      },
-      {
-        titre: 'Présenter le projet',
-        texte: ["J'ai préparé une présentation animée de 15 minutes, en 14 diapositives."],
       },
     ],
     accompli: {
@@ -262,9 +211,8 @@ export const PROJETS: Projet[] = [
         { valeur: 5, libelle: 'personas analysés' },
         { valeur: 5, libelle: 'produits dans la gamme' },
         { valeur: 2, libelle: 'versions du site' },
-        { valeur: 41, suffixe: ' s', lecture: '41 secondes', libelle: 'de teaser vidéo, son compris' },
+        { valeur: 41, suffixe: ' s', lecture: '41 secondes', libelle: 'de vidéo' },
       ],
-      textes: ['Une marque fictive complète, créée pour une formation.'],
     },
     outils: ['Claude Code', 'ChatGPT', 'Gemini', 'Higgsfield', 'three.js'],
     visuels: [
@@ -282,7 +230,7 @@ export const PROJETS: Projet[] = [
       {
         src: sillageSiteV2,
         alt: 'Accueil de la deuxième version du site : un flacon devant un coucher de soleil sur la mer, souvenir de Nazaré.',
-        legende: 'La deuxième version : le souvenir naît autour du flacon',
+        legende: 'Le flacon en 3D, version 2',
       },
       {
         src: sillageUnique,
@@ -323,63 +271,28 @@ export const PROJETS: Projet[] = [
     slug: divided.projet,
     titre: divided.titre,
     periode: `${divided.lieu}, mars-juin ${divided.periode}`,
-    role: "J'ai conçu et développé seul l'application, de la base de données à l'interface.",
-    resultat: 'Une application web complète, en ligne.',
+    role: 'Une appli pour partager les dépenses entre amis.',
+    resultat: 'J’ai développé ce projet seul en PHP et Vue 3.',
     description:
       'Divided, projet de Youri Karamyan à la HEPL : une application web de partage de dépenses entre amis, développée seul en PHP, SQL et Vue 3 pour le cours de Flux de données.',
     carte: { image: dividedGroupe, cadrage: '50% 34%' },
     contexte: [
-      "Pour le cours de Flux de données, à la HEPL, j'ai créé Divided entre mars et juin 2026.",
-      'Le cours couvre les bases de données, la gestion électronique des documents, la sécurité web, PHP et SQL.',
-      "Divided sert à partager des dépenses entre amis, en colocation ou en voyage. Chacun indique ce qu'il a payé. L'application calcule qui doit combien à qui.",
+      'En voyage ou en colocation, chacun indique ce qu’il a payé. Divided calcule qui doit combien à qui.',
     ],
     fait: [
       {
-        titre: 'Modéliser les données',
+        titre: 'Répartition des frais',
         texte: [
-          "J'ai conçu la base de données en SQL : utilisateurs, groupes, membres et dépenses.",
-          'Chaque dépense garde son payeur, ses participants et la part due par chacun.',
+          'Pour le cours de Flux de données, j’ai conçu une base SQL qui enregistre la part de chacun. On peut joindre le ticket en photo ou en PDF.',
         ],
       },
       {
-        titre: 'Écrire le serveur en PHP',
+        titre: 'Soldes',
         texte: [
-          "Le serveur répond à chaque action de l'interface en JSON : connexion, groupes, membres et dépenses.",
-          "Une session garde l'utilisateur connecté.",
+          'Quand on ajoute une dépense, l’interface Vue actualise les soldes sans recharger la page. Le serveur PHP vérifie les droits de chaque membre.',
         ],
-      },
-      {
-        titre: "Sécuriser l'application",
-        texte: [
-          "À l'inscription, le message reste le même pour un nom d'utilisateur libre ou déjà pris. Il ne révèle aucun compte existant.",
-          "Seul le créateur d'un groupe peut le supprimer.",
-        ],
-      },
-      {
-        titre: 'Gérer les documents',
-        texte: [
-          'Chaque dépense peut recevoir son ticket de caisse, en image ou en PDF.',
-          'Le fichier est envoyé au serveur et reste lié à sa dépense.',
-        ],
-      },
-      {
-        titre: "Construire l'interface",
-        texte: [
-          "J'ai construit l'interface avec Vue 3. Elle échange avec le serveur sans recharger la page.",
-          "Les soldes de chaque membre s'affichent en vert ou en rouge.",
-        ],
-      },
-      {
-        titre: 'Mettre en ligne',
-        texte: ["L'application est en ligne et accessible à tous."],
       },
     ],
-    accompli: {
-      textes: [
-        'Une application web complète, conçue et développée seul.',
-        "Tout le trajet des données : la base, le serveur, la sécurité et l'interface.",
-      ],
-    },
     flux: true,
     outils: ['PHP', 'SQL', 'Vue 3', 'JavaScript', 'HTML', 'CSS'],
     visuels: [
@@ -406,9 +319,9 @@ export const PROJETS: Projet[] = [
   },
   {
     slug: boutique.projet,
-    titre: boutique.titre,
+    titre: 'Boutique de sport',
     periode: boutique.periode,
-    role: `${boutique.structure}, ${boutique.detail}.`,
+    role: 'J’ai ouvert ma boutique en ligne sur Shopify.',
     resultat: 'Plus de 21 000 € de ventes en 6 mois.',
     description:
       "Entrepreneuriat e-commerce de Youri Karamyan : une boutique en ligne d'équipements sportifs créée sur Shopify et gérée seul, avec plus de 21 000 € de ventes en 6 mois.",
@@ -416,29 +329,24 @@ export const PROJETS: Projet[] = [
     // What the shop sold and how it found its customers: Youri, 21/10/2026. Sales and "tout seul": Youri, 27/10/2026.
     // The site, the products and the social networks come from the CV of 19/10/2026. The shop's name stays private.
     contexte: [
-      "En 2022, j'ai créé sur Shopify ma propre boutique en ligne d'équipements sportifs.",
-      "Je l'ai gérée seul, de A à Z, jusqu'en 2023.",
+      'En 2022, j’ai choisi les équipements sportifs à vendre et créé le site. J’ai géré seul la boutique jusqu’en 2023.',
     ],
     fait: [
       {
-        titre: 'Créer la boutique',
-        texte: ["J'ai créé le site et sélectionné les produits.", "J'ai animé les réseaux sociaux de la boutique."],
-      },
-      {
-        titre: 'Trouver des clients',
+        titre: 'Premiers contacts',
         texte: [
-          "J'ai développé des stratégies marketing.",
-          "J'ai trouvé mes clients grâce à des influenceurs sur Twitter et YouTube.",
+          'Des influenceurs sur Twitter et YouTube m’ont permis de trouver des clients.',
         ],
       },
       {
-        titre: 'Gérer les ventes',
-        texte: ["J'ai géré les commandes, les fournisseurs et le service client."],
+        titre: 'Commandes',
+        texte: [
+          'Je suivais les commandes auprès des fournisseurs et répondais aux clients.',
+        ],
       },
     ],
     accompli: {
       chiffres: [{ ...VENTES_BOUTIQUE, libelle: 'de ventes en 6 mois' }],
-      textes: ["Une boutique en ligne que j'ai créée et gérée seul, de A à Z."],
     },
     outils: ['Shopify'],
     visuels: [
@@ -454,23 +362,19 @@ export const PROJETS: Projet[] = [
     slug: freelance.projet,
     titre: freelance.titre,
     periode: freelance.periode,
-    role: `${freelance.structure}, ${freelance.detail}.`,
-    resultat: 'Une dizaine de clients accompagnés.',
+    role: 'Des missions en parallèle de mes études.',
+    resultat: 'Une dizaine de clients.',
     description:
       'Freelance digital de Youri Karamyan, de 2020 à 2023 : photo, vidéo, sites web, supports de communication, traduction et sous-titrage.',
     carte: { mots: ['Photo', 'Vidéo', 'Sites web', 'Traduction'] },
-    contexte: ["De 2020 à 2023, en parallèle de mes études, j'ai proposé mes services en indépendant."],
+    contexte: [
+      'Des particuliers et des entreprises me confiaient leurs photos, leurs vidéos et la création de sites web.',
+    ],
     fait: [
       {
-        titre: 'Créer des contenus et des sites',
-        texte: ["J'ai réalisé des photos, des vidéos, des sites web et des supports de communication."],
-      },
-      {
-        titre: 'Traduire et sous-titrer',
-        // One mission given by Youri on 21/10/2026.
+        titre: 'Traduction et sous-titrage',
         texte: [
-          "J'ai traduit et sous-titré des contenus en français, en anglais et en arménien.",
-          "Exemple de mission : le sous-titrage d'un cours en ligne.",
+          'Je travaillais en français, en anglais et en arménien. J’ai notamment sous-titré un cours en ligne.',
         ],
       },
     ],
@@ -481,9 +385,9 @@ export const PROJETS: Projet[] = [
   },
   {
     slug: yep.projet,
-    titre: yep.titre,
+    titre: 'Gob’Eat',
     periode: `${yep.lieu}, ${yep.periode}`,
-    role: `${yep.role}.`,
+    role: 'Directeur général d’une entreprise étudiante de gobelets en biscuit.',
     resultat: '2e place au prix professionnel des jurys.',
     description:
       "Young Enterprise Project de Youri Karamyan à la HEPL : directeur général de Gob'Eat, une entreprise étudiante de gobelets en biscuit, 2e place au prix professionnel des jurys.",
@@ -495,57 +399,25 @@ export const PROJETS: Projet[] = [
     // (p. 33-34), positioning (p. 36), networks (p. 41), survey (p. 54). The commercial launch comes from the CV.
     // No team member and no café is named, and no team photo (Youri, 21/10/2026).
     contexte: [
-      "Dans le cadre du Young Enterprise Project, à la HEPL, nous avons créé à dix l'entreprise étudiante Gob'Eat.",
-      'Notre produit : un gobelet en biscuit artisanal de 140 ml, nappé de chocolat belge. Il se mange une fois le café terminé et ne laisse aucun déchet.',
-      'Notre cœur de cible : les cafés indépendants de Liège et de sa périphérie.',
+      'À la HEPL, nous avons imaginé un gobelet qu’on peut manger après le café. Il contient 140 ml et son biscuit est nappé de chocolat belge.',
     ],
     fait: [
       {
-        titre: "Diriger l'équipe",
+        titre: 'La recette',
         texte: [
-          "J'ai dirigé l'équipe de dix étudiants en tant que directeur général.",
-          "L'équipe était organisée en pôles : produit, e-commerce, communication, artistique, opérations, finance et juridique.",
+          'Avec des pâtissiers, nous avons testé la recette plus de 15 fois. Les ingrédients revenaient à environ 0,18 € par gobelet.',
         ],
       },
       {
-        titre: 'Porter la relation commerciale',
+        titre: 'Les cafés de Liège',
         texte: [
-          "J'assurais les responsabilités commerciales de Gob'Eat, dont j'étais le point de contact.",
-          'Notre modèle : vendre aux cafés un produit qui doit séduire leurs clients.',
+          'Je dirigeais l’équipe et j’étais le contact des cafés. Les deux établissements interrogés envisageaient de payer entre 0,50 € et 2 € par gobelet.',
         ],
       },
       {
-        titre: 'Étudier le marché',
+        titre: 'La prospection',
         texte: [
-          'Nous avons mené une enquête auprès de 85 personnes.',
-          "76,5 % d'entre elles n'avaient jamais entendu parler de gobelet comestible.",
-          'Nous avons interrogé deux cafés du centre de Liège : ils seraient prêts à payer entre 0,50 € et 2 € le gobelet.',
-          "L'étude comprenait aussi l'analyse de quatre concurrents, une analyse SWOT et une analyse PESTEL.",
-        ],
-      },
-      {
-        titre: 'Construire la stratégie marketing',
-        texte: [
-          'Notre positionnement : la gourmandise et le zéro déchet.',
-          "Après les cafés indépendants, nous visions les traiteurs, les événements d'entreprise et les pâtisseries haut de gamme.",
-          "Instagram et TikTok servaient à toucher le public. LinkedIn servait à démarcher les gérants d'établissements.",
-        ],
-      },
-      {
-        titre: 'Développer le produit',
-        texte: [
-          "Nous avons essayé la recette plus de 15 fois, avec l'aide de pâtissiers professionnels.",
-          'Notre biscuit résiste 40 minutes aux liquides chauds.',
-          'Nous avons sélectionné trois fournisseurs professionnels pour les ingrédients.',
-          'Le coût matière est estimé à 0,18 € par gobelet.',
-        ],
-      },
-      {
-        titre: "Présenter et lancer Gob'Eat",
-        texte: [
-          "Nous avons présenté plus de 120 gobelets lors de l'assemblée générale de l'entreprise.",
-          'Nous avons ensuite assuré le lancement commercial du produit.',
-          "Gob'Eat a obtenu la 2e place au prix professionnel des jurys.",
+          'Nous utilisions LinkedIn pour contacter les gérants et Instagram et TikTok pour présenter le gobelet au public.',
         ],
       },
     ],

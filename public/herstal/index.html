@@ -1,0 +1,334 @@
+﻿<!doctype html>
+<html lang="fr-BE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa à Herstal | Youri Karamyan, 3D et vidéo immobilière</title>
+<style>
+@font-face{font-family:Archivo;src:url(media/archivo.woff2)}
+@font-face{font-family:Instrument;src:url(media/texte.woff2)}
+*{box-sizing:border-box}
+:root{--ink:#2b2f36;--red:#b04a2a;--line:#dededb}
+body{margin:0;color:var(--ink);font:16px/1.5 Instrument,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+button:hover,a:hover{color:var(--red)}
+:focus-visible{outline:3px solid #df7546;outline-offset:2px}
+img,video{width:100%;display:block;object-fit:cover}
+.wrap{width:min(1240px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav,.bar,.brand,.tabs,.levels,footer .wrap{display:flex;align-items:center;gap:22px}
+nav{min-height:75px;font-size:15px;font-weight:600}
+.name{margin-right:auto;font:750 21px Archivo;letter-spacing:-.8px}
+.name span,h1 span,.accent{color:var(--red)}
+.cta{background:var(--red);color:white;padding:11px 20px;border-radius:30px;font-weight:600;display:inline-block}
+.cta:hover{background:#89381e;color:white}
+summary{cursor:pointer}
+details{display:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:730 clamp(32px,3.8vw,52px)/1.07 Archivo;letter-spacing:-.047em;text-wrap:balance}
+h2{font-size:clamp(32px,3.2vw,45px);margin-bottom:26px}
+h3{font-size:23px;letter-spacing:-.025em}
+.intro{text-align:center;padding:54px 0 36px}
+.intro p,.lead{font-size:17px;color:#565b62;margin-top:14px}
+.duo,.pairs,.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.label{font:650 20px Archivo;letter-spacing:-.5px;margin:0 0 13px;display:flex;align-items:center;gap:10px}
+.label:before{content:'';background:#989da2;width:9px;height:9px;border-radius:50%}
+.accent:before{background:var(--red)}
+.window{border:1px solid #d5d6d6;border-radius:15px;overflow:hidden;box-shadow:0 9px 26px #2528330b;background:white;font-size:14px}
+.bar{background:#f2f3f4;height:42px;padding:0 15px;gap:6px;border-bottom:1px solid var(--line)}
+.bar i{background:#c3c6c8;width:9px;height:9px;border-radius:50%}
+.url{font-size:12px;background:white;border-radius:6px;color:#555b63;width:71%;text-align:center;padding:3px;margin:auto;transform:translateX(-6%)}
+.brand{height:55px;padding:0 4%;gap:8px;font:700 18px Archivo;letter-spacing:-.5px}
+.brand:after{content:'';width:19px;height:9px;border-block:1.6px solid;margin-left:auto}
+.stage{position:relative;aspect-ratio:1.92;background:#eee}
+.stage>*,.grid img,.thumb img,.pair img{height:100%;min-height:0}
+.grid{display:grid;grid-template:repeat(3,minmax(0,1fr))/68fr 32fr;gap:3px}
+.grid img:first-child{grid-row:span 3}
+.grid button,.badge,.pause,.inside{position:absolute;background:#202328de;color:white;border-radius:5px;padding:5px 10px;font-size:13px;height:auto;right:12px;bottom:12px}
+.badge{top:12px;bottom:auto;font-size:12px;padding:3px 8px;pointer-events:none}
+.pause{width:38px;height:38px;border-radius:50%;font-weight:bold;font-size:16px}
+.inside{left:15px;right:auto;bottom:15px}
+.copy{padding:22px 4%;color:#555b63}
+.copy h3{color:var(--ink);font-size:clamp(19px,1.65vw,24px)}
+.facts{font-weight:600;margin:12px 0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.docs a{border:1px solid var(--line);border-radius:5px;padding:8px 11px}
+.tabs,.levels{gap:4px;justify-content:center}
+.tabs{border-bottom:1px solid var(--line)}
+.tabs button,.levels button{padding:13px 3%;font-weight:650;border-bottom:3px solid transparent}
+[aria-selected=true],.levels [aria-pressed=true]{color:var(--red);border-color:currentColor!important}
+.thumb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:14px 4%}
+.thumb button{position:relative;aspect-ratio:1.56;overflow:hidden;border-radius:5px}
+.thumb img{position:absolute;inset:0}
+.thumb .badge{top:auto;bottom:2px;right:2px;padding:0 4px;font-size:10px}
+.thumb [aria-pressed=true]{outline:2px solid var(--red);outline-offset:2px}
+.extra{display:flex;gap:6px 16px;flex-wrap:wrap;padding:2px 4% 18px;font-weight:550}
+.extra span:before{content:'✓';color:var(--red);margin-right:5px}
+.note{font-size:14px;color:#60656c;margin:18px 0;text-align:center}
+section{padding:78px 0}
+.row{display:grid;grid-template-columns:1fr 2fr 2fr;gap:18px;border-bottom:1px solid var(--line);padding:19px 0}
+.row span:nth-child(2){color:#62666c}
+.dark{color:white;background:var(--ink)}
+.stats,.plans,.phones,.details{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.stats strong{display:block;font:650 clamp(25px,3vw,40px) Archivo;letter-spacing:-.04em}
+.levels{background:white;color:var(--ink);border-radius:9px 9px 0 0}
+.viewer,.media{position:relative}
+.viewer img{max-height:610px}
+.viewer.cut{max-width:880px;margin:auto}
+.cut img{max-height:none}
+.viewer .cta{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pin{position:absolute;transform:translate(-50%,-50%);background:var(--red);color:white;border:2px solid white;border-radius:50%;width:32px;height:32px;box-shadow:0 1px 5px #0006;font-size:20px;line-height:1}
+.pin:hover{background:var(--ink);color:white}
+.roomlist{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:14px}
+.roomlist button{text-decoration:underline;text-underline-offset:4px}
+.plans{grid-template-columns:repeat(3,1fr)}
+.plans h3,.pairs h3{margin:15px 0 8px}
+.plans button{width:100%;position:relative}
+.flight{max-width:900px;margin:38px auto 0}
+.phones{grid-template-columns:repeat(6,1fr)}
+.phones .media{border:6px solid #23262a;border-radius:26px;overflow:hidden}
+.phones video{aspect-ratio:9/16}
+figcaption{margin-top:8px;font-weight:600}
+.pairs{gap:30px}
+.pair{display:grid;grid-template-columns:1.25fr 1fr;gap:5px}
+.pair figure{min-width:0}
+.pair img{aspect-ratio:1/1.16;height:auto}
+.pair figure:first-child img{aspect-ratio:1.25/1.16}
+.pair figcaption{font-size:14px}
+.details img{aspect-ratio:3/4}
+.offer li{padding:10px 0;border-bottom:1px solid #ffffff40}
+.offer ol,.offer ul{padding-left:22px}
+footer .wrap{padding:54px 0;flex-wrap:wrap}
+footer h2{margin:0 auto 0 0}
+dialog{border:none;border-radius:12px;padding:20px;width:min(92%,780px);color:inherit}
+dialog::backdrop{background:#13161bd9}
+dialog img{max-height:65vh;object-fit:contain;margin:14px auto}
+dialog button{float:right;padding:0 6px}
+@media(max-width:1000px){
+nav>a:not(.name):not(.cta){display:none}
+details{display:block;position:relative}
+details div{position:absolute;right:0;top:36px;width:180px;background:white;padding:16px;z-index:5;box-shadow:0 7px 22px #0002}
+details a{display:block;padding:8px}
+.phones{grid-template-columns:repeat(3,1fr)}
+.duo,.pairs{gap:16px}
+.tabs button,.levels button{padding:12px 2%}
+.pairs{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+.duo,.plans,.offer{grid-template-columns:1fr;gap:32px}
+.duo{max-width:650px;margin:auto}
+.stats,.details{grid-template-columns:1fr 1fr}
+section{padding:48px 0}
+.row{grid-template-columns:1fr 1fr;gap:8px 14px}
+.row>*:first-child{grid-column:span 2}
+.row:first-child>*:first-child{display:none}
+}
+@media(max-width:560px){
+nav{gap:12px;font-size:14px;min-height:65px}
+.name{font-size:17px}
+nav .cta{padding:8px 12px}
+.intro{padding:36px 0 30px}
+.intro p{font-size:16px}
+.url{font-size:10px;width:79%;transform:none}
+.bar{padding:0 10px}
+.phones{grid-template-columns:1fr 1fr;gap:16px 10px}
+.pin{width:22px;height:22px;font-size:15px}
+.levels,.tabs{font-size:14px}
+.viewer:not(.cut) img{height:320px}
+.stats{font-size:14px}
+.pair figcaption{font-size:12px}
+.stage{aspect-ratio:1.65}
+}
+</style>
+<header><nav class="wrap"><a class="name" href="#">Youri Karamyan<span>.</span></a>
+<a href="#comparaison">Comparaison</a><a href="#apports">Les ajouts</a><a href="#visite">Visite 3D</a><a href="#plans">Plans</a><a href="#videos">Vidéos</a><a href="#photos">Photos</a><a href="#offre">Offre</a>
+<details><summary>Menu</summary><div></div></details><a class="cta" href="#contact">Contact ↗</a></nav></header>
+<main>
+<div class="wrap" id="comparaison">
+<div class="intro"><h1>Une villa, <span>deux annonces.</span></h1>
+<p>À Herstal, j’ai repris les photos et les plans d’une villa pour enrichir l’annonce avec la 3D et la vidéo.</p></div>
+<div class="duo">
+<div><div class="label">L’annonce classique</div>
+<div class="window"><div class="chrome"></div>
+<div class="stage grid"><img src="media/agence-1.webp" alt="Jardin et façade arrière"><img src="media/agence-8.webp" alt="Séjour"><img src="media/agence-9.webp" alt="Cuisine"><img src="media/agence-20.webp" alt="Terrasse"><button id="more">+ 23 photos</button></div>
+<div class="copy"><h3>Villa 4 façades avec piscine, Herstal</h3>
+<p class="facts">3 chambres · 1 bureau · 2 garages · Jardin</p>
+<p>Située rue Léonard Jelotte, cette villa dispose d’un séjour avec cuisine ouverte. À l’extérieur, vous profitez d’une terrasse et d’un jardin avec piscine.</p>
+<div class="docs"><a href="media/agence-28.webp">↗ Plan du rez</a><a href="media/agence-29.webp">↗ Plan de l’étage</a></div></div></div></div>
+<div><div class="label accent">L’annonce avec 3D et vidéo</div>
+<div class="window"><div class="chrome"></div>
+<div class="stage" tabindex="0" id="screen" role="tabpanel"></div>
+<div class="tabs" role="tablist" aria-label="Médias de la villa"></div>
+<div class="thumb"></div>
+<div class="extra"><span>Visite interactive</span><span>3 niveaux en 3D</span><span>Vidéo</span><span>Images d’ambiance</span></div></div></div>
+</div>
+<p class="note">Ces deux annonces sont des maquettes. « Votre agence » remplace le nom de l’agence. Les photos de la première annonce proviennent de l’annonce réelle.</p>
+</div>
+<section class="wrap" id="apports"><h2>Ce que l’acheteur découvre en plus</h2>
+<div id="rows"><div class="row"><b></b><b>Annonce d’origine</b><b class="accent">Avec la 3D et la vidéo</b></div></div></section>
+<section class="dark" id="visite"><div class="wrap"><h2>La visite 3D</h2>
+<div class="levels"></div><div class="viewer"></div><div class="roomlist"></div>
+<div class="stats"><div><strong>51,44 m²</strong>Séjour et cuisine</div><div><strong>42,97 m²</strong>Garage double</div><div><strong>≈ 91 m²</strong>Grenier en trois pièces</div><div><strong>43,97 m²</strong>Terrasse</div></div></div></section>
+<section class="wrap" id="plans"><h2>Les plans d’architecte en 3D</h2><p>Choisissez une coupe pour explorer les pièces et leurs surfaces.</p><div class="plans"></div>
+<figure class="flight"><div class="media"></div><figcaption>De la façade à la vue en coupe</figcaption></figure></section>
+<section class="wrap" id="videos"><h2>Les vidéos pour les réseaux sociaux</h2>
+<p>Le jardin et la vue aérienne sont animés à partir de photos. Les quatre autres séquences sont des plans bruts. Je monte moi-même la vidéo finale de 15 à 20 secondes.</p><div class="phones"></div></section>
+<section class="wrap" id="photos"><h2>De la photo de l’agence à l’image d’ambiance</h2>
+<div class="pairs"></div><h3 style="margin-top:44px">Les détails de la maison</h3><div class="details"></div>
+<p class="note">Les visuels marqués « IA » sont des projections non contractuelles.</p></section>
+<section class="dark" id="offre"><div class="wrap offer"><div><h2>Ce que je livre</h2><ul><li>Visite 3D en ligne et plans 3D par niveau</li><li>Plans vidéo verticaux et montage de 15 à 20 secondes</li><li>Images d’ambiance</li><li>Mention IA sur chaque projection</li></ul><b>Tarif et délai sur devis.</b></div>
+<div><h2>Les trois étapes</h2><ol><li>Vous m’envoyez les photos, les plans et les surfaces du bien.</li><li>Je prépare les visuels. Vous validez chaque image.</li><li>Vous recevez tous les fichiers, classés et nommés.</li></ol></div></div></section>
+</main>
+<footer id="contact"><div class="wrap"><div style="margin-right:auto"><h2>Parlons de votre bien</h2><p>Youri Karamyan, étudiant en E-Business à Liège</p></div><a href="https://yourikaramyan.com">yourikaramyan.com ↗</a><a class="cta" href="https://www.linkedin.com/in/youri-karamyan-4458a4249">Me contacter sur LinkedIn ↗</a></div></footer>
+<dialog aria-label="Photos de la villa"><button onclick="this.parentElement.close()">Fermer ×</button><h3></h3><img alt=""><p></p></dialog>
+<script>
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
+const menu=$('details')
+$('details div').innerHTML=all('nav>a[href^="#"]:not(.name):not(.cta)').map(a=>a.outerHTML).join('')
+menu.onclick=e=>{if(e.target.closest('a'))menu.open=false}
+for(const el of all('.chrome'))el.innerHTML='<div class="bar"><i></i><i></i><i></i><span class="url">votre-agence.be/a-vendre/herstal-villa</span></div><div class="brand"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 21V10L12 2l10 8v11H2Zm6 0V11l4-3 4 3v10"/></svg>Votre agence</div>'
+const badge='<span class="badge">IA</span>'
+const photo=(file,title,ai=false)=>`<img loading="lazy" src="media/${file}.webp" alt="${title}">${ai?badge:''}`
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const observer=new IntersectionObserver(entries=>{
+ for(const {target:v,isIntersecting} of entries){
+  if(!v.isConnected || reduce.matches)continue
+  if(isIntersecting && !v.dataset.stopped)v.play().catch(err=>{if(err.name!=='AbortError'){v.controls=true;v.parentElement?.querySelector('.pause')?.remove()}})
+  else v.pause()
+ }
+})
+function movie(box,file,title,ai=true){
+ box.innerHTML=`<video aria-label="${title}" preload="metadata" playsinline muted loop src="media/${file}.mp4#t=0.01"></video>${ai?badge:''}`
+ const v=box.firstChild
+ v.muted=true
+ if(reduce.matches){v.controls=true;return}
+ const btn=document.createElement('button')
+ box.append(btn)
+ btn.className='pause'
+ function state(){
+  btn.textContent=v.paused?'▶':'Ⅱ'
+  btn.setAttribute('aria-label',(v.paused?'Lire ':'Mettre en pause ')+title)
+ }
+ btn.onclick=()=>{if(v.paused){delete v.dataset.stopped;v.play()}else{v.dataset.stopped='1';v.pause()}}
+ v.onplay=v.onpause=state
+ state()
+ observer.observe(v)
+}
+reduce.onchange=()=>all('video').forEach(v=>{
+ observer.unobserve(v)
+ v.pause()
+ v.controls=true
+ v.parentElement.querySelector('.pause')?.remove()
+})
+const tabs=['Vidéo','Visite 3D','Plans 3D','Photos']
+const choices=[['soir',0,'Villa au crépuscule'],['agence-4',1,'Façade'],['rez',2,'Rez-de-chaussée'],['cuisine',3,'Cuisine'],['rampe',3,'Escalier']]
+$('.tabs').innerHTML=tabs.map((s,k)=>`<button role="tab" id="tab${k}" aria-controls="screen">${s}</button>`).join('')
+$('.thumb').innerHTML=choices.map(([f,k,n])=>`<button aria-label="${tabs[k]}, ${n}">${photo(f,n,k!==1)}</button>`).join('')
+const buttons=all('[role=tab]'), thumbs=all('.thumb button')
+function show(index){
+ const [file,k,title]=choices[index],box=$('#screen')
+ buttons.forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1})
+ thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ box.setAttribute('aria-labelledby','tab'+k)
+ if(box.firstChild?.tagName==='VIDEO')observer.unobserve(box.firstChild)
+ if(!k)movie(box,'villa','la villa à Herstal')
+ else box.innerHTML=photo(file,title,k!==1)+`<a class="inside" href="#${['','visite','plans','photos'][k]}">${['','Ouvrir la visite 3D','Explorer les niveaux','Comparer les photos'][k]} ↗</a>`
+}
+buttons.forEach((b,i)=>{
+ b.onclick=()=>show(i)
+ b.onkeydown=e=>{
+  const n={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key]
+  if(n!==undefined){e.preventDefault();buttons[n].focus();show(n)}
+ }
+})
+thumbs.forEach((b,i)=>b.onclick=()=>show(i))
+show(0)
+$('#rows').innerHTML+=[
+ ['Plans','Deux plans scannés','Trois coupes en 3D avec les surfaces'],
+ ['Visite','27 photos de jour','Un parcours par niveau avec les photos de chaque pièce'],
+ ['Vidéo','Photos fixes','Un vol de la façade vers les pièces'],
+ ['Réseaux sociaux','Photos de l’annonce','Un montage vertical de 15 à 20 secondes'],
+ ['Ambiance','Pièces en journée','Des idées d’aménagement et le jardin à la tombée du jour']
+].map(([a,b,c])=>`<div class="row"><b>${a}</b><span>${b}</span><span>${c}</span></div>`).join('')
+const dialog=$('dialog')
+function openPhoto(n,title,info){
+ $('dialog h3').textContent=title
+ $('dialog img').src='media/agence-'+n+'.webp'
+ $('dialog img').alt=title
+ $('dialog p').textContent=info
+ if(!dialog.open)dialog.showModal()
+}
+function gallery(n){
+ openPhoto(n,'Photo '+n+' sur 27','')
+ $('dialog p').innerHTML='<button>Suivante →</button><button>← Précédente</button>'
+ const [next,prev]=all('dialog p button')
+ next.onclick=()=>gallery(n%27+1)
+ prev.onclick=()=>gallery((n+25)%27+1)
+}
+$('#more').onclick=()=>gallery(2)
+all('.grid img').forEach((img,k)=>{
+ img.style.cursor='zoom-in'
+ img.onclick=()=>gallery([1,8,9,20][k])
+})
+dialog.onkeydown=e=>{
+ if(!$('dialog p button'))return
+ if(e.key==='ArrowRight')$('dialog p button').click()
+ if(e.key==='ArrowLeft')$('dialog p button:last-child').click()
+}
+const levels=[
+ ['Façade','agence-4',[]],
+ ['Rez-de-chaussée','rez',[
+ ['Séjour et cuisine','51,44 m²',8,39,34],['Cuisine','Ouverte sur le séjour de 51,44 m²',9,40,50],
+ ['Hall','10,82 m²',10,53,49],['Buanderies','10,24 et 14,74 m²',17,68,33],
+ ['Garage double','42,97 m², deux portes de 2,50 m',18,85,58],['Garage simple','24,53 m²',19,14,73],
+ ['Terrasse','43,97 m²',20,24,44]]],
+ ['Étage','etage',[
+ ['Chambre 1','15,25 m²',12,39,22],['Chambre 2','15,94 m²',13,38,43],
+ ['Chambre 3','15,56 m²',14,68,24],['Bureau','8,14 m²',15,53,21],['Salle de bain','14,04 m²',16,68,41]]],
+ ['Grenier','grenier',[['Grenier','Trois pièces de 32,31, 28,69 et 30,55 m²',22,45,29]]]
+]
+$('.levels').innerHTML=['Façade','Rez','Étage','Grenier'].map(n=>'<button>'+n+'</button>').join('')
+function level(i){
+ const [name,f,rooms]=levels[i],view=$('.viewer')
+ all('.levels button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+ view.classList.toggle('cut',i!==0)
+ view.innerHTML=photo(f,name,!!i)
+ $('.roomlist').replaceChildren()
+ if(!i){
+  view.innerHTML+='<button class="cta">Ouvrir la visite 3D</button>'
+  $('.viewer button').onclick=()=>{level(1);$('.levels button:nth-child(2)').focus({preventScroll:true})}
+ }
+ rooms.forEach(([n,s,num,x,y])=>{
+  const pin=document.createElement('button'),link=document.createElement('button')
+  pin.className='pin'
+  pin.style.cssText='left:'+x+'%;top:'+y+'%'
+  pin.textContent='+'
+  pin.setAttribute('aria-label',n)
+  link.textContent=pin.title=n
+  pin.onclick=link.onclick=()=>openPhoto(num,n,s)
+  view.append(pin)
+  $('.roomlist').append(link)
+ })
+}
+all('.levels button').forEach((b,i)=>b.onclick=()=>level(i))
+level(0)
+levels.slice(1).forEach(([name,file,rooms],k)=>{
+ const card=document.createElement('article')
+ card.innerHTML=`<button>${photo(file,name,true)}</button><h3>${name}</h3>`+rooms.filter(r=>r[0]!=='Cuisine').map(([n,s])=>'<p>'+ (k===2?'':n+' · ')+s+'</p>').join('')
+ card.firstChild.onclick=()=>{level(k+1);location.hash='visite';$('#visite').scrollIntoView()}
+ $('.plans').append(card)
+})
+movie($('.flight .media'),'vol','le vol en 3D',false)
+for(const [f,n,ai] of [['jardin','Du jour à la nuit',true],['recul','Recul sur photo aérienne',false],['cuisine','Cuisine',true],['sejour','Séjour',true],['hall','Hall d’entrée',false],['terrasse','Terrasse aménagée',true]]){
+ const el=document.createElement('figure')
+ el.innerHTML='<div class="media"></div><figcaption>'+n+'</figcaption>'
+ $('.phones').append(el)
+ movie(el.firstChild,f,n,ai)
+}
+for(const [n,f,title] of [[9,'cuisine','Cuisine'],[4,'entree','Entrée et garages'],[16,'damier','Salle de bain'],[10,'rampe','Escalier'],[27,'panneaux','Toiture et panneaux solaires'],[22,'hublot','Grenier et œil-de-bœuf']]){
+ $('.pairs').insertAdjacentHTML('beforeend',`<article><h3>${title}</h3><div class="pair"><figure>${photo('agence-'+n,title)}<figcaption>Photo de l’agence</figcaption></figure><figure>${photo(f,title)}<figcaption>Image d’ambiance · IA</figcaption></figure></div></article>`)
+}
+for(const [file,title] of [['garage','Garage'],['poele','Mur du poêle'],['reflet','Vitrage'],['arbre','Ombre au jardin']]){
+ $('.details').insertAdjacentHTML('beforeend',`<figure class="media">${photo(file,title,true)}<figcaption>${title}</figcaption></figure>`)
+}
+</script></html>

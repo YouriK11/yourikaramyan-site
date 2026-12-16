@@ -1,51 +1,23 @@
+﻿---
+import { Image } from 'astro:assets';
+import portrait from '../assets/photos/youri-portrait-detoure.png';
 ---
-// "À propos": Youri's own text, word for word, in two paragraphs (26/10/2026).
-import { typo } from '../data/typographie';
-
-const paragraphes = [
-  "Le digital m'intéresse autant pour sa créativité que pour son potentiel commercial.",
-  "Étudiant en E-Business, j'ai déjà exploré plusieurs facettes de l'entrepreneuriat : e-commerce, création de contenu et développement de projets. Aujourd'hui, je souhaite mettre cette expérience au service d'une entreprise et continuer à apprendre sur le terrain.",
-];
----
-
-<section id="a-propos" class="section section--brume apropos" aria-labelledby="titre-apropos">
-  <div class="conteneur apropos__grille">
-    <h2 id="titre-apropos" class="titre-section">À propos</h2>
-    <div>
-      {paragraphes.map((p) => <p class="apropos__texte" set:html={typo(p)} />)}
-      <a class="lien apropos__lien" href="#projets">Voir mes projets</a>
-    </div>
+<section class="section section--brume" id="a-propos">
+ <div class="conteneur histoire">
+  <Image src={portrait} alt="Youri Karamyan" width={640} loading="eager" />
+  <div>
+   <h2>À propos</h2>
+   <p>Je m’appelle Youri. J’étudie l’E-Business à la HEPL, à Liège. Ce qui m’intéresse, c’est autant de concevoir un produit que de trouver ses premiers utilisateurs.</p>
+   <p>Pour ma boutique de sport, j’ai travaillé avec des créateurs sur Twitter et YouTube. Pour <a href="/projets/application-mobile/">MonArc</a>, j’ai monté des vidéos de présentation sur TikTok.</p>
+   <p>À Herstal, j’ai réuni la 3D, la photo et la vidéo dans une <a href="/herstal/">annonce immobilière interactive</a>. On peut passer d’un plan à la photo de la pièce en un clic.</p>
   </div>
+ </div>
 </section>
-
 <style>
-  .apropos__grille {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .apropos__texte + .apropos__texte {
-    margin-top: 1em;
-  }
-
-  .apropos__texte {
-    max-width: 36ch;
-    font-size: clamp(1.25rem, 0.95rem + 1.1vw, 2.125rem);
-    line-height: 1.45;
-    text-wrap: pretty;
-  }
-
-  .apropos__lien {
-    display: inline-block;
-    margin-top: 1.75rem;
-    font-weight: 600;
-  }
-
-  @media (min-width: 64em) {
-    .apropos__grille {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-      column-gap: clamp(3rem, 6vw, 6rem);
-      align-items: start;
-    }
-  }
+.histoire{display:grid;grid-template-columns:2fr 3fr;gap:8%;align-items:center}
+img{background:#ffbc96;aspect-ratio:1;width:100%;object-fit:cover;object-position:top;border-radius:1rem}
+h2{font:700 var(--titre-2)/1 var(--police-titre);letter-spacing:-.018em}
+p{margin-top:1.2em;max-width:50ch}
+a{text-underline-offset:.18em}
+@media(max-width:48em){.histoire{display:block}img{width:9rem;margin-bottom:1.6rem}}
 </style>

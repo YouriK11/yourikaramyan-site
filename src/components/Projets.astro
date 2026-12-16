@@ -1,253 +1,110 @@
----
-// "Projets" on the home page: one card per project (src/data/projets.ts), with a visual, the dates, the title, Youri's
-// role and one result. The whole card leads to the project's page (/projets/<slug>/): the title holds the link, and
-// its ::after covers the card, so screen readers hear one link per card. The visual is decorative (empty alt): the
-// project page describes the same images.
-import { Picture } from 'astro:assets';
+﻿---
+import { Image } from 'astro:assets';
 import { PROJETS, lienProjet } from '../data/projets';
-import { typo } from '../data/typographie';
+import fil from '../assets/monarc/app-fil.jpg';
+import profil from '../assets/monarc/app-profil.jpg';
+import classement from '../assets/monarc/app-classement.jpg';
+import depenses from '../assets/divided/depenses.png';
+import groupe from '../assets/divided/groupe.png';
+import ajout from '../assets/divided/nouvelle-depense.png';
+import sillage from '../assets/sillage/le-cercle.png';
+
+const categories = ['Tous', 'Applications', 'Photo et vidéo', 'E-commerce'];
+const projets = [
+ { slug:'application-mobile', discipline:'Application mobile et réseaux sociaux', tags:[1,2], ecrans:[classement,fil,profil] },
+ { slug:'maison-sillage', discipline:'Identité visuelle, site et film', tags:[2,3], image:sillage },
+ { slug:'herstal', discipline:'Visite 3D et vidéo immobilière', tags:[2] },
+ { slug:'divided', discipline:'Application web', tags:[1], ecrans:[depenses,groupe,ajout] },
+ { slug:'entrepreneuriat-e-commerce', discipline:'Shopify et acquisition', tags:[3] },
+ { slug:'young-enterprise-project', discipline:'Produit et commercialisation', tags:[] },
+ { slug:'freelance-digital', discipline:'Sites, photo et vidéo', tags:[2] },
+].map(item=>{
+ const p=PROJETS.find(p=>p.slug===item.slug);
+ if(!p && item.slug!=='herstal') throw new Error(item.slug);
+ return {...item, titre:p?.titre ?? 'Villa à Herstal', href:p?lienProjet(p.slug):'/herstal/',
+   resultat:p?.resultat ?? 'Une même villa présentée dans deux annonces interactives.'};
+});
 ---
-
-<section id="projets" class="section sur-nuit projets" aria-labelledby="titre-projets">
-  <div class="conteneur">
-    <h2 id="titre-projets" class="titre-section">Projets</h2>
-
-    <ul class="cartes" role="list">
-      {
-        PROJETS.map((p) => (
-          <li class="carte">
-            <div class:list={['carte__visuel', { 'carte__visuel--logo': 'image' in p.carte && p.carte.logo }]} aria-hidden="true">
-              {'image' in p.carte ? (
-                <Picture
-                  class="carte__image"
-                  src={p.carte.image}
-                  alt=""
-                  formats={['avif', 'webp']}
-                  width={p.carte.logo ? 600 : 1080}
-                  widths={p.carte.logo ? [240, 360, 480, 600] : [360, 480, 720, 1080]}
-                  sizes={p.carte.logo ? '(min-width: 48em) 18rem, 14rem' : '(min-width: 75em) 37rem, (min-width: 48em) 46vw, 92vw'}
-                  loading="lazy"
-                  style={p.carte.cadrage ? `object-position: ${p.carte.cadrage}` : undefined}
-                />
-              ) : (
-                <p class="carte__mots">
-                  {p.carte.mots.map((mot) => (
-                    <span>{mot}</span>
-                  ))}
-                </p>
-              )}
-            </div>
-            <div class="carte__texte">
-              <p class="carte__periode" set:html={typo(p.periode)} />
-              <h3 class="carte__titre">
-                <a class="carte__lien" href={lienProjet(p.slug)} set:html={typo(p.titre)} />
-              </h3>
-              <p class="carte__role" set:html={typo(p.role)} />
-              <p class="carte__resultat" set:html={typo(p.resultat)} />
-              <span class="carte__voir" aria-hidden="true">
-                Voir le projet
-              </span>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+<section class="conteneur" id="projets" aria-labelledby="titre-projets">
+ <div class="outils">
+  <h2 id="titre-projets">Projets<sup aria-live="polite">{projets.length}</sup></h2>
+  <div class="filtres" hidden role="group" aria-label="Filtrer les projets">
+   {categories.map((c,i)=><button type="button" aria-pressed={i===0}>{c}</button>)}
   </div>
+ </div>
+ <ul class="grille" role="list">
+ {projets.map((p,i)=>(
+   <li class:list={[p.slug, {ligne:i>=4}]} data-tags={p.tags.join(',')}>
+    <a href={p.href}>
+     {i<4 && <div class="visuel" aria-hidden="true">
+       {p.ecrans && <div class="ecrans">{p.ecrans.map(src=><Image src={src} width={460} decoding="sync" format="webp" alt="" loading={i===0?'eager':'lazy'}/>)}</div>}
+       {p.image && <Image class="photo" src={p.image} width={1200} decoding="sync" format="webp" alt="" loading="eager"/>}
+       {p.slug==='herstal' && <img class="photo" src="/herstal/media/rez.webp" alt="" loading="lazy"/>}
+       {['herstal','maison-sillage'].includes(p.slug) && <span>Projection IA</span>}
+     </div>}
+     <div class="texte"><div><h3>{p.titre}</h3><p>{p.discipline}</p></div>
+     <p class="resultat">{p.resultat}</p>
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M4 4h16v16"/></svg></div>
+    </a>
+   </li>
+ ))}
+ </ul>
 </section>
-
+<script>
+ const filtres=document.querySelector<HTMLElement>('.filtres')!;
+ const boutons=filtres.querySelectorAll('button');
+ const projets=document.querySelectorAll<HTMLElement>('[data-tags]');
+ filtres.hidden=false;
+ boutons.forEach((bouton,index)=>bouton.addEventListener('click',()=>{
+   boutons.forEach(b=>b.setAttribute('aria-pressed',String(b===bouton)));
+   let total=0;
+   projets.forEach(p=>{
+    p.hidden=index!==0 && !p.dataset.tags?.split(',').includes(String(index));
+    if(!p.hidden) total++;
+   });
+   document.querySelector('#titre-projets sup')!.textContent=String(total);
+ }));
+</script>
 <style>
-  .cartes {
-    display: grid;
-    gap: 1.25rem;
-    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
-  }
-
-  .carte {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    overflow: hidden;
-    border: 1px solid rgb(255 255 255 / 0.16);
-    border-radius: var(--rayon);
-    background: var(--nuit-clair);
-  }
-
-  /* Visual: a photo or a screenshot cropped to 16:10, a logo on white, or the services in words */
-  .carte__visuel {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #0d1233;
-  }
-
-  .carte__visuel--logo {
-    display: grid;
-    place-items: center;
-    background: var(--blanc);
-  }
-
-  /* The <picture> fills the frame, so the image's height and object-position apply */
-  .carte__visuel :global(picture) {
-    display: block;
-    height: 100%;
-  }
-
-  .carte__image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .carte__visuel--logo :global(picture) {
-    display: grid;
-    place-items: center;
-  }
-
-  .carte__visuel--logo .carte__image {
-    width: auto;
-    height: 78%;
-    aspect-ratio: 1;
-    object-fit: contain;
-  }
-
-  .carte__mots {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 100%;
-    padding-inline: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-    font-family: var(--police-titre);
-    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
-    font-weight: 780;
-    font-stretch: 85%;
-    line-height: 1.02;
-  }
-
-  .carte__mots span:nth-child(odd) {
-    color: var(--abricot);
-  }
-
-  .carte__texte {
-    display: grid;
-    align-content: start;
-    gap: 0.375rem;
-    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
-  }
-
-  .carte__periode {
-    color: var(--abricot);
-    font-family: var(--police-titre);
-    font-size: var(--texte-m);
-    font-weight: 720;
-  }
-
-  .carte__titre {
-    font-family: var(--police-titre);
-    font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
-    font-weight: 760;
-    font-stretch: 90%;
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-
-  .carte__lien {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  /* The whole card is the link's click area, above the result line's positioned bullet */
-  .carte__lien::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: var(--rayon);
-  }
-
-  .carte__lien:focus-visible {
-    outline: none;
-  }
-
-  .carte:has(.carte__lien:focus-visible) {
-    outline: 3px solid var(--abricot);
-    outline-offset: 3px;
-  }
-
-  .carte__role {
-    color: var(--brume-sur-nuit);
-    text-wrap: pretty;
-  }
-
-  .carte__resultat {
-    position: relative;
-    margin-top: 0.5rem;
-    padding-left: 1.125rem;
-    font-weight: 600;
-    text-wrap: pretty;
-  }
-
-  /* Small apricot square, as the CV's bullets */
-  .carte__resultat::before {
-    content: '';
-    position: absolute;
-    top: 0.62em;
-    left: 0;
-    width: 0.375rem;
-    height: 0.375rem;
-    border-radius: 1px;
-    background: var(--abricot);
-  }
-
-  .carte__voir {
-    margin-top: 1rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--abricot);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.22em;
-  }
-
-  .carte__voir::after {
-    content: ' →';
-  }
-
-  @media (hover: hover) {
-    .carte:hover .carte__titre {
-      text-decoration: underline;
-      text-decoration-color: var(--abricot);
-      text-decoration-thickness: 3px;
-      text-underline-offset: 0.15em;
-    }
-
-    .carte:hover {
-      border-color: rgb(238 154 53 / 0.6);
-    }
-  }
-
-  @media (min-width: 48em) {
-    .cartes {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-  }
-
-  @media print {
-    .carte {
-      border-color: #999;
-      background: none;
-    }
-
-    .carte__visuel {
-      background: none;
-    }
-
-    .carte__periode,
-    .carte__mots span {
-      color: #000 !important;
-    }
-
-    .carte__voir {
-      display: none;
-    }
-  }
+section{padding-bottom:var(--section)}
+.outils,.texte,.filtres{display:flex;align-items:center}
+.outils{justify-content:space-between;margin-bottom:1.45rem;border-top:1px solid var(--trait);padding-top:1.2rem;gap:1rem;flex-wrap:wrap}
+h2,h3{font:670 clamp(1.7rem,2.4vw,2.4rem)/1.1 var(--police-titre);letter-spacing:-.018em}
+sup{font:500 1rem var(--police-texte);margin-left:.45rem;top:-.8em;color:var(--ardoise)}
+.filtres{gap:.35rem;flex-wrap:wrap}
+button{border:none;border-radius:4rem;padding:.58rem 1rem;background:#f3f3ef;font-size:.94rem;font-weight:550;cursor:pointer}
+button:hover{background:#e5e5e0}
+button[aria-pressed=true]{color:white;background:var(--nuit)}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem)}
+a{display:block;text-decoration:none}
+.visuel{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:1.47;border-radius:1rem;background:#e7e5df}
+.application-mobile .visuel{background:#ee6338}
+.divided .visuel{background:#c2c8f9}
+.visuel span{position:absolute;bottom:.85rem;right:.85rem;padding:.25rem .55rem;font-size:.75rem;color:white;background:#171816cf;border-radius:.35rem}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ecrans{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:4%;transform:rotate(-9deg)}
+.ecrans img{width:26%;border:clamp(3px,.43vw,7px) solid #191917;border-radius:16% / 8%;box-shadow:0 18px 30px #38110042}
+.ecrans img:first-child{transform:translateY(17%)}
+.ecrans img:last-child{transform:translateY(-13%)}
+.divided .ecrans{transform:rotate(7deg)}
+.texte{gap:1rem;justify-content:space-between;padding:1.25rem 0 3.2rem}
+.texte svg{width:1.7rem;flex:none}
+.texte p{margin-top:.3rem;color:var(--ardoise);font-size:var(--texte-s)}
+.resultat{display:none}
+.ligne{grid-column:1/-1;border-top:1px solid var(--trait)}
+.ligne .texte{padding:1.7rem 0}
+.ligne .resultat{display:block;width:45%;margin-left:auto}
+@media(prefers-reduced-motion:no-preference){
+ .visuel,.photo,.texte svg{transition:scale .35s,translate .35s}
+ a:hover .visuel{scale:.985}
+ a:hover .photo{scale:1.055}
+ a:hover svg{translate:3px -3px}
+}
+@media(max-width:46em){
+ .grille{grid-template-columns:1fr}
+ .filtres{gap:.25rem}
+ button{padding:.56rem .48rem;font-size:.8rem}
+ .texte{padding:1rem 0 2.15rem}
+ .ligne .resultat{display:none}
+}
 </style>

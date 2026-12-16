@@ -1,22 +1,18 @@
 ---
-// Site header. Desktop: monogram, section links, CV button.
+// Site header. Desktop: monogram, section links, contact button.
 // Mobile: monogram and a "Menu" button that opens a full-screen panel (native popover, works without JS).
 import { PROFIL } from '../data/profil';
-import IconeTelechargement from './IconeTelechargement.astro';
 
 const liens = [
-  { href: '/#a-propos', texte: 'À propos' },
   { href: '/#projets', texte: 'Projets' },
-  { href: '/#parcours', texte: 'Parcours' },
-  { href: '/#competences', texte: 'Compétences' },
-  { href: '/#contact', texte: 'Contact' },
+  { href: '/#a-propos', texte: 'À propos' },
 ];
 ---
 
 <header class="entete">
   <div class="conteneur entete__barre">
     <a class="monogramme" href="/" aria-label="YK, accueil de Youri Karamyan">
-      <span aria-hidden="true">YK</span>
+      <span aria-hidden="true">YK.</span>
     </a>
 
     <nav class="entete__nav" aria-label="Sections">
@@ -29,9 +25,7 @@ const liens = [
           ))
         }
       </ul>
-      <a class="bouton bouton--petit" href={PROFIL.cv.fichier} download={PROFIL.cv.nomTelechargement}>
-        <IconeTelechargement />
-        Télécharger mon CV
+      <a class="bouton bouton--petit" href="/#contact">Me contacter ↗
       </a>
     </nav>
 
@@ -68,9 +62,7 @@ const liens = [
       </nav>
 
       <div class="menu-mobile__bas">
-        <a class="bouton bouton--abricot" href={PROFIL.cv.fichier} download={PROFIL.cv.nomTelechargement}>
-          <IconeTelechargement />
-          Télécharger mon CV
+        <a class="bouton bouton--abricot" href="/#contact">Me contacter ↗
         </a>
         <a class="lien" href={`mailto:${PROFIL.contact.email}`}>{PROFIL.contact.email}</a>
       </div>
@@ -135,8 +127,8 @@ const liens = [
     });
 
     // The desktop layout hides the panel: close it for real.
-    // Same breakpoint as the CSS below: five links and the CV button need about 1024 px.
-    const bureau = window.matchMedia('(min-width: 64em)');
+    // Same breakpoint as the CSS below: links and contact button need about 1024 px.
+    const bureau = window.matchMedia('(min-width: 48em)');
     bureau.addEventListener('change', () => {
       if (bureau.matches && menu.matches(':popover-open')) menu.hidePopover();
     });
@@ -172,16 +164,7 @@ const liens = [
     text-decoration: none;
   }
 
-  .monogramme::after {
-    content: '';
-    position: absolute;
-    left: 0.05em;
-    bottom: 0;
-    width: 0.8em;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--abricot);
-  }
+  .monogramme { padding: 0; letter-spacing: -.018em; font-size: 2rem; }
 
   .entete__nav {
     display: none;
@@ -249,8 +232,8 @@ const liens = [
     }
   }
 
-  /* Full menu from 64em: five links and the CV button need the room (tablets keep the "Menu" button) */
-  @media (min-width: 64em) {
+  /* Full menu from 48em: five links and the CV button need the room (tablets keep the "Menu" button) */
+  @media (min-width: 48em) {
     .entete__nav {
       display: flex;
       align-items: center;
@@ -329,13 +312,13 @@ const liens = [
     padding-top: 3rem;
   }
 
-  @media (max-width: 63.99em) {
+  @media (max-width: 47.99em) {
     :global(html:has(.menu-mobile:popover-open)) {
       overflow: hidden;
     }
   }
 
-  @media (min-width: 64em) {
+  @media (min-width: 48em) {
     .menu-mobile:popover-open {
       display: none;
     }

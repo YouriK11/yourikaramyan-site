@@ -2,9 +2,9 @@
 
 export const SITE = {
   url: 'https://yourikaramyan.com',
-  titre: 'Youri Karamyan | Stage en marketing digital',
+  titre: 'Youri Karamyan | Portfolio, web et création visuelle à Liège',
   description:
-    'Youri Karamyan, étudiant en 3e bachelier E-Business à la HEPL (Liège), cherche un stage en marketing digital, de janvier à mai 2027.',
+    'Découvrez mes projets à Liège, de l’application MonArc à la visite 3D d’une villa à Herstal, en passant par le web, la vidéo et l’e-commerce.',
   // While true, every page carries <meta name="robots" content="noindex">. Set to false at launch (step 7).
   enConstruction: false,
   // GoatCounter site code (the "xxx" in xxx.goatcounter.com), free and cookieless. Empty = no visit counter.

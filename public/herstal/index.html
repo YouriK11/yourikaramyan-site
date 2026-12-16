@@ -1,334 +1,601 @@
 ﻿<!doctype html>
 <html lang="fr-BE">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Villa à Herstal | Youri Karamyan, 3D et vidéo immobilière</title>
+<meta name="description" content="La même villa, deux annonces. Une vidéo, une visite 3D et des plans 3D réalisés à partir des photos et des plans d’une agence.">
+<meta name="robots" content="noindex">
 <style>
-@font-face{font-family:Archivo;src:url(media/archivo.woff2)}
-@font-face{font-family:Instrument;src:url(media/texte.woff2)}
-*{box-sizing:border-box}
-:root{--ink:#2b2f36;--red:#b04a2a;--line:#dededb}
-body{margin:0;color:var(--ink);font:16px/1.5 Instrument,Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
-button:hover,a:hover{color:var(--red)}
-:focus-visible{outline:3px solid #df7546;outline-offset:2px}
-img,video{width:100%;display:block;object-fit:cover}
-.wrap{width:min(1240px,92%);margin:auto}
-header{border-bottom:1px solid var(--line)}
-nav,.bar,.brand,.tabs,.levels,footer .wrap{display:flex;align-items:center;gap:22px}
-nav{min-height:75px;font-size:15px;font-weight:600}
-.name{margin-right:auto;font:750 21px Archivo;letter-spacing:-.8px}
-.name span,h1 span,.accent{color:var(--red)}
-.cta{background:var(--red);color:white;padding:11px 20px;border-radius:30px;font-weight:600;display:inline-block}
-.cta:hover{background:#89381e;color:white}
-summary{cursor:pointer}
-details{display:none}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font:730 clamp(32px,3.8vw,52px)/1.07 Archivo;letter-spacing:-.047em;text-wrap:balance}
-h2{font-size:clamp(32px,3.2vw,45px);margin-bottom:26px}
-h3{font-size:23px;letter-spacing:-.025em}
-.intro{text-align:center;padding:54px 0 36px}
-.intro p,.lead{font-size:17px;color:#565b62;margin-top:14px}
-.duo,.pairs,.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.label{font:650 20px Archivo;letter-spacing:-.5px;margin:0 0 13px;display:flex;align-items:center;gap:10px}
-.label:before{content:'';background:#989da2;width:9px;height:9px;border-radius:50%}
-.accent:before{background:var(--red)}
-.window{border:1px solid #d5d6d6;border-radius:15px;overflow:hidden;box-shadow:0 9px 26px #2528330b;background:white;font-size:14px}
-.bar{background:#f2f3f4;height:42px;padding:0 15px;gap:6px;border-bottom:1px solid var(--line)}
-.bar i{background:#c3c6c8;width:9px;height:9px;border-radius:50%}
-.url{font-size:12px;background:white;border-radius:6px;color:#555b63;width:71%;text-align:center;padding:3px;margin:auto;transform:translateX(-6%)}
-.brand{height:55px;padding:0 4%;gap:8px;font:700 18px Archivo;letter-spacing:-.5px}
-.brand:after{content:'';width:19px;height:9px;border-block:1.6px solid;margin-left:auto}
-.stage{position:relative;aspect-ratio:1.92;background:#eee}
-.stage>*,.grid img,.thumb img,.pair img{height:100%;min-height:0}
-.grid{display:grid;grid-template:repeat(3,minmax(0,1fr))/68fr 32fr;gap:3px}
-.grid img:first-child{grid-row:span 3}
-.grid button,.badge,.pause,.inside{position:absolute;background:#202328de;color:white;border-radius:5px;padding:5px 10px;font-size:13px;height:auto;right:12px;bottom:12px}
-.badge{top:12px;bottom:auto;font-size:12px;padding:3px 8px;pointer-events:none}
-.pause{width:38px;height:38px;border-radius:50%;font-weight:bold;font-size:16px}
-.inside{left:15px;right:auto;bottom:15px}
-.copy{padding:22px 4%;color:#555b63}
-.copy h3{color:var(--ink);font-size:clamp(19px,1.65vw,24px)}
-.facts{font-weight:600;margin:12px 0}
-.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.docs a{border:1px solid var(--line);border-radius:5px;padding:8px 11px}
-.tabs,.levels{gap:4px;justify-content:center}
-.tabs{border-bottom:1px solid var(--line)}
-.tabs button,.levels button{padding:13px 3%;font-weight:650;border-bottom:3px solid transparent}
-[aria-selected=true],.levels [aria-pressed=true]{color:var(--red);border-color:currentColor!important}
-.thumb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:14px 4%}
-.thumb button{position:relative;aspect-ratio:1.56;overflow:hidden;border-radius:5px}
-.thumb img{position:absolute;inset:0}
-.thumb .badge{top:auto;bottom:2px;right:2px;padding:0 4px;font-size:10px}
-.thumb [aria-pressed=true]{outline:2px solid var(--red);outline-offset:2px}
-.extra{display:flex;gap:6px 16px;flex-wrap:wrap;padding:2px 4% 18px;font-weight:550}
-.extra span:before{content:'✓';color:var(--red);margin-right:5px}
-.note{font-size:14px;color:#60656c;margin:18px 0;text-align:center}
-section{padding:78px 0}
-.row{display:grid;grid-template-columns:1fr 2fr 2fr;gap:18px;border-bottom:1px solid var(--line);padding:19px 0}
-.row span:nth-child(2){color:#62666c}
-.dark{color:white;background:var(--ink)}
-.stats,.plans,.phones,.details{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
-.stats strong{display:block;font:650 clamp(25px,3vw,40px) Archivo;letter-spacing:-.04em}
-.levels{background:white;color:var(--ink);border-radius:9px 9px 0 0}
-.viewer,.media{position:relative}
-.viewer img{max-height:610px}
-.viewer.cut{max-width:880px;margin:auto}
-.cut img{max-height:none}
-.viewer .cta{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap}
-.pin{position:absolute;transform:translate(-50%,-50%);background:var(--red);color:white;border:2px solid white;border-radius:50%;width:32px;height:32px;box-shadow:0 1px 5px #0006;font-size:20px;line-height:1}
-.pin:hover{background:var(--ink);color:white}
-.roomlist{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:14px}
-.roomlist button{text-decoration:underline;text-underline-offset:4px}
-.plans{grid-template-columns:repeat(3,1fr)}
-.plans h3,.pairs h3{margin:15px 0 8px}
-.plans button{width:100%;position:relative}
-.flight{max-width:900px;margin:38px auto 0}
-.phones{grid-template-columns:repeat(6,1fr)}
-.phones .media{border:6px solid #23262a;border-radius:26px;overflow:hidden}
-.phones video{aspect-ratio:9/16}
-figcaption{margin-top:8px;font-weight:600}
-.pairs{gap:30px}
-.pair{display:grid;grid-template-columns:1.25fr 1fr;gap:5px}
-.pair figure{min-width:0}
-.pair img{aspect-ratio:1/1.16;height:auto}
-.pair figure:first-child img{aspect-ratio:1.25/1.16}
-.pair figcaption{font-size:14px}
-.details img{aspect-ratio:3/4}
-.offer li{padding:10px 0;border-bottom:1px solid #ffffff40}
-.offer ol,.offer ul{padding-left:22px}
-footer .wrap{padding:54px 0;flex-wrap:wrap}
-footer h2{margin:0 auto 0 0}
-dialog{border:none;border-radius:12px;padding:20px;width:min(92%,780px);color:inherit}
-dialog::backdrop{background:#13161bd9}
-dialog img{max-height:65vh;object-fit:contain;margin:14px auto}
-dialog button{float:right;padding:0 6px}
-@media(max-width:1000px){
-nav>a:not(.name):not(.cta){display:none}
-details{display:block;position:relative}
-details div{position:absolute;right:0;top:36px;width:180px;background:white;padding:16px;z-index:5;box-shadow:0 7px 22px #0002}
-details a{display:block;padding:8px}
-.phones{grid-template-columns:repeat(3,1fr)}
-.duo,.pairs{gap:16px}
-.tabs button,.levels button{padding:12px 2%}
-.pairs{grid-template-columns:1fr}
+@font-face{font-family:Archivo;src:url(media/archivo.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Instrument;src:url(media/texte.woff2);font-weight:400 700;font-display:swap}
+:root{--ardoise:#2b2f36;--brique:#b04a2a;--gris:#565b62;--trait:#dcdddd;--bord:clamp(16px,4.4vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;color:var(--ardoise);font:17px/1.5 Instrument,Arial,sans-serif}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2{font-family:Archivo,Arial,sans-serif;font-weight:680;font-stretch:112%;line-height:1.08;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(32px,3.7vw,52px)}
+h2{font-size:clamp(32px,3.1vw,44px)}
+h3{font:650 22px/1.2 Archivo,Arial,sans-serif;font-stretch:108%;letter-spacing:-.01em}
+a{color:inherit}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
+img,video{display:block;width:100%;object-fit:cover}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brique);outline-offset:3px}
+.ardoise :focus-visible{outline-color:#fff}
+.cadre{max-width:1480px;margin-inline:auto;padding-inline:var(--bord)}
+.bande{padding-block:clamp(64px,8vw,120px)}
+.ardoise{background:var(--ardoise);color:#fff}
+.chapeau{max-width:60ch;margin-top:14px;color:var(--gris)}
+.ardoise .chapeau{color:#d9dbde}
+.bouton{display:inline-block;background:var(--brique);color:#fff;font-weight:650;padding:13px 22px;border-radius:5px;text-decoration:none}
+.bouton:hover{background:#8f3a1f}
+.ia{position:absolute;z-index:2;background:#202328e6;color:#fff;font-size:13px;line-height:1.35;padding:4px 9px;border-radius:3px;pointer-events:none}
+
+/* barre du haut */
+header nav{display:flex;align-items:center;gap:24px;min-height:72px;font-size:16px;font-weight:550}
+header a{text-decoration:none}
+header nav>a:not(.bouton):hover,header details a:hover{color:var(--brique)}
+.nom{margin-right:auto;padding:8px 0;font:700 20px Archivo,Arial,sans-serif;font-stretch:110%;letter-spacing:-.01em}
+header .bouton{padding:10px 18px}
+header details{display:none;position:relative}
+header summary{cursor:pointer;padding:10px 0}
+header details div{position:absolute;right:0;top:46px;width:210px;background:#fff;border:1px solid var(--trait);padding:8px 18px;z-index:9}
+header details div a{display:block;padding:11px 0}
+
+/* comparaison */
+.ouverture{display:grid;grid-template-columns:auto minmax(0,46ch);justify-content:space-between;align-items:end;gap:14px 48px;padding-block:34px 30px;border-top:1px solid var(--trait)}
+.ouverture p{color:var(--gris)}
+.duel{display:grid;grid-template-columns:minmax(0,.53fr) minmax(0,1fr);gap:28px;align-items:start}
+.duel h2{font-size:20px;font-stretch:106%;margin-bottom:12px;color:var(--gris)}
+.duel .riche h2{color:var(--brique)}
+.fenetre{border:1px solid #c9cbcd;border-radius:10px;overflow:hidden;background:#fff}
+.barre{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;background:#eceeef;border-bottom:1px solid #d4d6d8}
+.barre i{width:9px;height:9px;border-radius:50%;background:#bfc2c5}
+.barre span{flex:1;margin-inline:10px;background:#fff;border-radius:4px;color:#4d5259;font-size:13px;line-height:24px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enseigne{display:flex;align-items:center;gap:8px;height:50px;padding:0 18px;font:700 17px Arial,sans-serif}
+
+/* l’annonce classique : le gabarit courant d’un site d’agence */
+.banale{font:14px/1.5 Arial,Helvetica,sans-serif;color:#4a4d52}
+.banale .fil{padding:9px 18px;border-block:1px solid #e3e4e5;font-size:13px;color:#5f6368}
+.mosaique{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.mosaique button:first-child{grid-column:span 3}
+.mosaique img{aspect-ratio:1.5;height:auto}
+.mosaique button:first-child img{aspect-ratio:1.62}
+.mosaique .suite{position:absolute;right:0;bottom:0;background:#202328e6;color:#fff;padding:5px 9px;font-size:13px}
+.banale .fiche{display:flow-root;padding:16px 18px 18px}
+.banale h3{font:700 18px/1.3 Arial,sans-serif;color:#33363a}
+.banale .resume{margin-top:4px}
+.banale summary{display:none}
+.banale dl{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin:12px 0;border-top:1px solid #e3e4e5}
+.banale dl div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e3e4e5}
+.banale dd{color:#33363a}
+.scans{display:flex;gap:18px;margin-top:14px}
+.scans button{padding:3px 0;display:flex;align-items:center;gap:9px;text-decoration:underline;text-underline-offset:3px}
+.scans img{width:44px;height:62px;border:1px solid #c9cbcd}
+
+/* l’annonce enrichie */
+.ecran{position:relative;aspect-ratio:16/9;background:var(--ardoise);overflow:hidden}
+.ecran>div,.ecran>div>video,.ecran>div>img{position:absolute;inset:0;width:100%;height:100%}
+.ecran .ia{top:12px;right:12px}
+.ecran .vers{position:absolute;z-index:2;right:12px;bottom:12px;padding:9px 15px;font-size:15px}
+.moitie{display:grid;grid-template-columns:1.25fr 1fr;gap:3px;height:100%;background:#fff}
+.moitie figure{position:relative;overflow:hidden}
+.moitie img{position:absolute;inset:0;height:100%}
+.ecran .moitie figcaption{left:12px;right:auto}
+.onglets{display:flex;border-bottom:1px solid var(--trait);padding-inline:10px}
+.onglets button{padding:13px 16px 11px;font-weight:650;border-bottom:3px solid transparent}
+.onglets button:hover{color:var(--brique)}
+.onglets [aria-selected=true]{color:var(--brique);border-color:currentColor}
+.vignettes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:14px 18px 10px;font-size:14px;line-height:1.3}
+.vignettes button{position:relative}
+.vignettes img{aspect-ratio:1.6;margin-bottom:6px}
+.vignettes .ia{top:5px;right:5px;font-size:12px;padding:1px 5px}
+.vignettes [aria-pressed=true] img{outline:3px solid var(--brique)}
+.enplus{padding:12px 18px 18px}
+.enplus p{font:650 18px/1.4 Archivo,Arial,sans-serif}
+.enplus ul{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:4px}
+.enplus li{padding-left:14px;position:relative}
+.enplus li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--brique)}
+.note{margin-top:18px;font-size:15px;color:var(--gris);max-width:90ch}
+
+/* ce que l’acheteur découvre */
+.tete,.lignes>div{display:grid;grid-template-columns:1fr 1.4fr 2.2fr;gap:24px;align-items:baseline}
+.tete{margin-top:34px;padding-bottom:12px;border-bottom:2px solid var(--ardoise);font-weight:650}
+.tete span:last-child{color:var(--brique)}
+.lignes>div{padding:19px 0;border-bottom:1px solid var(--trait)}
+.lignes dt{font-weight:650}
+.lignes .avant{color:var(--gris)}
+.lignes .apres{font:600 21px/1.3 Archivo,Arial,sans-serif;font-stretch:104%}
+
+/* visite 3D */
+.vue{position:relative;aspect-ratio:16/9;overflow:hidden;background:#15181c}
+.vue>img,.vue>video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .45s}
+.vue>.vu{opacity:1}
+.vue>video.vu{transition:none}
+.niveaux{display:flex;gap:2px;background:#fff;color:var(--ardoise);border-radius:5px;padding:4px}
+.niveaux button{padding:9px 15px;border-radius:3px;font-weight:650;font-size:16px;white-space:nowrap}
+.niveaux button:hover{color:var(--brique)}
+.niveaux [aria-pressed=true]{background:var(--ardoise);color:#fff!important}
+.niveaux :focus-visible{outline-color:var(--brique)}
+.ecran [data-visite],.ecran .vue{height:100%;aspect-ratio:auto}
+.ecran .niveaux{position:absolute;z-index:2;left:12px;bottom:12px}
+.ecran .niveaux button{padding:6px 11px;font-size:14px}
+.grande{position:relative;width:min(100%,calc((100vh - 90px)*16/9));margin:36px auto 0}
+.grande .ia{top:18px;left:18px}
+.grande .commandes{position:absolute;z-index:3;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.point{position:absolute;z-index:2;transform:translate(-50%,-50%);background:#fff;color:var(--ardoise);font-size:15px;font-weight:650;line-height:1;padding:9px 12px;border-radius:20px;white-space:nowrap;box-shadow:0 1px 4px #0007}
+.point:hover{background:var(--brique);color:#fff}
+.pieces{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:22px}
+.pieces button{padding:9px 0;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:5px}
+.pieces button:hover{text-decoration-color:#fff}
+.pieces b{font-weight:650;margin-left:7px}
+.surfaces{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;padding-top:30px;border-top:1px solid #ffffff3d}
+.surfaces dt{color:#d9dbde}
+.surfaces div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.surfaces dd{font:650 clamp(28px,3.4vw,50px)/1.15 Archivo,Arial,sans-serif;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
+
+/* plans */
+.plan figcaption h3{margin-bottom:10px}
+.plan dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--trait)}
+.plan dd{flex:none;font-weight:650;white-space:nowrap}
+.plan .image{position:relative;display:block;width:100%}
+.plan .image img{height:auto}
+.plan .image .ia{top:14px;right:14px}
+.plan.rez{display:grid;grid-template-columns:2.1fr 1fr;gap:40px;align-items:end;margin-top:36px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+.deux figcaption{margin-top:18px}
+.film{position:relative;overflow:hidden;background:var(--ardoise)}
+.film video{height:100%}
+.film .ia{top:14px;right:14px}
+.vol{margin-top:56px}
+.vol .film{aspect-ratio:16/9}
+.pause{position:absolute;z-index:2;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:#202328e6;display:grid;place-items:center}
+.pause:hover{background:var(--brique)}
+.pause:focus-visible{outline-color:#fff}
+.pause::before{content:'';width:12px;height:14px;border:solid #fff;border-width:0 4px;box-sizing:border-box}
+.pause.arret::before{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff;margin-left:3px}
+.vol figcaption,.tel figcaption,.paire figcaption,.details figcaption{margin-top:10px}
+
+/* vidéos verticales */
+.reseaux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:clamp(32px,5vw,80px)}
+.texte{position:sticky;top:40px;align-self:start}
+.telephones{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 24px}
+.tel .film{aspect-ratio:9/16;border:7px solid #1d2024;border-radius:30px}
+.tel .film .ia{top:12px;right:12px}
+.tel figcaption{font-weight:650;padding-left:4px}
+
+/* photos */
+.paire{margin-top:48px}
+.paire h3{margin-bottom:14px}
+.paire>div{display:grid;grid-template-columns:1.79fr 1fr;gap:8px}
+.paire figure{display:grid;grid-template-rows:clamp(300px,42vw,600px) auto}
+.paire img{height:100%}
+.paire figcaption,.details figcaption{color:var(--gris);font-size:16px}
+.details{margin-top:64px}
+.details>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.details img{aspect-ratio:4/5}
+
+/* offre et contact */
+.offre{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,8vw,130px)}
+.offre ul,.offre ol{margin-top:26px}
+.offre li{border-top:1px solid #ffffff3d}
+.offre ul li{font:600 clamp(20px,1.9vw,26px)/1.3 Archivo,Arial,sans-serif;font-stretch:105%;padding:13px 0}
+.offre ol li{padding:15px 0}
+.offre ol b{display:block;font:600 20px/1.35 Archivo,Arial,sans-serif;font-stretch:105%}
+.devis{margin-top:22px;font-weight:650}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;padding-block:clamp(56px,7vw,96px)}
+.contact div{margin-right:auto}
+.contact a:not(.bouton){text-underline-offset:5px;padding:10px 0}
+
+dialog{border:0;border-radius:6px;padding:0;width:min(94vw,1100px);max-width:none;color:inherit}
+dialog::backdrop{background:#15181ce6}
+dialog .haut,dialog .bas{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px}
+dialog img{max-height:72vh;object-fit:contain;background:#f3f4f4}
+dialog button{padding:8px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+dialog .bas button+button{margin-left:20px}
+
+@media(max-width:1180px){
+header nav>a:not(.nom):not(.bouton){display:none}
+header details{display:block}
+.point{width:34px;height:34px;padding:0;font-size:0;border:2px solid #fff;background:var(--brique)}
+.point::before,.point::after{content:'';position:absolute;left:50%;top:50%;width:13px;height:2px;background:#fff;transform:translate(-50%,-50%)}
+.point::after{transform:translate(-50%,-50%) rotate(90deg)}
+.point:hover{background:var(--ardoise)}
 }
-@media(max-width:850px){
-.duo,.plans,.offer{grid-template-columns:1fr;gap:32px}
-.duo{max-width:650px;margin:auto}
-.stats,.details{grid-template-columns:1fr 1fr}
-section{padding:48px 0}
-.row{grid-template-columns:1fr 1fr;gap:8px 14px}
-.row>*:first-child{grid-column:span 2}
-.row:first-child>*:first-child{display:none}
+@media(max-width:960px){
+.ouverture{grid-template-columns:1fr}
+.duel{grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:18px}
+.banale dl{grid-template-columns:1fr}
+.scans{gap:12px}
+.scans img{display:none}
+.vignettes{grid-template-columns:repeat(3,1fr)}
+.contact div{width:100%}
+.plan.rez{grid-template-columns:1fr;gap:18px}
+.reseaux{grid-template-columns:1fr}
+.texte{position:static}
+.offre{grid-template-columns:1fr}
+.surfaces{grid-template-columns:1fr 1fr}
 }
-@media(max-width:560px){
-nav{gap:12px;font-size:14px;min-height:65px}
-.name{font-size:17px}
-nav .cta{padding:8px 12px}
-.intro{padding:36px 0 30px}
-.intro p{font-size:16px}
-.url{font-size:10px;width:79%;transform:none}
-.bar{padding:0 10px}
-.phones{grid-template-columns:1fr 1fr;gap:16px 10px}
-.pin{width:22px;height:22px;font-size:15px}
-.levels,.tabs{font-size:14px}
-.viewer:not(.cut) img{height:320px}
-.stats{font-size:14px}
-.pair figcaption{font-size:12px}
-.stage{aspect-ratio:1.65}
+@media(max-width:640px){
+body{font-size:16px}
+header nav{gap:16px;min-height:60px}
+.nom{font-size:18px}
+.ouverture{padding-block:16px 14px;gap:6px}
+.duel h2{font-size:18px;margin-bottom:7px}
+.barre{height:28px}
+.barre span{line-height:19px}
+.enseigne{height:38px;padding-inline:14px;font-size:16px}
+.duel{grid-template-columns:1fr;gap:18px}
+.mosaique{grid-template-columns:2.6fr 1fr;grid-template-rows:repeat(3,auto)}
+.mosaique button:first-child{grid-column:1;grid-row:span 3;position:relative}
+.mosaique button:first-child img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.mosaique img{aspect-ratio:1.75}
+.banale .fil{display:none}
+.banale .fiche{padding:9px 14px 7px}
+.banale h3{font-size:17px}
+.banale .resume{margin-top:1px}
+.banale summary{display:inline-block;cursor:pointer;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+.banale dl{grid-template-columns:1fr 1fr;margin-top:6px}
+.scans{margin-top:0;gap:18px}
+.scans button{padding:5px 0}
+.banale details:not([open])+.scans{float:right;margin-top:-31px}
+.onglets{padding-inline:2px;justify-content:space-between}
+.onglets button{padding:12px 8px 10px;font-size:15px}
+.vignettes{padding:12px 14px 6px}
+.enplus{padding-inline:14px}
+.ecran{aspect-ratio:4/3}
+.ecran .vers{display:none}
+.ecran .niveaux{left:8px;right:8px;bottom:8px;justify-content:space-between}
+.ecran .niveaux button{padding:8px 7px}
+.moitie{grid-template-columns:1fr 1fr}
+.ecran .moitie figcaption{left:8px;top:8px}
+.tete,.lignes>div{grid-template-columns:1fr 1.25fr;gap:4px 16px}
+.tete span:first-child{display:none}
+.lignes>div{padding:15px 0}
+.lignes dt{grid-column:span 2}
+.lignes .apres{font-size:18px}
+.grande{margin-top:24px}
+.grande .ia{top:10px;left:10px}
+.grande .commandes{position:static;flex-direction:column;align-items:stretch;padding:10px var(--bord) 0}
+.grande .niveaux{justify-content:space-between}
+.grande .niveaux button{padding:11px 9px;font-size:15px}
+.grande .bouton{text-align:center}
+.point{width:28px;height:28px}
+.pieces{display:block;margin-top:14px}
+.pieces button{display:flex;width:100%;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff2e;text-decoration:none}
+.surfaces{gap:22px 16px;margin-top:30px;padding-top:24px}
+.surfaces dt{font-size:15px}
+.deux{grid-template-columns:1fr}
+.vol{margin-inline:calc(var(--bord)*-1)}
+.vol figcaption{padding-inline:var(--bord)}
+.telephones{grid-template-columns:1fr 1fr;gap:24px 12px}
+.tel .film{border-width:5px;border-radius:24px}
+.paire{margin-top:38px}
+.paire>div{grid-template-columns:1fr;gap:16px}
+.paire figure{display:block}
+.paire figure img{height:auto;aspect-ratio:1.5}
+.paire figure:last-child img{aspect-ratio:1}
+.details>div{grid-template-columns:1fr 1fr;gap:16px 8px}
+.details figure:first-child{grid-column:span 2}
+.details figure:first-child img{aspect-ratio:1.1}
+.contact .bouton{width:100%;text-align:center}
 }
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.vue>img{transition:none}}
 </style>
-<header><nav class="wrap"><a class="name" href="#">Youri Karamyan<span>.</span></a>
-<a href="#comparaison">Comparaison</a><a href="#apports">Les ajouts</a><a href="#visite">Visite 3D</a><a href="#plans">Plans</a><a href="#videos">Vidéos</a><a href="#photos">Photos</a><a href="#offre">Offre</a>
-<details><summary>Menu</summary><div></div></details><a class="cta" href="#contact">Contact ↗</a></nav></header>
+</head>
+<body>
+<header class="cadre"><nav aria-label="Sections">
+<a class="nom" href="#haut">Youri Karamyan</a>
+<a href="#haut">Comparaison</a><a href="#apports">Les ajouts</a><a href="#visite">Visite 3D</a><a href="#plans">Plans 3D</a><a href="#videos">Vidéos</a><a href="#photos">Photos</a><a href="#offre">Offre</a>
+<details><summary>Menu</summary><div></div></details>
+<a class="bouton" href="#contact">Contact</a>
+</nav></header>
+
 <main>
-<div class="wrap" id="comparaison">
-<div class="intro"><h1>Une villa, <span>deux annonces.</span></h1>
-<p>À Herstal, j’ai repris les photos et les plans d’une villa pour enrichir l’annonce avec la 3D et la vidéo.</p></div>
-<div class="duo">
-<div><div class="label">L’annonce classique</div>
-<div class="window"><div class="chrome"></div>
-<div class="stage grid"><img src="media/agence-1.webp" alt="Jardin et façade arrière"><img src="media/agence-8.webp" alt="Séjour"><img src="media/agence-9.webp" alt="Cuisine"><img src="media/agence-20.webp" alt="Terrasse"><button id="more">+ 23 photos</button></div>
-<div class="copy"><h3>Villa 4 façades avec piscine, Herstal</h3>
-<p class="facts">3 chambres · 1 bureau · 2 garages · Jardin</p>
-<p>Située rue Léonard Jelotte, cette villa dispose d’un séjour avec cuisine ouverte. À l’extérieur, vous profitez d’une terrasse et d’un jardin avec piscine.</p>
-<div class="docs"><a href="media/agence-28.webp">↗ Plan du rez</a><a href="media/agence-29.webp">↗ Plan de l’étage</a></div></div></div></div>
-<div><div class="label accent">L’annonce avec 3D et vidéo</div>
-<div class="window"><div class="chrome"></div>
-<div class="stage" tabindex="0" id="screen" role="tabpanel"></div>
-<div class="tabs" role="tablist" aria-label="Médias de la villa"></div>
-<div class="thumb"></div>
-<div class="extra"><span>Visite interactive</span><span>3 niveaux en 3D</span><span>Vidéo</span><span>Images d’ambiance</span></div></div></div>
+<div class="cadre" id="haut">
+<div class="ouverture"><h1>La même villa, deux annonces</h1>
+<p>J’ai repris les photos et les plans d’une villa à Herstal. J’en ai tiré une vidéo, une visite 3D et des plans 3D.</p></div>
+
+<div class="duel">
+<div>
+<h2>L’annonce classique</h2>
+<div class="fenetre banale">
+<div class="chrome"></div>
+<p class="fil">À vendre &gt; Herstal &gt; Villa</p>
+<div class="mosaique">
+<button data-photo="1"><img src="media/agence-1.webp" alt="Jardin et façade arrière de la villa, en plein jour" width="1050" height="700"></button>
+<button data-photo="8"><img src="media/agence-8.webp" alt="Séjour" width="1050" height="700"></button>
+<button data-photo="9"><img src="media/agence-9.webp" alt="Cuisine" width="1600" height="1066"></button>
+<button data-photo="20"><img src="media/agence-20.webp" alt="Terrasse et piscine" width="1050" height="700"></button>
+<button class="suite" data-photo="2">+ 23 photos</button>
 </div>
-<p class="note">Ces deux annonces sont des maquettes. « Votre agence » remplace le nom de l’agence. Les photos de la première annonce proviennent de l’annonce réelle.</p>
+<div class="fiche">
+<h3>Villa 4 façades avec piscine, Herstal</h3>
+<p class="resume">3 chambres, 1 bureau, 2 garages</p>
+<details open><summary>Lire l’annonce</summary>
+<dl><div><dt>Type</dt><dd>Villa</dd></div><div><dt>Façades</dt><dd>4</dd></div><div><dt>Chambres</dt><dd>3</dd></div><div><dt>Garages</dt><dd>2</dd></div><div><dt>Jardin</dt><dd>Oui</dd></div><div><dt>Piscine</dt><dd>Oui</dd></div></dl>
+<p>Cette villa dispose d’un séjour avec cuisine ouverte. À l’extérieur, vous profitez d’une terrasse et d’un jardin avec piscine.</p>
+</details>
+<div class="scans"><button data-scan="28"><img src="media/agence-28.webp" alt="" width="1066" height="1600">Plan du rez</button><button data-scan="29"><img src="media/agence-29.webp" alt="" width="1066" height="1600">Plan de l’étage</button></div>
+</div></div></div>
+
+<div class="riche">
+<h2>La même annonce avec mon travail</h2>
+<div class="fenetre">
+<div class="chrome"></div>
+<div class="ecran">
+<div role="tabpanel" id="p0" aria-labelledby="o0"><video data-film="La villa en vidéo" src="media/ouverture.mp4" poster="media/affiche-ouverture.webp" preload="auto" muted loop playsinline></video><span class="ia">Projection IA</span></div>
+<div role="tabpanel" id="p1" aria-labelledby="o1" hidden><div data-visite></div><span class="ia">Projection IA</span><a class="bouton vers" href="visite/index.html">Ouvrir la visite 3D</a></div>
+<div role="tabpanel" id="p2" aria-labelledby="o2" hidden><img src="media/coupe-rez.webp" alt="Rez-de-chaussée en coupe 3D"><span class="ia">Projection IA</span><a class="bouton vers" href="#plans">Voir les surfaces</a></div>
+<div role="tabpanel" id="p3" aria-labelledby="o3" hidden><div class="moitie"><figure><img src="media/agence-9.webp" alt="Cuisine, photo de l’agence"><figcaption class="ia">Photo de l’agence</figcaption></figure><figure><img src="media/cuisine.webp" alt="Cuisine, image d’ambiance" style="object-position:50% 30%"><figcaption class="ia">Projection IA</figcaption></figure></div><a class="bouton vers" href="#photos">Comparer les photos</a></div>
 </div>
-<section class="wrap" id="apports"><h2>Ce que l’acheteur découvre en plus</h2>
-<div id="rows"><div class="row"><b></b><b>Annonce d’origine</b><b class="accent">Avec la 3D et la vidéo</b></div></div></section>
-<section class="dark" id="visite"><div class="wrap"><h2>La visite 3D</h2>
-<div class="levels"></div><div class="viewer"></div><div class="roomlist"></div>
-<div class="stats"><div><strong>51,44 m²</strong>Séjour et cuisine</div><div><strong>42,97 m²</strong>Garage double</div><div><strong>≈ 91 m²</strong>Grenier en trois pièces</div><div><strong>43,97 m²</strong>Terrasse</div></div></div></section>
-<section class="wrap" id="plans"><h2>Les plans d’architecte en 3D</h2><p>Choisissez une coupe pour explorer les pièces et leurs surfaces.</p><div class="plans"></div>
-<figure class="flight"><div class="media"></div><figcaption>De la façade à la vue en coupe</figcaption></figure></section>
-<section class="wrap" id="videos"><h2>Les vidéos pour les réseaux sociaux</h2>
-<p>Le jardin et la vue aérienne sont animés à partir de photos. Les quatre autres séquences sont des plans bruts. Je monte moi-même la vidéo finale de 15 à 20 secondes.</p><div class="phones"></div></section>
-<section class="wrap" id="photos"><h2>De la photo de l’agence à l’image d’ambiance</h2>
-<div class="pairs"></div><h3 style="margin-top:44px">Les détails de la maison</h3><div class="details"></div>
-<p class="note">Les visuels marqués « IA » sont des projections non contractuelles.</p></section>
-<section class="dark" id="offre"><div class="wrap offer"><div><h2>Ce que je livre</h2><ul><li>Visite 3D en ligne et plans 3D par niveau</li><li>Plans vidéo verticaux et montage de 15 à 20 secondes</li><li>Images d’ambiance</li><li>Mention IA sur chaque projection</li></ul><b>Tarif et délai sur devis.</b></div>
-<div><h2>Les trois étapes</h2><ol><li>Vous m’envoyez les photos, les plans et les surfaces du bien.</li><li>Je prépare les visuels. Vous validez chaque image.</li><li>Vous recevez tous les fichiers, classés et nommés.</li></ol></div></div></section>
+<div class="onglets" role="tablist" aria-label="Médias de la villa"><button role="tab" id="o0" aria-controls="p0">Vidéo</button><button role="tab" id="o1" aria-controls="p1">Visite 3D</button><button role="tab" id="o2" aria-controls="p2">Plans 3D</button><button role="tab" id="o3" aria-controls="p3">Photos</button></div>
+<div class="vignettes">
+<button data-onglet="0"><img src="media/affiche-jardin.webp" alt="" style="object-position:50% 42%"><span class="ia">IA</span>Vidéo</button>
+<button data-onglet="1"><img src="media/facade.webp" alt=""><span class="ia">IA</span>Visite 3D</button>
+<button data-onglet="2" data-coupe="rez"><img src="media/coupe-rez.webp" alt=""><span class="ia">IA</span>Plan du rez</button>
+<button data-onglet="2" data-coupe="etage"><img src="media/coupe-etage.webp" alt=""><span class="ia">IA</span>Plan de l’étage</button>
+<button data-onglet="2" data-coupe="grenier"><img src="media/coupe-grenier.webp" alt=""><span class="ia">IA</span>Plan du grenier</button>
+<button data-onglet="3"><img src="media/cuisine.webp" alt="" style="object-position:50% 30%"><span class="ia">IA</span>Ambiance</button>
+</div>
+<div class="enplus"><p>En plus dans cette annonce</p><ul><li>Une vidéo</li><li>Une visite 3D</li><li>Trois plans 3D avec surfaces</li><li>Des images d’ambiance</li></ul></div>
+</div></div>
+</div>
+<p class="note">Ces deux fenêtres sont des maquettes. « Votre agence » remplace le nom de l’agence. Les photos de l’annonce classique sont celles de l’annonce réelle.</p>
+</div>
+
+<section class="cadre bande" id="apports">
+<h2>Ce que l’acheteur découvre en plus</h2>
+<div class="tete"><span></span><span>L’annonce d’origine</span><span>Avec mon travail</span></div>
+<dl class="lignes">
+<div><dt>Plans</dt><dd class="avant">Deux plans scannés</dd><dd class="apres">Trois niveaux ouverts en 3D, avec leurs surfaces</dd></div>
+<div><dt>Visite</dt><dd class="avant">27 photos de jour</dd><dd class="apres">Une visite 3D, de la façade à chaque pièce</dd></div>
+<div><dt>Vidéo</dt><dd class="avant">Des photos fixes</dd><dd class="apres">Un vol de la façade vers chaque niveau</dd></div>
+<div><dt>Réseaux sociaux</dt><dd class="avant">Les photos de l’annonce</dd><dd class="apres">Une vidéo verticale de 15 à 20 secondes</dd></div>
+<div><dt>Ambiance</dt><dd class="avant">La maison en plein jour</dd><dd class="apres">Le jardin à la tombée du jour, la terrasse aménagée</dd></div>
+</dl>
+</section>
+
+<section class="ardoise bande" id="visite">
+<div class="cadre"><h2>La visite 3D</h2>
+<p class="chapeau">Choisissez un niveau, puis une pièce. Vous voyez sa photo réelle et sa surface.</p></div>
+<div class="grande" id="grande"><div data-visite="pieces"></div><span class="ia">Projection IA, non contractuelle</span></div>
+<div class="cadre"><div class="pieces" id="pieces"></div>
+<dl class="surfaces"><div><dt>Séjour et cuisine</dt><dd>51,44 m²</dd></div><div><dt>Garage double</dt><dd>42,97 m²</dd></div><div><dt>Grenier en trois pièces</dt><dd>91,55 m²</dd></div><div><dt>Terrasse</dt><dd>43,97 m²</dd></div></dl></div>
+</section>
+
+<section class="cadre bande" id="plans">
+<h2>Les plans d’architecte en 3D</h2>
+<p class="chapeau">Chaque niveau s’ouvre vu d’en haut. L’acheteur situe chaque pièce et lit sa surface.</p>
+<figure class="plan rez"><button class="image" data-niveau="rez"><img src="media/coupe-rez.webp" width="1260" height="840" alt="Explorer le rez-de-chaussée en 3D : séjour, cuisine, hall, buanderies et garage double" loading="lazy"><span class="ia">Projection IA</span></button>
+<figcaption><h3>Rez-de-chaussée</h3><dl><div><dt>Séjour et cuisine</dt><dd>51,44 m²</dd></div><div><dt>Hall</dt><dd>10,82 m²</dd></div><div><dt>Buanderie côté jardin</dt><dd>10,24 m²</dd></div><div><dt>Buanderie côté rue</dt><dd>14,74 m²</dd></div><div><dt>Garage double, deux portes de 2,50&nbsp;m</dt><dd>42,97 m²</dd></div><div><dt>Garage simple</dt><dd>24,53 m²</dd></div><div><dt>Terrasse</dt><dd>43,97 m²</dd></div></dl></figcaption></figure>
+<div class="deux">
+<figure class="plan"><button class="image" data-niveau="etage"><img src="media/coupe-etage.webp" width="840" height="560" alt="Explorer l’étage en 3D : trois chambres, un bureau et une salle de bain" loading="lazy"><span class="ia">Projection IA</span></button>
+<figcaption><h3>Étage</h3><dl><div><dt>Chambre 1</dt><dd>15,25 m²</dd></div><div><dt>Chambre 2</dt><dd>15,94 m²</dd></div><div><dt>Chambre 3</dt><dd>15,56 m²</dd></div><div><dt>Bureau</dt><dd>8,14 m²</dd></div><div><dt>Salle de bain</dt><dd>14,04 m²</dd></div></dl></figcaption></figure>
+<figure class="plan"><button class="image" data-niveau="grenier"><img src="media/coupe-grenier.webp" width="840" height="560" alt="Explorer le grenier en 3D : trois pièces en enfilade" loading="lazy"><span class="ia">Projection IA</span></button>
+<figcaption><h3>Grenier</h3><dl><div><dt>Première pièce</dt><dd>32,31 m²</dd></div><div><dt>Deuxième pièce</dt><dd>28,69 m²</dd></div><div><dt>Troisième pièce</dt><dd>30,55 m²</dd></div></dl></figcaption></figure>
+</div>
+<figure class="vol"><div class="film"><video data-film="Vol de la façade vers le grenier" src="media/vol.mp4" poster="media/affiche-vol.webp" preload="none" muted loop playsinline></video><span class="ia">Projection IA, non contractuelle</span></div><figcaption>Le vol de la façade vers le grenier</figcaption></figure>
+</section>
+
+<section class="cadre bande reseaux" id="videos" style="padding-top:0">
+<div class="texte"><h2>Les vidéos pour les réseaux sociaux</h2>
+<p class="chapeau">Voici six plans verticaux bruts. Je les monte en une vidéo de 15 à 20 secondes.</p></div>
+<div class="telephones">
+<figure class="tel"><div class="film"><video data-film="Jardin, du jour à la nuit" src="media/jardin.mp4" poster="media/affiche-jardin.webp" preload="none" muted loop playsinline></video><span class="ia">Projection IA</span></div><figcaption>Jardin, du jour à la nuit</figcaption></figure>
+<figure class="tel"><div class="film"><video data-film="Recul en drone" src="media/recul.mp4" poster="media/affiche-recul.webp" preload="none" muted loop playsinline></video><span class="ia">Projection IA</span></div><figcaption>Recul en drone</figcaption></figure>
+<figure class="tel"><div class="film"><video data-film="Cuisine" src="media/cuisine.mp4" poster="media/affiche-cuisine.webp" preload="none" muted loop playsinline></video><span class="ia">Projection IA</span></div><figcaption>Cuisine</figcaption></figure>
+<figure class="tel"><div class="film"><video data-film="Séjour" src="media/sejour.mp4" poster="media/affiche-sejour.webp" preload="none" muted loop playsinline></video><span class="ia">Projection IA</span></div><figcaption>Séjour</figcaption></figure>
+<figure class="tel"><div class="film"><video data-film="Hall d’entrée" src="media/hall.mp4" poster="media/affiche-hall.webp" preload="none" muted loop playsinline></video><span class="ia">Projection IA</span></div><figcaption>Hall d’entrée</figcaption></figure>
+<figure class="tel"><div class="film"><video data-film="Terrasse aménagée" src="media/terrasse.mp4" poster="media/affiche-terrasse.webp" preload="none" muted loop playsinline></video><span class="ia">Projection IA</span></div><figcaption>Terrasse aménagée</figcaption></figure>
+</div>
+</section>
+
+<section class="cadre bande" id="photos" style="padding-top:0">
+<h2>De la photo de l’agence à l’image d’ambiance</h2>
+<p class="chapeau">Le cadrage et la lumière changent. Vous validez chaque image avant sa diffusion.</p>
+<article class="paire"><h3>Cuisine</h3><div><figure><img src="media/agence-9.webp" alt="Cuisine équipée et table, photo de l’agence" loading="lazy"><figcaption>Photo de l’agence</figcaption></figure><figure><img src="media/cuisine.webp" alt="Cuisine en fin de journée, vue depuis la table" style="object-position:50% 42%" loading="lazy"><figcaption>Image d’ambiance, projection IA</figcaption></figure></div></article>
+<article class="paire"><h3>Entrée et garages</h3><div><figure><img src="media/agence-4.webp" alt="Façade avant et garages, photo de l’agence" loading="lazy"><figcaption>Photo de l’agence</figcaption></figure><figure><img src="media/entree.webp" alt="Façade avant et garages en lumière rasante" style="object-position:50% 45%" loading="lazy"><figcaption>Image d’ambiance, projection IA</figcaption></figure></div></article>
+<article class="paire"><h3>Salle de bain</h3><div><figure><img src="media/agence-16.webp" alt="Salle de bain au damier bleu et blanc, photo de l’agence" loading="lazy"><figcaption>Photo de l’agence</figcaption></figure><figure><img src="media/damier.webp" alt="Baignoire et damier vus au ras du sol" style="object-position:50% 25%" loading="lazy"><figcaption>Image d’ambiance, projection IA</figcaption></figure></div></article>
+<article class="paire"><h3>Toiture et panneaux solaires</h3><div><figure><img src="media/agence-27.webp" alt="Vue aérienne de la villa, photo de l’agence" loading="lazy"><figcaption>Photo de l’agence</figcaption></figure><figure><img src="media/panneaux.webp" alt="Panneaux solaires vus le long du toit" style="object-position:50% 55%" loading="lazy"><figcaption>Image d’ambiance, projection IA</figcaption></figure></div></article>
+<div class="details"><h3>Les détails de la maison</h3><div>
+<figure><img src="media/garage.webp" alt="Garage simple et cour" style="object-position:50% 45%" loading="lazy"><figcaption>Garage simple, projection IA</figcaption></figure>
+<figure><img src="media/poele.webp" alt="Mur du poêle et salle à manger" loading="lazy"><figcaption>Mur du poêle, projection IA</figcaption></figure>
+<figure><img src="media/reflet.webp" alt="Reflet du jardin dans une fenêtre" loading="lazy"><figcaption>Reflet du jardin, projection IA</figcaption></figure>
+</div></div>
+<p class="note">Les visuels marqués « IA » sont des projections non contractuelles.</p>
+</section>
+
+<section class="ardoise bande" id="offre"><div class="cadre offre">
+<div><h2>Ce que je livre pour chaque bien</h2>
+<ul><li>Une visite 3D en ligne</li><li>Un plan 3D par niveau</li><li>Des plans vidéo verticaux</li><li>Une vidéo montée de 15 à 20 secondes</li><li>Des images d’ambiance</li><li>Une mention IA claire sur chaque projection</li></ul></div>
+<div><h2>Comment ça se passe</h2>
+<ol><li><b>Vous m’envoyez le dossier.</b>Il contient les photos, les plans et les surfaces du bien.</li><li><b>Je prépare les visuels.</b>Vous validez chaque image.</li><li><b>Vous recevez tous les fichiers.</b>Ils sont rangés et nommés.</li></ol>
+<p class="devis">Le tarif et le délai sont fixés sur devis.</p></div>
+</div></section>
 </main>
-<footer id="contact"><div class="wrap"><div style="margin-right:auto"><h2>Parlons de votre bien</h2><p>Youri Karamyan, étudiant en E-Business à Liège</p></div><a href="https://yourikaramyan.com">yourikaramyan.com ↗</a><a class="cta" href="https://www.linkedin.com/in/youri-karamyan-4458a4249">Me contacter sur LinkedIn ↗</a></div></footer>
-<dialog aria-label="Photos de la villa"><button onclick="this.parentElement.close()">Fermer ×</button><h3></h3><img alt=""><p></p></dialog>
+
+<footer class="cadre contact" id="contact">
+<div><h2>Parlons de votre prochain bien</h2><p class="chapeau">Youri Karamyan, étudiant en E-Business à Liège</p></div>
+<a href="https://yourikaramyan.com">yourikaramyan.com</a>
+<a class="bouton" href="https://www.linkedin.com/in/youri-karamyan-4458a4249">Me contacter sur LinkedIn</a>
+</footer>
+
+<dialog aria-labelledby="d-titre"><div class="haut"><h3 id="d-titre"></h3><button data-fermer>Fermer</button></div><img alt=""><div class="bas"><p></p><span hidden><button data-pas="-1">Précédente</button><button data-pas="1">Suivante</button></span></div></dialog>
+
 <script>
-const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
-const menu=$('details')
-$('details div').innerHTML=all('nav>a[href^="#"]:not(.name):not(.cta)').map(a=>a.outerHTML).join('')
+const $=(q,r=document)=>r.querySelector(q), tous=(q,r=document)=>[...r.querySelectorAll(q)]
+const calme=matchMedia('(prefers-reduced-motion: reduce)')
+
+// menu du téléphone
+const menu=$('header details')
+$('div',menu).innerHTML=tous('header nav>a:not(.nom):not(.bouton)').map(a=>a.outerHTML).join('')
 menu.onclick=e=>{if(e.target.closest('a'))menu.open=false}
-for(const el of all('.chrome'))el.innerHTML='<div class="bar"><i></i><i></i><i></i><span class="url">votre-agence.be/a-vendre/herstal-villa</span></div><div class="brand"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 21V10L12 2l10 8v11H2Zm6 0V11l4-3 4 3v10"/></svg>Votre agence</div>'
-const badge='<span class="badge">IA</span>'
-const photo=(file,title,ai=false)=>`<img loading="lazy" src="media/${file}.webp" alt="${title}">${ai?badge:''}`
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const observer=new IntersectionObserver(entries=>{
- for(const {target:v,isIntersecting} of entries){
-  if(!v.isConnected || reduce.matches)continue
-  if(isIntersecting && !v.dataset.stopped)v.play().catch(err=>{if(err.name!=='AbortError'){v.controls=true;v.parentElement?.querySelector('.pause')?.remove()}})
+
+// même adresse et même en-tête dans les deux fenêtres
+for(const el of tous('.chrome'))el.innerHTML='<div class="barre"><i></i><i></i><i></i><span>votre-agence.be/a-vendre/herstal-villa</span></div><div class="enseigne"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 21V10L12 2l10 8v11H2Zm6 0V11l4-3 4 3v10"/></svg>Votre agence</div>'
+if(matchMedia('(max-width:640px)').matches)$('.banale details').open=false
+
+// vidéos : elles tournent quand elles sont à l’écran, sauf si le visiteur réduit les animations
+const guet=new IntersectionObserver(vues=>{
+ for(const {target:v,isIntersecting} of vues){
+  if(calme.matches)continue
+  if(isIntersecting&&!v.dataset.arret)v.play().catch(e=>{if(e.name!=='AbortError')v.controls=true})
   else v.pause()
  }
-})
-function movie(box,file,title,ai=true){
- box.innerHTML=`<video aria-label="${title}" preload="metadata" playsinline muted loop src="media/${file}.mp4#t=0.01"></video>${ai?badge:''}`
- const v=box.firstChild
+},{threshold:.15})
+const films=tous('video[data-film]')
+for(const v of films){
+ const nom=v.dataset.film
  v.muted=true
- if(reduce.matches){v.controls=true;return}
- const btn=document.createElement('button')
- box.append(btn)
- btn.className='pause'
- function state(){
-  btn.textContent=v.paused?'▶':'Ⅱ'
-  btn.setAttribute('aria-label',(v.paused?'Lire ':'Mettre en pause ')+title)
+ v.setAttribute('aria-label',nom)
+ const b=document.createElement('button')
+ b.className='pause'
+ const etat=()=>{b.classList.toggle('arret',v.paused);b.setAttribute('aria-label',(v.paused?'Lire : ':'Mettre en pause : ')+nom)}
+ b.onclick=()=>{if(v.paused){delete v.dataset.arret;v.play()}else{v.dataset.arret='1';v.pause()}}
+ v.onplay=v.onpause=etat
+ etat()
+ v.after(b)
+}
+function regler(){
+ for(const v of films){
+  v.controls=calme.matches
+  v.nextElementSibling.hidden=calme.matches
+  guet.unobserve(v)
+  if(calme.matches)v.pause()
+  else guet.observe(v)
  }
- btn.onclick=()=>{if(v.paused){delete v.dataset.stopped;v.play()}else{v.dataset.stopped='1';v.pause()}}
- v.onplay=v.onpause=state
- state()
- observer.observe(v)
 }
-reduce.onchange=()=>all('video').forEach(v=>{
- observer.unobserve(v)
- v.pause()
- v.controls=true
- v.parentElement.querySelector('.pause')?.remove()
-})
-const tabs=['Vidéo','Visite 3D','Plans 3D','Photos']
-const choices=[['soir',0,'Villa au crépuscule'],['agence-4',1,'Façade'],['rez',2,'Rez-de-chaussée'],['cuisine',3,'Cuisine'],['rampe',3,'Escalier']]
-$('.tabs').innerHTML=tabs.map((s,k)=>`<button role="tab" id="tab${k}" aria-controls="screen">${s}</button>`).join('')
-$('.thumb').innerHTML=choices.map(([f,k,n])=>`<button aria-label="${tabs[k]}, ${n}">${photo(f,n,k!==1)}</button>`).join('')
-const buttons=all('[role=tab]'), thumbs=all('.thumb button')
-function show(index){
- const [file,k,title]=choices[index],box=$('#screen')
- buttons.forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1})
- thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
- box.setAttribute('aria-labelledby','tab'+k)
- if(box.firstChild?.tagName==='VIDEO')observer.unobserve(box.firstChild)
- if(!k)movie(box,'villa','la villa à Herstal')
- else box.innerHTML=photo(file,title,k!==1)+`<a class="inside" href="#${['','visite','plans','photos'][k]}">${['','Ouvrir la visite 3D','Explorer les niveaux','Comparer les photos'][k]} ↗</a>`
+calme.onchange=regler
+regler()
+
+// fenêtre photo
+const fenetre=$('dialog'), pas=$('.bas span',fenetre)
+let numero=0
+function ouvrirPhoto(n,titre,info,galerie=false){
+ $('h3',fenetre).textContent=titre
+ $('img',fenetre).src='media/agence-'+n+'.webp'
+ $('img',fenetre).alt=titre
+ $('p',fenetre).textContent=info
+ pas.hidden=!galerie
+ numero=n
+ if(!fenetre.open)fenetre.showModal()
 }
-buttons.forEach((b,i)=>{
- b.onclick=()=>show(i)
- b.onkeydown=e=>{
-  const n={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key]
-  if(n!==undefined){e.preventDefault();buttons[n].focus();show(n)}
+const galerie=n=>ouvrirPhoto(n,'Photo '+n+' sur 27','Photo de l’agence',true)
+const avancer=d=>galerie((numero-1+d+27)%27+1)
+tous('[data-photo]').forEach(b=>b.onclick=()=>galerie(+b.dataset.photo))
+tous('[data-scan]').forEach(b=>b.onclick=()=>ouvrirPhoto(+b.dataset.scan,b.textContent,'Plan de l’annonce d’origine'))
+tous('[data-pas]').forEach(b=>b.onclick=()=>avancer(+b.dataset.pas))
+$('[data-fermer]').onclick=()=>fenetre.close()
+fenetre.onclick=e=>{if(e.target===fenetre)fenetre.close()}
+fenetre.onkeydown=e=>{
+ if(pas.hidden)return
+ if(e.key==='ArrowRight')avancer(1)
+ if(e.key==='ArrowLeft')avancer(-1)
+}
+
+// visite : une image par niveau, un vol vidéo depuis la façade
+const NIVEAUX={
+ facade:['Façade','La villa vue du ciel, côté rue, en début de soirée',[]],
+ rez:['Rez','Le rez-de-chaussée vu d’en haut',[
+  ['Séjour','51,44 m²',8,48,42],['Cuisine','dans le séjour',9,46.8,57.5],['Hall','10,82 m²',10,58.6,50.5],
+  ['Buanderies','10,24 et 14,74 m²',17,67.6,37],['Garage double','42,97 m²',18,83.9,72],
+  ['Garage simple','24,53 m²',19,12,62],['Terrasse','43,97 m²',20,38.6,50]]],
+ etage:['Étage','L’étage vu d’en haut',[
+  ['Chambre 1','15,25 m²',12,48.6,34.4],['Chambre 2','15,94 m²',13,48.6,44.6],['Chambre 3','15,56 m²',14,67,34.4],
+  ['Bureau','8,14 m²',15,58.3,31.4],['Salle de bain','14,04 m²',16,68.2,46]]],
+ grenier:['Grenier','Le grenier vu d’en haut',[['Grenier','32,31, 28,69 et 30,55 m²',22,57,39]]]
+}
+function visite(racine){
+ const complete=racine.dataset.visite==='pieces'
+ racine.innerHTML='<div class="vue">'+Object.entries(NIVEAUX).map(([k,[,alt]])=>`<img data-k="${k}" src="media/${k}.webp" alt="${alt}" width="1600" height="900" loading="lazy">`).join('')+'<video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>'
+ const barre=document.createElement('div')
+ barre.className='niveaux'
+ barre.setAttribute('role','group')
+ barre.setAttribute('aria-label','Niveaux de la villa')
+ barre.innerHTML=Object.entries(NIVEAUX).map(([k,[n]])=>`<button data-k="${k}">${n}</button>`).join('')
+ if(complete){
+  const c=document.createElement('div')
+  c.className='commandes'
+  c.append(barre)
+  c.insertAdjacentHTML('beforeend','<a class="bouton" href="visite/index.html">Ouvrir la visite 3D</a>')
+  racine.append(c)
+ }else racine.append(barre)
+ const vue=$('.vue',racine), film=$('video',vue)
+ film.muted=true
+ let ici=null, tour=0
+ function poser(k){
+  tous('img',vue).forEach(i=>{const oui=i.dataset.k===k;i.classList.toggle('vu',oui);i.setAttribute('aria-hidden',!oui)})
+  film.classList.remove('vu')
+  if(!complete)return
+  for(const [n,s,num,x,y] of NIVEAUX[k][2]){
+   const p=document.createElement('button'), l=document.createElement('button'), b=document.createElement('b')
+   p.className='point'
+   p.style.left=x+'%'
+   p.style.top=y+'%'
+   p.textContent=p.title=n
+   b.textContent=s
+   l.append(n,b)
+   p.onclick=l.onclick=()=>ouvrirPhoto(num,n,(n==='Cuisine'?'Dans le séjour de 51,44 m²':s)+'. Photo de l’agence.')
+   vue.append(p)
+   $('#pieces').append(l)
+  }
  }
-})
-thumbs.forEach((b,i)=>b.onclick=()=>show(i))
-show(0)
-$('#rows').innerHTML+=[
- ['Plans','Deux plans scannés','Trois coupes en 3D avec les surfaces'],
- ['Visite','27 photos de jour','Un parcours par niveau avec les photos de chaque pièce'],
- ['Vidéo','Photos fixes','Un vol de la façade vers les pièces'],
- ['Réseaux sociaux','Photos de l’annonce','Un montage vertical de 15 à 20 secondes'],
- ['Ambiance','Pièces en journée','Des idées d’aménagement et le jardin à la tombée du jour']
-].map(([a,b,c])=>`<div class="row"><b>${a}</b><span>${b}</span><span>${c}</span></div>`).join('')
-const dialog=$('dialog')
-function openPhoto(n,title,info){
- $('dialog h3').textContent=title
- $('dialog img').src='media/agence-'+n+'.webp'
- $('dialog img').alt=title
- $('dialog p').textContent=info
- if(!dialog.open)dialog.showModal()
-}
-function gallery(n){
- openPhoto(n,'Photo '+n+' sur 27','')
- $('dialog p').innerHTML='<button>Suivante →</button><button>← Précédente</button>'
- const [next,prev]=all('dialog p button')
- next.onclick=()=>gallery(n%27+1)
- prev.onclick=()=>gallery((n+25)%27+1)
-}
-$('#more').onclick=()=>gallery(2)
-all('.grid img').forEach((img,k)=>{
- img.style.cursor='zoom-in'
- img.onclick=()=>gallery([1,8,9,20][k])
-})
-dialog.onkeydown=e=>{
- if(!$('dialog p button'))return
- if(e.key==='ArrowRight')$('dialog p button').click()
- if(e.key==='ArrowLeft')$('dialog p button:last-child').click()
-}
-const levels=[
- ['Façade','agence-4',[]],
- ['Rez-de-chaussée','rez',[
- ['Séjour et cuisine','51,44 m²',8,39,34],['Cuisine','Ouverte sur le séjour de 51,44 m²',9,40,50],
- ['Hall','10,82 m²',10,53,49],['Buanderies','10,24 et 14,74 m²',17,68,33],
- ['Garage double','42,97 m², deux portes de 2,50 m',18,85,58],['Garage simple','24,53 m²',19,14,73],
- ['Terrasse','43,97 m²',20,24,44]]],
- ['Étage','etage',[
- ['Chambre 1','15,25 m²',12,39,22],['Chambre 2','15,94 m²',13,38,43],
- ['Chambre 3','15,56 m²',14,68,24],['Bureau','8,14 m²',15,53,21],['Salle de bain','14,04 m²',16,68,41]]],
- ['Grenier','grenier',[['Grenier','Trois pièces de 32,31, 28,69 et 30,55 m²',22,45,29]]]
-]
-$('.levels').innerHTML=['Façade','Rez','Étage','Grenier'].map(n=>'<button>'+n+'</button>').join('')
-function level(i){
- const [name,f,rooms]=levels[i],view=$('.viewer')
- all('.levels button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
- view.classList.toggle('cut',i!==0)
- view.innerHTML=photo(f,name,!!i)
- $('.roomlist').replaceChildren()
- if(!i){
-  view.innerHTML+='<button class="cta">Ouvrir la visite 3D</button>'
-  $('.viewer button').onclick=()=>{level(1);$('.levels button:nth-child(2)').focus({preventScroll:true})}
+ function aller(k){
+  if(k===ici)return
+  const vol=ici==='facade'&&!calme.matches, t=++tour
+  ici=k
+  tous('button',barre).forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))
+  if(complete){tous('.point',vue).forEach(p=>p.remove());$('#pieces').replaceChildren()}
+  film.pause()
+  if(!vol)return poser(k)
+  // une vidéo absente ou trop lente laisse simplement la place à l’image du niveau
+  const fin=()=>{if(t===tour){tour++;poser(k)}}
+  film.src='visite/videos/'+k+'.mp4'
+  film.onplaying=()=>{if(t===tour)film.classList.add('vu')}
+  film.onended=film.onerror=fin
+  film.play().catch(fin)
+  setTimeout(()=>{if(!film.classList.contains('vu'))fin()},5000)
+  setTimeout(fin,10000)
  }
- rooms.forEach(([n,s,num,x,y])=>{
-  const pin=document.createElement('button'),link=document.createElement('button')
-  pin.className='pin'
-  pin.style.cssText='left:'+x+'%;top:'+y+'%'
-  pin.textContent='+'
-  pin.setAttribute('aria-label',n)
-  link.textContent=pin.title=n
-  pin.onclick=link.onclick=()=>openPhoto(num,n,s)
-  view.append(pin)
-  $('.roomlist').append(link)
+ tous('button',barre).forEach(b=>b.onclick=()=>aller(b.dataset.k))
+ aller('facade')
+ return aller
+}
+visite($('#p1 [data-visite]'))
+const allerGrande=visite($('#grande [data-visite]'))
+tous('[data-niveau]').forEach(b=>b.onclick=()=>{
+ $('#grande').scrollIntoView({block:'center'})
+ allerGrande(b.dataset.niveau)
+ $(`#grande .niveaux [data-k=${b.dataset.niveau}]`).focus({preventScroll:true})
+})
+
+// onglets de l’annonce enrichie
+const onglets=tous('[role=tab]'), vignettes=tous('[data-onglet]')
+const coupe=$('#p2 img'), NOMS={rez:'Rez-de-chaussée',etage:'Étage',grenier:'Grenier'}
+function montrer(i,vignette=vignettes.find(v=>+v.dataset.onglet===i)){
+ onglets.forEach((o,k)=>{
+  o.setAttribute('aria-selected',i===k)
+  o.tabIndex=i===k?0:-1
+  $('#p'+k).hidden=i!==k
  })
+ vignettes.forEach(v=>v.setAttribute('aria-pressed',v===vignette))
+ const k=vignette.dataset.coupe
+ if(k){coupe.src='media/coupe-'+k+'.webp';coupe.alt=NOMS[k]+' en coupe 3D'}
 }
-all('.levels button').forEach((b,i)=>b.onclick=()=>level(i))
-level(0)
-levels.slice(1).forEach(([name,file,rooms],k)=>{
- const card=document.createElement('article')
- card.innerHTML=`<button>${photo(file,name,true)}</button><h3>${name}</h3>`+rooms.filter(r=>r[0]!=='Cuisine').map(([n,s])=>'<p>'+ (k===2?'':n+' · ')+s+'</p>').join('')
- card.firstChild.onclick=()=>{level(k+1);location.hash='visite';$('#visite').scrollIntoView()}
- $('.plans').append(card)
+onglets.forEach((o,i)=>{
+ o.onclick=()=>montrer(i)
+ o.onkeydown=e=>{
+  const n={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key]
+  if(n!==undefined){e.preventDefault();onglets[n].focus();montrer(n)}
+ }
 })
-movie($('.flight .media'),'vol','le vol en 3D',false)
-for(const [f,n,ai] of [['jardin','Du jour à la nuit',true],['recul','Recul sur photo aérienne',false],['cuisine','Cuisine',true],['sejour','Séjour',true],['hall','Hall d’entrée',false],['terrasse','Terrasse aménagée',true]]){
- const el=document.createElement('figure')
- el.innerHTML='<div class="media"></div><figcaption>'+n+'</figcaption>'
- $('.phones').append(el)
- movie(el.firstChild,f,n,ai)
-}
-for(const [n,f,title] of [[9,'cuisine','Cuisine'],[4,'entree','Entrée et garages'],[16,'damier','Salle de bain'],[10,'rampe','Escalier'],[27,'panneaux','Toiture et panneaux solaires'],[22,'hublot','Grenier et œil-de-bœuf']]){
- $('.pairs').insertAdjacentHTML('beforeend',`<article><h3>${title}</h3><div class="pair"><figure>${photo('agence-'+n,title)}<figcaption>Photo de l’agence</figcaption></figure><figure>${photo(f,title)}<figcaption>Image d’ambiance · IA</figcaption></figure></div></article>`)
-}
-for(const [file,title] of [['garage','Garage'],['poele','Mur du poêle'],['reflet','Vitrage'],['arbre','Ombre au jardin']]){
- $('.details').insertAdjacentHTML('beforeend',`<figure class="media">${photo(file,title,true)}<figcaption>${title}</figcaption></figure>`)
-}
-</script></html>
+vignettes.forEach(v=>v.onclick=()=>montrer(+v.dataset.onglet,v))
+montrer(0)
+</script>
+</body>
+</html>

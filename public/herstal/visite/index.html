@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visite 3D, villa à Herstal | Youri Karamyan</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Instrument;src:url(../media/texte.woff2);font-weight:400 700}
+:root{color-scheme:light;--ink:#2b2f36;--brique:#b04a2a;--ombre:0 6px 24px rgba(0,0,0,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1b1c1e;color:var(--ink);font:15px/1.4 Instrument,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.cache{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cadre{position:fixed;inset:0;overflow:hidden;background:#1b1c1e}
+#scene{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%)}
+#scene img,#scene video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:opacity .5s ease}
+#scene video:not(.cache){transition:none}
+#zones{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
+#zones polygon{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:.12;transition:fill .2s,stroke .2s;cursor:pointer;outline:none}
+#zones polygon:hover,#zones polygon:focus-visible,#zones polygon.vu{fill:rgba(255,240,215,.36);stroke:#fff;stroke-width:.18}
+@media (hover:none){#zones polygon{fill:rgba(255,246,230,.16);stroke:rgba(255,255,255,.9)}}
+#points{position:absolute;inset:0;transition:opacity .3s}
+.point{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;padding:0}
+.point span{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;font-size:13px;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(23,25,29,.35),var(--ombre);transition:transform .2s}
+.point:hover span,.point:focus-visible span{transform:scale(1.12)}
+.point b{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);background:#fff;padding:5px 10px;border-radius:8px;white-space:nowrap;font-size:13px;font-weight:600;box-shadow:var(--ombre);opacity:0;transition:opacity .2s;pointer-events:none}
+.point:hover b,.point:focus-visible b{opacity:1}
+</style>
+<div id="cadre">
+  <div id="scene">
+    <img id="ph-facade" src="facade.jpg" alt="La maison vue du ciel, côté rue, en début de soirée">
+    <img id="ph-rez" class="cache" src="rez.jpg" alt="Le rez-de-chaussée vu d'en haut, toit et étage retirés">
+    <img id="ph-etage" class="cache" src="etage.jpg" alt="L'étage vu d'en haut, toit retiré">
+    <img id="ph-grenier" class="cache" src="grenier.jpg" alt="Le grenier vu d'en haut, tuiles retirées">
+    <video id="film" class="cache" muted playsinline preload="none" disablepictureinpicture></video>
+    <svg id="zones" viewBox="0 0 100 56.25" preserveAspectRatio="none">
+      <polygon data-zone="grenier" tabindex="0" points="33.5,24.9 37.5,18.3 61.5,17.7 65.5,25.8 41,28"><title>Grenier</title></polygon>
+      <polygon data-zone="grenier" points="65.4,30.9 70,27.6 84,27.3 86.7,32.9 75.5,36 65.4,32"><title>Grenier</title></polygon>
+      <polygon data-zone="etage" tabindex="0" points="34,25.1 41,28.1 65.5,25.9 65.5,31.5 41,34.6 34,31.8"><title>Étage</title></polygon>
+      <polygon data-zone="rez" tabindex="0" points="34,31.8 41,34.6 65.5,31.5 65.5,38.5 41.5,43 34.5,39.9"><title>Rez-de-chaussée</title></polygon>
+      <polygon data-zone="rez" points="65.4,32 75.5,36 86.7,32.9 85.3,38.3 75.2,42.5 65.3,39.4"><title>Rez-de-chaussée</title></polygon>
+    </svg>
+    <div id="points" class="cache"></div>
+    <div id="etiquettes">
+      <button data-zone="grenier" style="top:37%">Grenier</button>
+      <button data-zone="etage" style="top:51.5%">Étage</button>
+      <button data-zone="rez" style="top:64.5%">Rez-de-chaussée</button>
+    </div>
+  </div>
+</div>
+
+<style>
+header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:14px max(16px,3vw);pointer-events:none;z-index:2}
+header>*{pointer-events:auto}
+#adresse{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45);line-height:1.15}
+#adresse strong{display:block;font-size:16px}
+#adresse a{color:#fff;font-size:14px;text-underline-offset:3px;display:inline-block;padding:6px 0}
+#adresse a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#niveaux{margin-inline:auto;display:flex;gap:4px;background:rgba(255,255,255,.92);padding:4px;border-radius:999px;box-shadow:var(--ombre)}
+#niveaux button{border:0;background:transparent;border-radius:999px;padding:9px 14px;min-height:40px;font-weight:600;font-size:14px}
+#niveaux button[aria-pressed=true]{background:var(--ink);color:#fff}
+#bout{width:150px}
+@media(max-width:760px){header{flex-wrap:wrap}#bout{display:none}#niveaux{margin:0;order:3;width:100%;justify-content:space-between}#niveaux button{padding:8px 9px;font-size:13px}}
+#consigne{margin-inline:auto;background:rgba(255,255,255,.94);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;box-shadow:var(--ombre);transition:opacity .3s}
+#niveaux.cache,#consigne.cache{display:none}
+@media(max-width:760px){#consigne{margin:0;order:3;width:100%;text-align:center}}
+#carte{position:fixed;z-index:3;display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:8px 10px 8px 8px;box-shadow:var(--ombre);width:340px;border:0;text-align:left;transition:opacity .2s}
+#carte img{width:96px;height:64px;object-fit:cover;border-radius:9px}
+#carte strong{display:block;font-size:16px}
+#carte span{display:block;font-size:13px;color:#4c4f55;line-height:1.3}
+#carte i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
+#etiquettes{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+#etiquettes button{pointer-events:auto;position:absolute;right:67.5%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.94);border-radius:999px;padding:8px 14px 8px 10px;min-height:40px;font-weight:600;font-size:14px;box-shadow:var(--ombre);white-space:nowrap;transition:background .2s,color .2s}
+#etiquettes button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brique)}
+#etiquettes button::after{content:"→";margin-left:2px}
+#etiquettes button.vu{background:var(--ink);color:#fff}
+@media (orientation:portrait){#etiquettes button{right:auto;left:50%;transform:translate(-50%,-50%)}}
+#bas{position:fixed;left:0;right:0;bottom:0;z-index:2;display:grid;gap:8px;padding:0 max(16px,3vw) 10px;pointer-events:none}
+#pieces{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scroll-snap-type:x proximity;pointer-events:auto;transition:opacity .3s;justify-content:center}
+#pieces button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.94);border-radius:12px;padding:6px 12px 6px 6px;min-height:44px;font-weight:600;font-size:13px;box-shadow:var(--ombre)}
+#pieces button img{width:44px;height:32px;object-fit:cover;border-radius:7px}
+#pieces button i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px}
+@media(max-width:760px){#pieces{justify-content:flex-start}}
+#etat{justify-self:center;background:rgba(23,25,29,.82);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;transition:opacity .3s}
+#mention{margin:0;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+</style>
+<header>
+  <div id="adresse"><strong>Villa à Herstal</strong><a href="../index.html#visite">Retour à la page</a></div>
+  <div id="consigne">Choisissez un niveau sur la maison</div>
+  <nav id="niveaux" class="cache" aria-label="Niveaux">
+    <button data-aller="facade" aria-pressed="true">Façade</button>
+    <button data-aller="rez" aria-pressed="false">Rez-de-chaussée</button>
+    <button data-aller="etage" aria-pressed="false">Étage</button>
+    <button data-aller="grenier" aria-pressed="false">Grenier</button>
+  </nav>
+  <div id="bout"></div>
+</header>
+<button id="carte" class="cache" aria-label="Entrer dans le niveau">
+  <img id="c-img" alt="">
+  <div><strong id="c-nom"></strong><span id="c-details"></span></div>
+  <i>→</i>
+</button>
+<div id="bas">
+  <div id="etat" class="cache"></div>
+  <nav id="pieces" class="cache" aria-label="Pièces du niveau"></nav>
+  <p id="mention">Façade, niveaux et vols : projections générées par IA en début de soirée, non contractuelles. Photos des pièces : vraies photos de l'agence, prises de jour.</p>
+</div>
+
+<style>
+#galerie{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(14,15,17,.7);padding:16px;transition:opacity .3s}
+#boite{position:relative;width:min(1200px,100%);height:min(800px,calc(100% - 20px));background:#0f1012;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);touch-action:pan-y}
+#g-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+#g-haut{position:absolute;left:0;right:0;top:0;display:flex;align-items:start;justify-content:space-between;gap:12px;padding:14px 14px 14px 18px;background:rgba(15,16,18,.82);color:#fff;pointer-events:none}
+#g-haut strong{display:block;font-size:20px}
+#g-haut span{display:block;font-size:13px;opacity:.9}
+#g-haut #g-details{font-size:15px;opacity:1;margin:2px 0 3px;max-width:60ch}
+#g-fermer{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:22px;line-height:1;flex:none}
+.fleche{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;display:grid;place-items:center;box-shadow:var(--ombre)}
+#g-prec{left:12px}#g-suiv{right:12px}
+.fleche[hidden]{display:none}
+#g-points{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+#g-points i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+#g-points i.on{background:#fff}
+</style>
+<div id="galerie" class="cache" role="dialog" aria-modal="true" aria-label="Photos de la pièce">
+  <div id="boite">
+    <img id="g-img" alt="">
+    <div id="g-haut"><div><strong id="g-nom"></strong><span id="g-details"></span><span id="g-info"></span></div><button id="g-fermer" aria-label="Fermer">×</button></div>
+    <button class="fleche" id="g-prec" aria-label="Photo précédente">‹</button>
+    <button class="fleche" id="g-suiv" aria-label="Photo suivante">›</button>
+    <div id="g-points"></div>
+  </div>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const P = f => 'pieces/' + f + '.jpg', M = f => 'pieces/mini/' + f + '.jpg';
+  const NIVEAUX = {
+    rez: { nom: 'Rez-de-chaussée', details: 'Séjour, cuisine, hall, buanderie, garage, terrasse, cour et jardin', pieces: [
+      { nom: 'Séjour', x: 48, y: 44, info: '51,44 m². Un seul volume ouvert : salon, salle à manger et cuisine.', photos: ['08_sejour_large_cheminee', '06_sejour_tv_poele', '07_sejour_vers_salle_a_manger'] },
+      { nom: 'Cuisine', x: 47.5, y: 58.5, info: 'Cuisine équipée, ouverte sur le séjour de 51,44 m².', photos: ['09_cuisine_equipee_table'] },
+      { nom: "Hall d'entrée", x: 58.8, y: 52.2, info: "10,82 m², mesuré sur le plan. L'escalier vers l'étage.", photos: ['10_hall_escalier'] },
+      { nom: 'Buanderie', x: 67.4, y: 38.2, info: 'Deux buanderies : 10,24 m² côté jardin et 14,74 m² côté rue.', photos: ['17_buanderie'] },
+      { nom: 'Garage', x: 83.9, y: 73.1, info: '42,97 m². Garage double, deux portes de 2,50 m. Garage simple de 24,53 m² côté cour.', photos: ['18_garage_atelier'] },
+      { nom: 'Terrasse', x: 39.4, y: 49.7, info: '43,97 m². La piscine hors-sol est au bout, côté jardin.', photos: ['20_terrasse_salon_piscine'] },
+      { nom: 'Cour', x: 55, y: 79, info: 'Entre le portail et les deux garages.', photos: ['19_cour_portail_garage'] },
+      { nom: 'Jardin', x: 45, y: 20, info: "Pelouse, arbres et abri de jardin, à l'arrière de la maison.", photos: ['01_jardin_arriere_maison', '24_jardin_vers_maison', '23_jardin_arbres', '21_jardin_abri'] } ] },
+    etage: { nom: 'Étage', details: 'Trois chambres, bureau, palier et salle de bain', pieces: [
+      { nom: 'Palier', x: 58.4, y: 45.4, info: "19,49 m². L'arrivée de l'escalier.", photos: ['11_palier'] },
+      { nom: 'Chambre 1', x: 48.6, y: 35.2, info: '15,25 m², mesuré sur le plan. Arrière gauche, côté jardin.', photos: ['12_chambre_1_bureau'] },
+      { nom: 'Chambre 2', x: 48.9, y: 44.2, info: '15,94 m², mesuré sur le plan. Avant gauche, côté rue.', photos: ['13_chambre_2_bibliotheque'] },
+      { nom: 'Chambre 3', x: 67.0, y: 34.6, info: '15,56 m², mesuré sur le plan. Arrière droite, côté jardin.', photos: ['14_chambre_3_couvre_lit_rouge'] },
+      { nom: 'Bureau', x: 58.3, y: 32.4, info: '8,14 m². Petite chambre, lit simple.', photos: ['15_chambre_4_sous_pente'] },
+      { nom: 'Salle de bain', x: 68.6, y: 46.5, info: "14,04 m². Baignoire d'angle, carrelage en damier bleu et blanc.", photos: ['16_salle_de_bain_damier'] } ] },
+    grenier: { nom: 'Grenier', details: 'Trois pièces sous la toiture : 32,31 m², 28,69 m² et 30,55 m²', pieces: [
+      { nom: 'Grenier', x: 49.0, y: 42.5, info: 'Trois pièces : 32,31 m², 28,69 m² et 30,55 m². Sur la photo, celle de 32,31 m² avec la fenêtre ronde.', photos: ['22_grenier'] } ] },
+  };
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const film = $('#film'); film.muted = true;
+  let vue = 'facade', occupe = false;
+
+  // Les vols entre la façade et un niveau sont de vraies vidéos MP4 (0,8 Mo chacune), une par sens : x.mp4 à l'aller, x_inv.mp4 au retour.
+  // Elles se téléchargent en arrière-plan, une à la fois, dans l'ordre où on en a besoin.
+  // Une vidéo pas prête ou qui ne démarre pas : la page passe d'une photo à l'autre en fondu. La visite ne bloque jamais.
+  // D'un niveau à l'autre il n'y a pas de vidéo : les trois niveaux ont la même caméra et le même décor au pixel près,
+  // donc un fondu ne change que la maison.
+  const ORDRE_CHARGEMENT = ['rez', 'etage', 'grenier', 'rez_inv', 'etage_inv', 'grenier_inv'];
+  const promesses = {}, pretes = {};
+  function obtenir(n) {
+    if (location.protocol === 'file:') return Promise.resolve(pretes[n] = 'videos/' + n + '.mp4');
+    return promesses[n] ||= fetch('videos/' + n + '.mp4')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+      .then(b => (pretes[n] = URL.createObjectURL(b)))
+      .catch(e => { delete promesses[n]; throw e; });
+  }
+  (async () => { for (const n of ORDRE_CHARGEMENT) { try { await obtenir(n); } catch (e) {} } })();
+
+  const pause = ms => new Promise(ok => setTimeout(ok, ms));
+  const limite = (p, ms) => new Promise((ok, ko) => {
+    const t = setTimeout(() => ko(new Error('délai dépassé')), ms);
+    Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); ko(e); });
+  });
+  const premiereImage = () => new Promise(ok => film.requestVideoFrameCallback
+    ? film.requestVideoFrameCallback(() => ok()) : film.addEventListener('timeupdate', ok, { once: true }));
+  function montrer(t) { $('#etat').textContent = t; $('#etat').classList.remove('cache'); }
+  const photo = k => $('#ph-' + k);
+
+  // joue la vidéo n pour passer de la photo a à la photo b
+  async function lire(n, a, b) {
+    occupe = true;
+    let url = calme ? null : pretes[n];
+    if (!calme && !url) {
+      const t = setTimeout(() => montrer('Chargement de la vidéo…'), 300);
+      try { url = await limite(obtenir(n), 8000); } catch (e) {}
+      clearTimeout(t); $('#etat').classList.add('cache');
+    }
+    if (url) {
+      try {
+        if (film.getAttribute('src') !== url) film.src = url;
+        film.currentTime = 0;
+        await limite(film.play(), 4000);
+        await limite(premiereImage(), 2000);
+        // la vidéo couvre l'écran : on change de photo dessous, sans que ça se voie
+        film.classList.remove('cache'); photo(a).classList.add('cache'); photo(b).classList.remove('cache');
+        const reste = (film.duration || 7) - film.currentTime;
+        await limite(new Promise(ok => film.addEventListener('ended', ok, { once: true })), reste * 1000 + 3000).catch(() => {});
+        film.classList.add('cache'); await pause(500); film.pause();
+        return arrive(b);
+      } catch (e) { film.pause(); film.classList.add('cache'); }
+    }
+    // repli : fondu entre les deux photos
+    await fondu(a, b, 500); arrive(b);
+  }
+  // la photo d'arrivée apparaît par-dessus celle de départ, qui reste opaque : aucun creux sombre pendant le fondu
+  async function fondu(a, b, ms) {
+    const A = photo(a), B = photo(b);
+    B.style.transition = calme ? 'none' : `opacity ${ms}ms ease`; B.style.zIndex = 1; B.classList.remove('cache');
+    await pause(calme ? 0 : ms + 40);
+    A.style.transition = 'none'; A.classList.add('cache'); void A.offsetWidth;
+    A.style.transition = ''; B.style.transition = ''; B.style.zIndex = '';
+  }
+  function volAvant(k) {
+    cacherCarte(); $('#zones').classList.add('cache'); $('#etiquettes').classList.add('cache');
+    lire(k, 'facade', k);
+  }
+  function volArriere(k) { cacherPieces(); lire(k + '_inv', k, 'facade'); }
+  // d'un niveau à l'autre : un fondu, seule la maison change
+  async function passage(a, b) { cacherPieces(); occupe = true; await fondu(a, b, 800); arrive(b); }
+  function arrive(k) {
+    vue = k; occupe = false;
+    document.querySelectorAll('#niveaux button').forEach(b => b.setAttribute('aria-pressed', b.dataset.aller === k));
+    $('#consigne').classList.toggle('cache', k !== 'facade'); $('#niveaux').classList.toggle('cache', k === 'facade');
+    if (k === 'facade') { $('#zones').classList.remove('cache'); $('#etiquettes').classList.remove('cache'); } else montrerPieces(k);
+  }
+  function aller(k) {
+    if (occupe || k === vue) return;
+    if (k === 'facade') volArriere(vue); else if (vue === 'facade') volAvant(k); else passage(vue, k);
+  }
+
+  // les pièces du niveau : points sur la photo et vignettes en bas
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  function montrerPieces(k) {
+    const L = NIVEAUX[k].pieces;
+    $('#points').innerHTML = L.map((p, i) => `<button class="point" style="left:${p.x}%;top:${p.y}%" data-i="${i}" aria-label="${esc(p.nom)}, photos"><span>${i + 1}</span><b>${esc(p.nom)}</b></button>`).join('');
+    $('#pieces').innerHTML = L.map((p, i) => `<button data-i="${i}"><img src="${M(p.photos[0])}" alt="" loading="lazy"><i>${i + 1}</i>${esc(p.nom)}</button>`).join('');
+    $('#points').classList.remove('cache'); $('#pieces').classList.remove('cache');
+  }
+  function cacherPieces() { $('#points').classList.add('cache'); $('#pieces').classList.add('cache'); }
+  const choisirPiece = e => { const b = e.target.closest('button[data-i]'); if (b && vue !== 'facade') ouvrir(NIVEAUX[vue].pieces[+b.dataset.i]); };
+  $('#points').addEventListener('click', choisirPiece);
+  $('#pieces').addEventListener('click', choisirPiece);
+
+  // façade : chaque niveau est une bande (maison + garage) ; survoler la bande ou son étiquette
+  // allume la bande et pose à sa droite une carte avec l'aperçu du plan ; cliquer entre dans le niveau
+  const carte = $('#carte'); let survol = null, delai = 0;
+  const activer = aller;
+  const elems = k => document.querySelectorAll(`#zones polygon[data-zone="${k}"], #etiquettes [data-zone="${k}"]`);
+  function poserCarte(k) {
+    if (vue !== 'facade' || occupe) return;
+    clearTimeout(delai); survol = k;
+    $('#c-img').src = k + '.jpg'; $('#c-nom').textContent = NIVEAUX[k].nom; $('#c-details').textContent = NIVEAUX[k].details;
+    document.querySelectorAll('#zones polygon, #etiquettes button').forEach(e => e.classList.toggle('vu', e.dataset.zone === k));
+    let r = null; document.querySelectorAll(`#zones polygon[data-zone="${k}"]`).forEach(p => { const b = p.getBoundingClientRect();
+      r = r ? { left: Math.min(r.left, b.left), right: Math.max(r.right, b.right), top: Math.min(r.top, b.top), bottom: Math.max(r.bottom, b.bottom) } : b; });
+    const w = 340, h = carte.offsetHeight || 80;
+    carte.style.left = Math.max(12, Math.min(r.right + 14, innerWidth - w - 24)) + 'px';
+    carte.style.top = Math.min(Math.max((r.top + r.bottom) / 2 - h / 2, 70), innerHeight - h - 70) + 'px';
+    carte.classList.remove('cache');
+  }
+  function cacherCarte() { carte.classList.add('cache'); survol = null; document.querySelectorAll('#zones polygon, #etiquettes button').forEach(e => e.classList.remove('vu')); }
+  const plusTard = () => { clearTimeout(delai); delai = setTimeout(() => { if (!carte.matches(':hover') && !document.querySelector('#zones polygon:hover, #etiquettes button:hover')) cacherCarte(); }, 200); };
+  for (const k in NIVEAUX) elems(k).forEach(e => {
+    e.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') poserCarte(k); });
+    e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') plusTard(); });
+    e.addEventListener('focus', () => { if (e.matches(':focus-visible')) poserCarte(k); });
+    e.addEventListener('click', () => { cacherCarte(); aller(k); });
+    e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); cacherCarte(); aller(k); } });
+  });
+  carte.addEventListener('pointerleave', plusTard);
+  carte.addEventListener('click', () => { const k = survol; cacherCarte(); if (k) aller(k); });
+  document.querySelectorAll('#niveaux button').forEach(b => b.addEventListener('click', () => aller(b.dataset.aller)));
+
+  // galerie des vraies photos de la pièce
+  let liste = [], idx = 0, piece = null;
+  function afficher() {
+    $('#g-img').src = P(liste[idx]); $('#g-img').alt = piece.nom + ', photo ' + (idx + 1);
+    $('#g-info').textContent = 'Photo de l\'agence' + (liste.length > 1 ? ' · ' + (idx + 1) + ' / ' + liste.length : '');
+    $('#g-points').innerHTML = liste.length > 1 ? liste.map((_, i) => `<i class="${i === idx ? 'on' : ''}"></i>`).join('') : '';
+    $('#g-prec').hidden = $('#g-suiv').hidden = liste.length < 2;
+  }
+  function ouvrir(p) {
+    piece = p; liste = p.photos; idx = 0; $('#g-nom').textContent = p.nom; $('#g-details').textContent = p.info || '';
+    liste.forEach(f => { const im = new Image(); im.src = P(f); });
+    afficher(); $('#galerie').classList.remove('cache'); $('#g-fermer').focus();
+  }
+  function fermer() { $('#galerie').classList.add('cache'); }
+  const pas = d => { if (liste.length > 1) { idx = (idx + d + liste.length) % liste.length; afficher(); } };
+  $('#g-prec').addEventListener('click', () => pas(-1));
+  $('#g-suiv').addEventListener('click', () => pas(1));
+  $('#g-fermer').addEventListener('click', fermer);
+  $('#galerie').addEventListener('click', e => { if (e.target.id === 'galerie') fermer(); });
+  addEventListener('keydown', e => {
+    if ($('#galerie').classList.contains('cache')) return;
+    if (e.key === 'Escape') fermer(); if (e.key === 'ArrowLeft') pas(-1); if (e.key === 'ArrowRight') pas(1);
+  });
+  let x0 = null;
+  $('#boite').addEventListener('pointerdown', e => { if (!e.target.closest('button')) x0 = e.clientX; });
+  $('#boite').addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) pas(e.clientX < x0 ? 1 : -1); x0 = null; });
+
+}
+</script>
+</body>
+</html>

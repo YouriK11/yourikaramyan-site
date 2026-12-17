@@ -21,7 +21,7 @@ const projets = [
 ].map(item=>{
  const p=PROJETS.find(p=>p.slug===item.slug);
  if(!p && item.slug!=='herstal') throw new Error(item.slug);
- return {...item, titre:p?.titre ?? 'Villa à Herstal', href:p?lienProjet(p.slug):'/herstal/',
+ return {...item, titre:p?.titre ?? 'Immobilier', href:p?lienProjet(p.slug):'/herstal/',
    resultat:p?.resultat ?? 'Une même villa présentée dans deux annonces interactives.'};
 });
 ---

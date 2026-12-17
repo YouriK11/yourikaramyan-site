@@ -1,4 +1,4 @@
-﻿const $ = selector => document.querySelector(selector)
+const $ = selector => document.querySelector(selector)
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 // Ajouter ici les agences après vérification de leurs annonces. URL ?agence=identifiant
 const agences = new Map([
@@ -58,6 +58,11 @@ window.onhashchange = anchor
 const steps = [...$('#etapes').querySelectorAll('a')]
 const sections = steps.map(link=>$(link.hash))
 function updateStep(){
+  // la barre des étapes n'apparaît qu'une fois arrivé dans la démonstration, pour ne pas cacher l'en-tête
+  const nav = $('#etapes')
+  const dedans = !$('#demo').hidden && $('#demo').getBoundingClientRect().top < 60
+  nav.classList.toggle('visible', dedans)
+  nav.inert = !dedans
   if ($('#demo').hidden) return
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
   const index = bottom ? steps.length-1 : Math.max(0,sections.findLastIndex(section=>section.getBoundingClientRect().top <= innerHeight * .35))
@@ -65,7 +70,6 @@ function updateStep(){
   if(current.hasAttribute('aria-current')) return
   steps.forEach(link=>link.removeAttribute('aria-current'))
   current.setAttribute('aria-current','step')
-  const nav = $('#etapes')
   nav.scrollLeft = current.offsetLeft - (nav.clientWidth-current.offsetWidth)/2
 }
 const stepObserver = new IntersectionObserver(updateStep,{threshold:[0,.25,.5,.75,1]})
@@ -200,15 +204,41 @@ choices('#clips',clips,(poster,name,file)=>{
   b.scrollIntoView({block:'center',inline:'center'})
   playback()
 })
+const comparison = $('.comparaison')
+function setPosition(percent){
+  const value = Math.max(0,Math.min(100,Math.round(percent)))
+  comparison.style.setProperty('--position',value+'%')
+  comparison.setAttribute('aria-valuenow',value)
+  comparison.setAttribute('aria-valuetext',value+' % photo d’agence, '+(100-value)+' % photo retravaillée')
+}
+function drag(event){
+  const bounds = comparison.getBoundingClientRect()
+  setPosition(100*(event.clientX-bounds.left)/bounds.width)
+}
+comparison.onpointerdown = event=>{
+  if(!event.isPrimary || event.button!==0) return
+  comparison.focus({preventScroll:true})
+  comparison.setPointerCapture(event.pointerId)
+  drag(event)
+}
+comparison.onpointermove = event=>{
+  if(event.isPrimary && comparison.hasPointerCapture(event.pointerId)) drag(event)
+}
+comparison.onkeydown = event=>{
+  const value = Number(comparison.getAttribute('aria-valuenow'))
+  const targets = {ArrowLeft:value-1,ArrowRight:value+1,ArrowDown:value-1,ArrowUp:value+1,Home:0,End:100}
+  if(!Object.hasOwn(targets,event.key)) return
+  event.preventDefault()
+  setPosition(targets[event.key])
+}
 choices('#paires',[
-  ['projection-sejour','Séjour',6],['projection-diner','Salle à manger',9],
-  ['projection-terrasse','Terrasse',20],['entree','Entrée et garages',4]
+  ['facade','Façade',4],['arriere','Jardin',1],['sejour','Séjour',6],
+  ['cuisine','Cuisine',9],['sdb','Salle de bains',16],['terrasse','Terrasse',20]
 ],(key,name,id)=>{
-  $('.comparaison').classList.toggle('entree',id===4)
   $('#avant').src = 'media/agence-'+id+'.webp'
-  $('#apres').src = imageUrl(key)
-  $('#avant').alt = name+' · Photo d’agence'
-  $('#apres').alt = name+' · Projection IA'
+  $('#apres').src = imageUrl('ameliore-'+key)
+  comparison.setAttribute('aria-label',name+' · Comparer la photo d’agence à gauche et la photo retravaillée à droite')
+  setPosition(50)
 },false)
 function enlarge(key,title){
   $('dialog strong').textContent = title
@@ -254,3 +284,4 @@ $('#plein').hidden = !document.fullscreenEnabled
 $('#plein').onclick = ()=> document.fullscreenElement ? document.exitFullscreen() : $('#explorer').requestFullscreen()
 document.onfullscreenchange = ()=> $('#plein').textContent = document.fullscreenElement ? 'Quitter le plein écran':'Plein écran'
 anchor()
+updateStep()

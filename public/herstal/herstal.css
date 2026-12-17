@@ -1,4 +1,4 @@
-﻿@font-face{font-family:Archivo;src:url(media/archivo.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(media/archivo.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Instrument;src:url(media/texte.woff2);font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -8,7 +8,7 @@ header,.bar,.choix{display:flex;align-items:center;justify-content:space-between
 header{padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
 small,#aide{color:#c6c3be;font-size:14px}
 h1,h2,#reponse strong{font:600 clamp(38px,6.6vw,86px)/1 Archivo,Arial,sans-serif;letter-spacing:-.055em;text-wrap:balance;margin: .58em 0}
-h1 span,section>small,#agence{color:var(--accent)}
+h1 span,section>small:first-child,#agence{color:var(--accent)}
 h2{font-size:clamp(36px,5.6vw,72px);max-width:23ch}
 #accueil{text-align:center}
 .duo,fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vw,20px)}
@@ -32,7 +32,7 @@ a{color:inherit;text-underline-offset:5px}
 #reponse{padding-top:16px}
 #reponse strong{font-size:clamp(26px,4vw,48px)}
 section{padding:clamp(46px,7vw,94px) 0;border-top:1px solid var(--line);margin-top:42px}
-section>small{font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+section>small:first-child{font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .bar{margin:16px 0}
 .choix{justify-content:flex-start}
 #scene{position:relative;background:#0e0e10;height:min(68svh,630px)}
@@ -46,10 +46,6 @@ section>small{font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 #trajet p{font-size:24px;margin:15px 0}
 #explorer:fullscreen{background:#19191b;padding:12px;overflow:auto}
 #explorer:fullscreen #scene{height:72svh}
-.comparaison{margin:22px 0 38px;grid-template-columns:minmax(0,1.501fr) minmax(0,0.941fr)}
-.comparaison figure{display:flex;flex-direction:column;justify-content:flex-end}
-.comparaison figcaption{font-size:15px}
-.comparaison img{height:auto;object-fit:contain;aspect-ratio:1.501}
 dialog{background:#222;border:none;border-radius:12px;width:min(95%,1100px)}
 dialog::backdrop{background:#000c}
 dialog img{max-height:76svh}
@@ -71,7 +67,6 @@ label,.choix button{font-size:14px;padding:12px 8px;gap:5px}
 .grille{grid-template-columns:repeat(3,1fr)}
 #scene{height:clamp(365px,58svh,510px)}
 
-.comparaison figcaption{font-size:13px}
 .bar small{flex:1 1 55%}
 #trajet .choix{font-size:12px}
 }
@@ -105,9 +100,6 @@ header .cta{padding:10px 14px}
 section,#photos{scroll-margin-top:50px}
 section>h2+p{max-width:68ch;font-size:clamp(17px,2vw,21px);margin-bottom:32px}
 h3{font:600 clamp(24px,3vw,34px)/1.15 Archivo,Arial,sans-serif;letter-spacing:-.03em;margin:40px 0 20px}
-.comparaison img#apres{aspect-ratio:.941}
-.comparaison.entree{grid-template-columns:minmax(0,1.501fr) minmax(0,.563fr)}
-.comparaison.entree #apres{aspect-ratio:.563}
 #offre ul,#offre ol{padding-left:1.4em}
 #offre li{padding:6px 0 6px 6px}
 #offre li::marker{color:var(--accent)}
@@ -118,3 +110,28 @@ h3{font:600 clamp(24px,3vw,34px)/1.15 Archivo,Arial,sans-serif;letter-spacing:-.
   #contact .duo{grid-template-columns:1fr}
   #etapes{justify-content:flex-start}
 }
+
+/* barre des étapes : cachée en haut de page, elle glisse quand on entre dans la démonstration */
+#etapes{transform:translateY(-100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+#etapes.visible{transform:none;visibility:visible}
+/* accueil : titre, images et vote tiennent dans le premier écran */
+#accueil h1{font-size:clamp(34px,5vw,64px);margin:.45em 0 .5em}
+#accueil img,#boucle{height:clamp(190px,34svh,400px)}
+#accueil figcaption{margin-bottom:6px}
+#accueil figure small{margin-top:4px}
+#accueil fieldset{margin:14px 0 8px}
+#accueil label{padding:15px;font-size:17px}
+@media(max-width:760px){
+  #accueil h1{margin:20px auto 16px}
+  #accueil img,#boucle{height:50vw}
+  #accueil label{padding:13px 8px;font-size:14px}
+}
+
+.comparaison{--position:50%;position:relative;aspect-ratio:3/2;margin:20px 0 8px;overflow:hidden;border-radius:12px;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;background:#111}
+.comparaison img{position:absolute;inset:0;height:100%;object-fit:fill;border-radius:0;pointer-events:none}
+#avant{clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+.separateur{position:absolute;inset:0 auto 0 var(--position);width:2px;transform:translateX(-50%);background:white}
+.separateur::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#19191b;border:2px solid white;color:white;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:24px Arial,sans-serif}
+.comparaison small{position:absolute;bottom:clamp(8px,2vw,18px);background:#19191be6;color:white;font-size:clamp(12px,1.3vw,15px);padding:5px 9px;border-radius:6px}
+.comparaison small:first-of-type{left:clamp(8px,2vw,18px)}
+.comparaison small:last-of-type{right:clamp(8px,2vw,18px)}

@@ -45,6 +45,17 @@
 <button class="phone"><video muted loop playsinline preload="none"></video><span>Jour → nuit</span></button>
 </div>
 <div class="grille" id="clips"></div>
+<h3 id="photos">Les mêmes photos, mieux présentées.</h3>
+<p>Même cadrage, mêmes pièces, mêmes meubles. Seules la lumière et la netteté changent.</p>
+<div id="paires" class="choix" role="group" aria-label="Photos à comparer"></div>
+<div class="comparaison" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-describedby="aide-comparaison">
+<img id="apres" loading="lazy" alt="">
+<img id="avant" loading="lazy" alt="">
+<span class="separateur" aria-hidden="true"></span>
+<small>Photo d’agence</small>
+<small>Photo retravaillée</small>
+</div>
+<small id="aide-comparaison">Photos retravaillées avec l’aide de l’IA. Rien n’a été ajouté ni retiré.</small>
 </section>
 <section id="visite" tabindex="-1">
 <small>Comprendre</small>
@@ -74,12 +85,6 @@
 <h2>Une pièce vide ou datée devient un lieu de vie.</h2>
 <p>Meubles et éclairage ajoutés par IA. Les murs, les fenêtres et le volume de la pièce sont ceux de la maison.</p>
 <div id="projections" role="group" aria-label="Transformations des pièces"></div>
-<h3 id="photos">Avant et après</h3>
-<div id="paires" class="choix"></div>
-<div class="duo comparaison">
-<figure><figcaption>Photo d’agence</figcaption><img id="avant" loading="lazy" alt=""></figure>
-<figure><figcaption>Projection IA</figcaption><img id="apres" loading="lazy" alt=""></figure>
-</div>
 <div class="bar"><strong>Les détails</strong><small>Visualisation générée numériquement</small></div>
 <div class="grille" id="details"></div>
 </section>

@@ -1,13 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr-BE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Vous visiteriez laquelle ? · Herstal — Youri Karamyan</title>
+<title>Vous visiteriez laquelle ? · Herstal | Youri Karamyan</title>
 <link rel="stylesheet" href="herstal.css">
 <script defer src="herstal.js"></script>
-</head>
+<style>#explorer:has(iframe:not([hidden])) #avertissement{display:none}</style></head>
 <body>
 <header><strong>Youri Karamyan</strong></header>
 <main>
@@ -43,7 +43,7 @@
 <div id="explorer">
 <div class="bar"><small>Visualisation générée numériquement</small><button id="plein">Plein écran</button></div>
 <div id="scene">
-<img id="toit" src="media/facade.webp" loading="lazy" alt="Rue au premier plan, portail au centre et garages de chaque côté de la cour">
+<img id="toit" src="media/facade.webp" loading="lazy" alt="La maison et sa parcelle sur fond neutre, en début de soirée.">
 <button id="ouvrir" class="cta">Ouvrir la maison</button>
 <iframe hidden title="Visite interactive de la villa à Herstal"></iframe>
 </div>
@@ -55,6 +55,7 @@
 <p>Vous avez trouvé le séjour. Entrez.</p>
 <div class="choix"><button data-i="0">1 · Entrée</button>→<button data-i="1" class="cta">2 · Séjour</button>→<button data-i="2">3 · Terrasse</button></div>
 </div>
+<p id="avertissement">Façade, niveaux et vols : projections générées par IA en début de soirée, non contractuelles. Photos des pièces : vraies photos de l'agence.</p>
 <p id="aide" hidden>Choisissez un point ou une vignette. Utilisez les flèches ou balayez pour parcourir les photos. Fermez avec × ou Échap pour revenir à la coupe.</p>
 </div>
 </section>

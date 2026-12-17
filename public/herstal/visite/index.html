@@ -56,7 +56,7 @@ if(new URLSearchParams(location.search).has('integree')) document.body.classList
 </style>
 <div id="cadre">
   <div id="scene">
-    <img id="ph-facade" src="facade.jpg" alt="La maison vue du ciel, côté rue, en début de soirée">
+    <img id="ph-facade" src="facade.jpg" alt="La maison et sa parcelle sur fond neutre, en début de soirée.">
     <img id="ph-rez" class="cache" src="rez.jpg" alt="Le rez-de-chaussée vu d'en haut, toit et étage retirés">
     <img id="ph-etage" class="cache" src="etage.jpg" alt="L'étage vu d'en haut, toit retiré">
     <img id="ph-grenier" class="cache" src="grenier.jpg" alt="Le grenier vu d'en haut, tuiles retirées">
@@ -131,7 +131,7 @@ header>*{pointer-events:auto}
 <div id="bas">
   <div id="etat" class="cache"></div>
   <nav id="pieces" class="cache" aria-label="Pièces du niveau"></nav>
-  <p id="mention">Façade, niveaux et survols : visualisations générées numériquement. Photos des pièces : prises de vue de l’agence.</p>
+  <p id="mention">Façade, niveaux et vols : projections générées par IA en début de soirée, non contractuelles. Photos des pièces : vraies photos de l'agence.</p>
 </div>
 
 <style>
@@ -169,7 +169,7 @@ header>*{pointer-events:auto}
       { nom: 'Séjour', x: 48, y: 44, info: '51,44 m². Un seul volume ouvert : salon, salle à manger et cuisine.', photos: ['08_sejour_large_cheminee', '06_sejour_tv_poele', '07_sejour_vers_salle_a_manger'] },
       { nom: 'Cuisine', x: 47.5, y: 58.5, info: 'Cuisine équipée, ouverte sur le séjour de 51,44 m².', photos: ['09_cuisine_equipee_table'] },
       { nom: "Hall d'entrée", x: 58.8, y: 52.2, info: "10,82 m², mesuré sur le plan. L'escalier vers l'étage.", photos: ['10_hall_escalier'] },
-      { nom: 'Buanderie', x: 67.4, y: 38.2, info: 'Deux buanderies : 10,24 m² côté jardin et 14,74 m² côté rue.', photos: ['17_buanderie'] },
+      { nom: 'Buanderie', x: 67.4, y: 38.2, info: 'Deux buanderies : 10,24 m² côté jardin et 14,74 m² côté cour.', photos: ['17_buanderie'] },
       { nom: 'Garage', x: 83.9, y: 73.1, info: '42,97 m². Garage double, deux portes de 2,50 m. Garage simple de 24,53 m² côté cour.', photos: ['18_garage_atelier'] },
       { nom: 'Terrasse', x: 39.4, y: 49.7, info: '43,97 m². La piscine hors-sol est au bout, côté jardin.', photos: ['20_terrasse_salon_piscine'] },
       { nom: 'Cour', x: 55, y: 79, info: 'Entre le portail et les deux garages.', photos: ['19_cour_portail_garage'] },
@@ -177,7 +177,7 @@ header>*{pointer-events:auto}
     etage: { nom: 'Étage', details: 'Trois chambres, bureau, palier et salle de bain', pieces: [
       { nom: 'Palier', x: 58.4, y: 45.4, info: "19,49 m². L'arrivée de l'escalier.", photos: ['11_palier'] },
       { nom: 'Chambre 1', x: 48.6, y: 35.2, info: '15,25 m², mesuré sur le plan. Arrière gauche, côté jardin.', photos: ['12_chambre_1_bureau'] },
-      { nom: 'Chambre 2', x: 48.9, y: 44.2, info: '15,94 m², mesuré sur le plan. Avant gauche, côté rue.', photos: ['13_chambre_2_bibliotheque'] },
+      { nom: 'Chambre 2', x: 48.9, y: 44.2, info: '15,94 m², mesuré sur le plan. À gauche, côté cour.', photos: ['13_chambre_2_bibliotheque'] },
       { nom: 'Chambre 3', x: 67.0, y: 34.6, info: '15,56 m², mesuré sur le plan. Arrière droite, côté jardin.', photos: ['14_chambre_3_couvre_lit_rouge'] },
       { nom: 'Bureau', x: 58.3, y: 32.4, info: '8,14 m². Petite chambre, lit simple.', photos: ['15_chambre_4_sous_pente'] },
       { nom: 'Salle de bain', x: 68.6, y: 46.5, info: "14,04 m². Baignoire d'angle, carrelage en damier bleu et blanc.", photos: ['16_salle_de_bain_damier'] } ] },

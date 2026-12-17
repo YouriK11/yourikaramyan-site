@@ -30,11 +30,10 @@ const LIBELLES: Record<Categorie, string> = {
   job: 'Job étudiant',
 };
 
-// Shown before "Voir tout le parcours": every project with a page, both bachelor's degrees and the academic projects.
+// Keep the full project history behind “Voir tout le parcours” when the cards already cover it.
 const ESSENTIELS = new Set([
   "Projet d'application mobile",
   'Entrepreneuriat e-commerce',
-  'Freelance digital',
   'Bachelier en E-Business',
   'Bachelier en Sciences de gestion',
 ]);
@@ -55,8 +54,8 @@ const entrees: Entree[] = [
   })),
   ...PROFIL.experiences.map((e) => ({
     categorie: 'experience' as const,
-    titre: e.titre,
-    lieu: [e.structure, e.detail].filter(Boolean).join(', '),
+    titre: e.projet === 'application-mobile' ? 'MonArc' : e.titre,
+    lieu: e.structure,
     periode: e.periode,
     debut: e.debut,
     fin: e.fin,
@@ -74,7 +73,7 @@ const entrees: Entree[] = [
     fin: p.fin,
     textes: SLUGS_PROJETS.has(p.projet) ? [] : [...p.points],
     ...lien(p.projet),
-    essentiel: true,
+    essentiel: !SLUGS_PROJETS.has(p.projet),
   })),
 ];
 
@@ -179,11 +178,11 @@ const groupes = [...new Set(entrees.map((e) => e.debut))].map((annee) => {
       bouton.setAttribute('aria-expanded', String(complete));
       bouton.textContent = complete ? 'Réduire le parcours' : 'Voir tout le parcours';
       if (complete) {
-        // Keyboard and screen reader users continue from the first unfolded year, already on screen.
-        const cible = frise.querySelector<HTMLElement>('[data-secondaire] .frise__repere');
+        // Keyboard and screen reader users continue from the first newly revealed entry.
+        const cible = frise.querySelector<HTMLElement>('[data-secondaire] .frise__repere, [data-secondaire] .entree__titre');
         if (cible) {
           cible.tabIndex = -1;
-          cible.focus({ preventScroll: true });
+          cible.focus();
         }
       } else {
         bouton.scrollIntoView({ block: 'nearest' });

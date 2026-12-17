@@ -253,3 +253,14 @@ Demande de Youri : ajouter Divided (« fais tout comme tu veux ») et Maison Sil
 - Le même jour : quatre fichiers avaient disparu du dossier (CV publié, portrait détouré, favicon.ico, apple-touch-icon.png). Remis depuis git. `node_modules` manquait aussi : réinstallé avec `npm ci`. `sources/CV_Youri_Karamyan.pdf` est absent de `sources/` (non versionné) : à remettre par Youri.
 - En ligne le 30/11/2026 (accord de Youri) : commit 4e5f8fa envoyé sur GitHub, publié par Vercel. Vérifié : /projets/divided/, /projets/maison-sillage/, leurs images de partage et le CV répondent 200.
 
+
+## Page Herstal pour les agences immobilières (16/12/2026)
+
+Dossier : `public/herstal/` (`index.html`, `media/`, `visite/`). Public : agents immobiliers belges. Page construite par Codex, reprise par Claude avec l'accord de Youri (« oui » aux huit points du constat).
+- **En ligne** : la nouvelle version, depuis le 16/12/2026 au soir (accord de Youri : « publie »), commit 3c17223, dossier `public/herstal/` uniquement. Vérifié en ligne : page, visite 3D, vidéos, retour, carte de l'accueil.
+- **Fait** : comparaison d'ouverture refaite, coupes 3D corrigées (version du 16/12), vraie visite 3D dans `visite/`, vidéos remplacées par les bons clips, mention « Projection IA » partout, mise en page agrandie, police locale.
+- **Retiré** : paires escalier et œil-de-bœuf (porte et arc ajoutés par l'IA), image du jardin à l'arbre (piscine effacée), nom de la rue.
+- **Vérifié** : 390, 768 et 1440 px, clavier, animations réduites, contrastes, ouverture par double-clic, `npm run build`.
+- **À confirmer par Youri** : clip du hall filmé ou généré (marqué IA en attendant) ; grenier affiché 91,55 m² (somme des trois pièces, le cahier disait 91) ; accord de l'agence pour ses photos.
+- `src/pages/agences.astro` et `public/agences/` (autre page de Codex, non versionnée, cite l'agence deux fois) : ne pas publier sans l'accord de Youri.
+- Version de Codex gardée dans `captures/herstal-avant/page-codex/`. Comparaisons : `captures/herstal-apres/avant-apres-{390,768,1440}.png`.

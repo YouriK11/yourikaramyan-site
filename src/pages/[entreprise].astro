@@ -140,16 +140,13 @@ const cv = [
     <section class="section profil" aria-labelledby="titre-profil">
       <div class="conteneur profil__grille">
         <div>
-          <h2 id="titre-profil" class="titre-section">Mon profil en bref</h2>
+          <h2 id="titre-profil" class="titre-section">MonArc</h2>
           <p class="profil__texte">
-            MonArc est une application de suivi d'habitudes. J'ai conçu le produit et piloté son développement.
-          </p>
-          <p class="profil__texte profil__texte--suite">
-            Je parle arménien (langue maternelle), français (bilingue) et anglais (B2). J'ai le permis B et un véhicule.
+            J’ai conçu cette application de suivi d’habitudes. Pour la faire connaître, je monte des vidéos à partir des photos des participants.
           </p>
           <p class="profil__liens">
-            <a class="lien" href={lienProjet(PROJETS[0].slug)}>Voir le projet MonArc</a>
-            <a class="lien" href="/">Voir mon site complet</a>
+            <a class="lien" href={lienProjet(PROJETS[0].slug)}>Voir le projet</a>
+            <a class="lien" href="/">Voir mon portfolio</a>
           </p>
         </div>
         <ul class="profil__chiffres" role="list">
@@ -410,10 +407,6 @@ const cv = [
     margin-top: 2rem;
     font-size: var(--texte-l);
     line-height: 1.5;
-  }
-
-  .profil__texte--suite {
-    margin-top: 1rem;
   }
 
   .profil__liens {

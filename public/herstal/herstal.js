@@ -1,0 +1,200 @@
+﻿const $ = selector => document.querySelector(selector)
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+// Ajouter ici les agences après vérification de leurs annonces. URL ?agence=identifiant
+const agences = new Map([
+  // ['identifiant', {nom: '…', observation: '…'}],
+])
+const agence = agences.get(new URLSearchParams(location.search).get('agence'))
+if (agence?.nom && agence.observation) {
+  $('#agence').textContent = agence.nom + ' — ' + agence.observation
+  $('#agence').hidden = false
+}
+
+const loop = $('#boucle')
+let auto = !motion.matches
+function playLoop(){
+  if (!loop.src) loop.src = 'media/boucle.mp4'
+  loop.play().catch(()=>{})
+}
+loop.onplay = () => $('#pause').textContent = 'Pause'
+loop.onpause = () => $('#pause').textContent = 'Lire'
+$('#pause').onclick = () => {
+  auto = loop.paused
+  if (auto) playLoop()
+  else loop.pause()
+}
+motion.onchange = () => { if(motion.matches){ auto=false; loop.pause() } }
+const observer = new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if (!isIntersecting) target.pause()
+    else if(target === loop && auto) playLoop()
+  }
+})
+observer.observe(loop)
+
+
+function reveal(){
+  $('#demo').hidden = false
+}
+$('fieldset').onchange = event=>{
+  $('#suite').hidden = true
+  $('#reponse strong').textContent = event.target === $('input[name=vote]')
+    ? 'Vous avez choisi la photo d’agence. Regardez maintenant ce que le mouvement et la lumière ajoutent à la même maison.'
+    : 'Moi aussi. Pourtant, c’est la même maison.'
+  $('#reponse').hidden = false
+  reveal()
+}
+$('#suite').onclick = reveal
+function anchor(){
+  if (['#videos','#photos','#visite','#plans','#contact'].includes(location.hash)){
+    reveal()
+    $(location.hash === '#plans' ? '#visite' : location.hash).scrollIntoView()
+  }
+}
+window.onhashchange = anchor
+
+function choices(container, items, select, thumbnails=true){
+  const group = $(container)
+  items.forEach(([key,name],i)=>{
+    const button = document.createElement('button')
+    if(thumbnails){
+      const img = document.createElement('img')
+      img.alt = ''
+      img.loading = 'lazy'
+      img.src = 'media/'+key+'.webp'
+      button.append(img)
+    }
+    button.append(name)
+    button.onclick = event=>{
+      if(container !== '#details'){
+        for(const child of group.children) child.setAttribute('aria-pressed',child===button)
+      }
+      select(...items[i])
+
+    }
+    group.append(button)
+  })
+  if(container === '#paires') group.firstChild.click()
+}
+const clips = [
+  ['soir','Reel','reel'],['affiche-portail','Portail et cour','portail'],
+  ['affiche-hall','Hall','hall'],['affiche-sejour','Séjour','sejour'],
+  ['affiche-cuisine','Cuisine','cuisine'],['affiche-terrasse','Terrasse','terrasse'],
+  ['affiche-jardin','Jour → nuit','jardin'],['affiche-recul','Recul aérien','recul'],
+  ['affiche-vol','Survol 3D','vol'],['affiche-ouverture','Vue d’ensemble','ouverture']
+]
+const strip = $('#telephones')
+const phones = [...strip.children]
+const cinema = $('#cinema')
+const large = $('#cinema video')
+const mobile = matchMedia('(max-width:760px)')
+let visible = false, running = !motion.matches
+function foreground(){
+  const center = strip.getBoundingClientRect().left + strip.clientWidth/2
+  const distance = b => Math.abs(b.getBoundingClientRect().left + b.offsetWidth/2 - center)
+  return phones.reduce((a,b)=>distance(a)<distance(b)?a:b)
+}
+function playback(){
+  const active = mobile.matches ? foreground() : null
+  $('#lecture').textContent = running ? 'Pause' : 'Lire les vidéos'
+  for(const b of phones){
+    const v = b.querySelector('video')
+    const play = visible && running && !cinema.open && !document.hidden && (!active || active===b)
+    if(!play) v.pause()
+    else if(v.paused){
+      if(!v.getAttribute('src')) v.src = v.dataset.src
+      v.play().catch(()=>{})
+    }
+  }
+}
+function loadPhone(b,[poster,name,file]){
+  const v = b.querySelector('video')
+  v.pause()
+  v.removeAttribute('src')
+  v.poster = 'media/'+poster+'.webp'
+  v.dataset.src = 'media/'+file+'.mp4'
+  v.load()
+  b.querySelector('span').textContent = file==='reel'?'Reel complet':name
+  b.setAttribute('aria-label','Agrandir · '+b.textContent)
+}
+phones.forEach((b,i)=>{
+  loadPhone(b,clips[[1,0,6][i]])
+  b.onclick = ()=>{
+    $('#cinema strong').textContent = b.textContent
+    large.src = b.querySelector('video').dataset.src
+    cinema.showModal()
+    playback()
+    large.muted = false
+    large.play().catch(()=>{})
+  }
+})
+cinema.onclose = ()=>{ large.pause(); playback() }
+$('#lecture').onclick = ()=>{running=!running; playback()}
+motion.addEventListener('change',()=>{running=!motion.matches; playback()})
+strip.onscroll = playback
+window.addEventListener('resize',playback)
+document.addEventListener('visibilitychange',playback)
+new IntersectionObserver(([entry])=>{
+  visible = entry.isIntersecting
+  playback()
+}).observe(strip)
+choices('#clips',clips,(poster,name,file)=>{
+  const b = phones[file==='reel'?1:['jardin','recul','terrasse','vol'].includes(file)?2:0]
+  if(file!=='reel') loadPhone(b,[poster,name,file])
+  b.scrollIntoView({block:'center',inline:'center'})
+  playback()
+})
+choices('#paires',[
+  ['cuisine','Cuisine',9],['entree','Entrée et garages',4],
+  ['damier','Salle de bains',16],['facade','Toiture',27]
+],(key,name,id)=>{
+  $('.comparaison').classList.toggle('aerien',id===27)
+  $('#avant').src = 'media/agence-'+id+'.webp'
+  $('#apres').src = 'media/'+key+'.webp'
+  $('#avant').alt = name+' · Photo d’agence'
+  $('#apres').alt = name+' · Visualisation générée numériquement'
+},false)
+function enlarge(key,title){
+  $('dialog strong').textContent = title
+  $('dialog img').alt = title
+  $('dialog img').src = 'media/'+key+'.webp'
+  $('dialog').showModal()
+}
+choices('#details',[
+  ['panneaux','Panneaux solaires'],['reflet','Vitrage'],['agence-10','Rampe · Photo'],['agence-22','Combles · Photo'],
+  ['garage','Garage'],['poele','Poêle'],['coupe-rez','Rez 3D'],['coupe-etage','Étage 3D'],['coupe-grenier','Combles 3D']
+],(key,name)=>enlarge(key,name+(key.startsWith('agence')?' d’agence':' · Visualisation générée numériquement')))
+
+const frame = $('iframe')
+let level
+function updateLevel(k){
+  level = k
+  $('#navigation').hidden = $('#aide').hidden = false
+  $('#trajet').hidden = k !== 'rez'
+  $('#plan').hidden = k === 'grenier'
+  for(const b of document.querySelectorAll('[data-k]')) b.setAttribute('aria-pressed',b.dataset.k===k)
+}
+$('#ouvrir').onclick = ()=>{
+  $('#ouvrir').disabled = true
+  $('#ouvrir').textContent = 'Ouverture…'
+  frame.onload = ()=>{
+    $('#ouvrir').hidden = $('#toit').hidden = true
+    frame.hidden = false
+    frame.contentWindow.visite.start(updateLevel)
+  }
+  frame.src = 'visite/index.html?integree'
+}
+$('#niveaux').onclick = e=>{
+  if(e.target.dataset.k) frame.contentWindow.visite.go(e.target.dataset.k)
+}
+$('#trajet').onclick = e=>{
+  if(e.target.dataset.i){
+    frame.scrollIntoView({block:'center'})
+    frame.contentWindow.visite.room(+e.target.dataset.i)
+  }
+}
+$('#plan').onclick = ()=>enlarge(level==='rez'?'agence-28':'agence-29','Plan d’agence · '+(level==='rez'?'Rez':'Étage'))
+$('#plein').hidden = !document.fullscreenEnabled
+$('#plein').onclick = ()=> document.fullscreenElement ? document.exitFullscreen() : $('#explorer').requestFullscreen()
+document.onfullscreenchange = ()=> $('#plein').textContent = document.fullscreenElement ? 'Quitter le plein écran':'Plein écran'
+anchor()

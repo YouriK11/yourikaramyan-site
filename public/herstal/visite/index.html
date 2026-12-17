@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr-BE">
 <head>
 <meta charset="utf-8">
@@ -17,6 +17,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+<style>
+.embedded header,.embedded #zones,.embedded #etiquettes,.embedded .cache:not(img):not(video){display:none}
+.embedded #scene{width:min(100vw,177.77vh);height:auto;aspect-ratio:16/9}
+.embedded #pieces{justify-content:safe center}
+.embedded .point.route span,.embedded #pieces .route i{background:#b74320;color:white;box-shadow:0 0 0 2px white}
+#route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.embedded #g-img{top:auto;bottom:0;height:calc(100% - 112px)}
+@media(max-width:760px){
+.embedded #scene{width:128vw;top:43%}
+.embedded .point{width:26px;height:26px}
+.embedded .point span{width:22px;height:22px;font-size:12px}
+.embedded #galerie{padding:0}
+.embedded #boite{height:100%}
+.embedded #g-details{font-size:13px}
+.embedded .fleche{top:auto;bottom:0}
+}
+</style>
+<script>
+if(new URLSearchParams(location.search).has('integree')) document.body.classList.add('embedded')
+</script>
 
 <style>
 #cadre{position:fixed;inset:0;overflow:hidden;background:#1b1c1e}
@@ -111,7 +131,7 @@ header>*{pointer-events:auto}
 <div id="bas">
   <div id="etat" class="cache"></div>
   <nav id="pieces" class="cache" aria-label="Pièces du niveau"></nav>
-  <p id="mention">Façade, niveaux et vols : projections générées par IA en début de soirée, non contractuelles. Photos des pièces : vraies photos de l'agence, prises de jour.</p>
+  <p id="mention">Façade, niveaux et survols : visualisations générées numériquement. Photos des pièces : prises de vue de l’agence.</p>
 </div>
 
 <style>
@@ -182,7 +202,7 @@ header>*{pointer-events:auto}
       .then(b => (pretes[n] = URL.createObjectURL(b)))
       .catch(e => { delete promesses[n]; throw e; });
   }
-  (async () => { for (const n of ORDRE_CHARGEMENT) { try { await obtenir(n); } catch (e) {} } })();
+  if (!calme && !document.body.classList.contains("embedded")) (async () => { for (const n of ORDRE_CHARGEMENT) { try { await obtenir(n); } catch (e) {} } })();
 
   const pause = ms => new Promise(ok => setTimeout(ok, ms));
   const limite = (p, ms) => new Promise((ok, ko) => {
@@ -241,6 +261,16 @@ header>*{pointer-events:auto}
     $('#consigne').classList.toggle('cache', k !== 'facade'); $('#niveaux').classList.toggle('cache', k === 'facade');
     if (k === 'facade') { $('#zones').classList.remove('cache'); $('#etiquettes').classList.remove('cache'); } else montrerPieces(k);
   }
+  let notifyLevel
+  if(document.body.classList.contains('embedded')){
+    const rooms = NIVEAUX.rez.pieces
+    NIVEAUX.rez.pieces = [2,0,5,1,3,4,6,7].map(i => rooms[i])
+    window.visite = {
+      start(callback){notifyLevel=callback; aller('rez')},
+      go(k){fermer(); aller(k)},
+      room(i){if(!occupe && vue==='rez') ouvrir(NIVEAUX.rez.pieces[i])}
+    }
+  }
   function aller(k) {
     if (occupe || k === vue) return;
     if (k === 'facade') volArriere(vue); else if (vue === 'facade') volAvant(k); else passage(vue, k);
@@ -253,6 +283,13 @@ header>*{pointer-events:auto}
     $('#points').innerHTML = L.map((p, i) => `<button class="point" style="left:${p.x}%;top:${p.y}%" data-i="${i}" aria-label="${esc(p.nom)}, photos"><span>${i + 1}</span><b>${esc(p.nom)}</b></button>`).join('');
     $('#pieces').innerHTML = L.map((p, i) => `<button data-i="${i}"><img src="${M(p.photos[0])}" alt="" loading="lazy"><i>${i + 1}</i>${esc(p.nom)}</button>`).join('');
     $('#points').classList.remove('cache'); $('#pieces').classList.remove('cache');
+    if (notifyLevel) {
+      notifyLevel(k)
+      if(k==='rez'){
+        $('#points').insertAdjacentHTML('afterbegin','<svg id="route" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="58.8,52.2 48,44 39.4,49.7" fill="none" stroke="#ff8959" stroke-width="1.1" stroke-dasharray="2 1"/></svg>')
+        for(const i of [0,1,2]) document.querySelectorAll('[data-i="'+i+'"]').forEach(el=>el.classList.add('route'))
+      }
+    }
   }
   function cacherPieces() { $('#points').classList.add('cache'); $('#pieces').classList.add('cache'); }
   const choisirPiece = e => { const b = e.target.closest('button[data-i]'); if (b && vue !== 'facade') ouvrir(NIVEAUX[vue].pieces[+b.dataset.i]); };
@@ -297,12 +334,18 @@ header>*{pointer-events:auto}
     $('#g-points').innerHTML = liste.length > 1 ? liste.map((_, i) => `<i class="${i === idx ? 'on' : ''}"></i>`).join('') : '';
     $('#g-prec').hidden = $('#g-suiv').hidden = liste.length < 2;
   }
+  let retour
   function ouvrir(p) {
+    retour = document.activeElement
     piece = p; liste = p.photos; idx = 0; $('#g-nom').textContent = p.nom; $('#g-details').textContent = p.info || '';
     liste.forEach(f => { const im = new Image(); im.src = P(f); });
     afficher(); $('#galerie').classList.remove('cache'); $('#g-fermer').focus();
   }
-  function fermer() { $('#galerie').classList.add('cache'); }
+  function fermer() {
+    if ($('#galerie').classList.contains('cache')) return;
+    $('#galerie').classList.add('cache');
+    retour?.focus({preventScroll:true});
+  }
   const pas = d => { if (liste.length > 1) { idx = (idx + d + liste.length) % liste.length; afficher(); } };
   $('#g-prec').addEventListener('click', () => pas(-1));
   $('#g-suiv').addEventListener('click', () => pas(1));

@@ -10,54 +10,33 @@ description: >-
 
 accroche:
   - >-
-    Je m'appelle Youri Karamyan. Je suis étudiant en 3e bachelier E-Business à la HEPL, à Liège.
-    Je cherche un stage en marketing digital, de janvier à mai 2027.
+    Je m’appelle Youri Karamyan, étudiant en E-Business à la HEPL à Liège.
+    Je cherche un stage en marketing digital de janvier à mai 2027.
   - >-
-    Vos montres racontent l'Histoire avec des éléments authentiques : un fragment du mur de Berlin,
-    du sable des plages de Normandie, l'asphalte du circuit de Spa-Francorchamps.
-    Ces récits sont votre meilleur argument de vente en ligne.
-  - >-
-    Pour MonArc, une application que j'ai conçue, je publie une vidéo TikTok par jour.
-    Avant le lancement, j'ai constitué une liste d'attente de plus de 1 700 inscrits.
-    Voici trois idées concrètes pour votre boutique en ligne.
+    En découvrant le fragment du mur de Berlin intégré à l’une de vos montres,
+    j’ai imaginé une première vidéo pour votre boutique.
 
 idees:
-  - titre: Une vidéo courte à chaque date anniversaire
+  - titre: Le 9 novembre en 30 secondes
     texte:
       - >-
-        Chaque montre porte une date de l'Histoire. Ces dates forment un calendrier éditorial tout prêt.
-      - >-
-        Le jour de l'anniversaire, une vidéo verticale de 30 secondes raconte l'événement et présente la
-        montre qui lui rend hommage. Elle est publiée sur Instagram, TikTok et YouTube Shorts.
-        La même histoire part le jour même par e-mail.
-      - >-
-        Les trois prochaines dates tombent avant Noël : le 9 novembre (Berlin 1989), le 11 novembre
-        (Armistice 1918) et le 5 décembre (Hallyday 2017).
-    experience: une vidéo TikTok publiée chaque jour pour MonArc.
+        Pour l’anniversaire de la chute du mur de Berlin, je filmerais le fragment en gros plan.
+        On découvrirait la montre à la fin de la vidéo.
+    experience: une vidéo TikTok par jour pour MonArc.
 
-  - titre: Une newsletter qui parle à chaque collectionneur
+  - titre: Des e-mails par collection
     texte:
       - >-
-        Votre newsletter promet « Récits, nouveautés et accès privilégié à nos éditions limitées ».
-        Une seule question à l'inscription permet de tenir cette promesse au plus près : quel univers
-        vous passionne ?
-      - >-
-        Chaque nouvel inscrit reçoit ensuite trois e-mails automatiques. Le premier raconte une pièce de
-        son univers. Le deuxième montre les coulisses de fabrication. Le troisième lui ouvre l'accès
-        anticipé à la prochaine édition numérotée.
-      - >-
-        Chaque lancement touche ainsi d'abord les collectionneurs les plus concernés.
-    experience: >-
-      une liste d'attente de plus de 1 700 inscrits pour MonArc, que j'anime par e-mail.
+        À l’inscription, je demanderais quelle collection intéresse le lecteur.
+        Il recevrait les coulisses de sa fabrication, puis une invitation à découvrir la prochaine édition en avant-première.
+    experience: les e-mails de lancement de MonArc sur Brevo.
 
-  - titre: Un guide cadeau en trois questions
+  - titre: Un guide pour offrir une montre
     texte:
       - >-
-        Pour qui ? Quelle passion ? Quel budget ?
-      - >-
-        Trois questions mènent à la bonne montre et rappellent le paiement en trois fois sans frais.
-        Ce guide sert à Noël, puis à la fête des pères.
-    experience: création et gestion d'une boutique e-commerce.
+        Pour qui est le cadeau ? Quelles sont ses passions ? Quel est votre budget ?
+        À partir des réponses, je proposerais une courte sélection de montres pour Noël ou la fête des Pères.
+    experience: ma boutique de sport sur Shopify.
 
 objetEmail: Stage en marketing digital chez Col&McArthur
 ---

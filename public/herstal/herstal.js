@@ -84,25 +84,43 @@ const clips = [
   ['affiche-hall','Hall','hall'],['affiche-sejour','Séjour','sejour'],
   ['affiche-cuisine','Cuisine','cuisine'],['affiche-terrasse','Terrasse','terrasse'],
   ['affiche-jardin','Jour → nuit','jardin'],['affiche-recul','Recul aérien','recul'],
-  ['affiche-vol','Survol 3D','vol'],['affiche-ouverture','Vue d’ensemble','ouverture']
+  ['affiche-vol','Survol 3D','vol'],['affiche-ouverture','Vue d’ensemble','ouverture'],
+  ['affiche-sejour-ia','Séjour, projection','sejour-ia'],
+  ['affiche-diner-ia','Dîner pour six, projection','diner-ia'],
+  ['affiche-chambre-ia','Chambre, projection','chambre-ia']
 ]
 const strip = $('#telephones')
 const phones = [...strip.children]
+const projections = $('#projections')
+const rooms = [['sejour-ia','Séjour'],['diner-ia','Salle à manger'],['terrasse','Terrasse'],['chambre-ia','Chambre']]
+const roomPhones = rooms.map(([file,name])=>{
+  const b = document.createElement('button')
+  b.className = 'phone'
+  b.innerHTML = '<video muted loop playsinline preload="none"></video><span></span><small>Projection IA</small>'
+  loadPhone(b,['affiche-'+file,name,file])
+  b.onclick = ()=>openCinema(b)
+  projections.append(b)
+  return b
+})
 const cinema = $('#cinema')
 const large = $('#cinema video')
 const mobile = matchMedia('(max-width:760px)')
-let visible = false, running = !motion.matches
-function foreground(){
-  const center = strip.getBoundingClientRect().left + strip.clientWidth/2
+let visible = false, roomsVisible = false, running = !motion.matches
+function foreground(row,buttons){
+  const center = row.getBoundingClientRect().left + row.clientWidth/2
   const distance = b => Math.abs(b.getBoundingClientRect().left + b.offsetWidth/2 - center)
-  return phones.reduce((a,b)=>distance(a)<distance(b)?a:b)
+  return buttons.reduce((a,b)=>distance(a)<distance(b)?a:b)
 }
 function playback(){
-  const active = mobile.matches ? foreground() : null
   $('#lecture').textContent = running ? 'Pause' : 'Lire les vidéos'
-  for(const b of phones){
+  playRow(strip,phones,visible)
+  playRow(projections,roomPhones,roomsVisible && !motion.matches)
+}
+function playRow(row,buttons,inView){
+  const active = mobile.matches ? foreground(row,buttons) : null
+  for(const b of buttons){
     const v = b.querySelector('video')
-    const play = visible && running && !cinema.open && !document.hidden && (!active || active===b)
+    const play = inView && running && !cinema.open && !document.hidden && (!active || active===b)
     if(!play) v.pause()
     else if(v.paused){
       if(!v.getAttribute('src')) v.src = v.dataset.src
@@ -118,29 +136,43 @@ function loadPhone(b,[poster,name,file]){
   v.dataset.src = 'media/'+file+'.mp4'
   v.load()
   b.querySelector('span').textContent = file==='reel'?'Reel complet':name
-  b.setAttribute('aria-label','Agrandir · '+b.textContent)
+  b.setAttribute('aria-label','Agrandir · '+b.querySelector('span').textContent+(b.querySelector('small')?' · Projection IA':''))
 }
 phones.forEach((b,i)=>{
   loadPhone(b,clips[[1,0,6][i]])
-  b.onclick = ()=>{
-    $('#cinema strong').textContent = b.textContent
+  b.onclick = ()=>openCinema(b)
+})
+function openCinema(b){
+    $('#cinema strong').textContent = b.querySelector('span').textContent
     large.src = b.querySelector('video').dataset.src
     cinema.showModal()
     playback()
     large.muted = false
     large.play().catch(()=>{})
-  }
-})
+}
 cinema.onclose = ()=>{ large.pause(); playback() }
 $('#lecture').onclick = ()=>{running=!running; playback()}
-motion.addEventListener('change',()=>{running=!motion.matches; playback()})
+motion.addEventListener('change',()=>{
+  running=!motion.matches
+  if(motion.matches) for(const b of roomPhones){
+    const v=b.querySelector('video')
+    v.removeAttribute('src')
+    v.load()
+  }
+  playback()
+})
 strip.onscroll = playback
+projections.onscroll = playback
 window.addEventListener('resize',playback)
 document.addEventListener('visibilitychange',playback)
 new IntersectionObserver(([entry])=>{
   visible = entry.isIntersecting
   playback()
 }).observe(strip)
+new IntersectionObserver(([entry])=>{
+  roomsVisible = entry.isIntersecting
+  playback()
+}).observe(projections)
 choices('#clips',clips,(poster,name,file)=>{
   const b = phones[file==='reel'?1:['jardin','recul','terrasse','vol'].includes(file)?2:0]
   if(file!=='reel') loadPhone(b,[poster,name,file])

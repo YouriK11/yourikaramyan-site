@@ -85,7 +85,12 @@ label,.choix button{font-size:14px;padding:12px 8px;gap:5px}
 .phone video{aspect-ratio:9/16;background:#090909;border:6px solid #080808;outline:1px solid #626265;border-radius:12% / 7%;box-shadow:0 12px 24px #0005}
 .phone span{display:block;margin-top:16px}
 .phone span::after{content:" ↗";color:var(--accent)}
-.phone:nth-child(2){width:min(32%,34svh)}
+#telephones .phone:nth-child(2){width:min(32%,34svh)}
+#transformations{margin-top:clamp(42px,6vw,80px);border-top:1px solid var(--line);padding-top:12px}
+#projections{display:flex;justify-content:center;gap:2%;padding:12px 0}
+#projections .phone{width:min(23.5%,29svh)}
+#projections small{display:block;margin-top:5px;font-weight:400}
+#transformations p{color:#c6c3be;text-align:center;max-width:68ch;margin:12px auto 0}
 #cinema{width:min(94vw,900px)}
 #cinema video{height:68svh;margin-top:10px;background:#101010}
 .comparaison.aerien{grid-template-columns:1fr 1fr}
@@ -93,7 +98,9 @@ label,.choix button{font-size:14px;padding:12px 8px;gap:5px}
 @media(max-width:760px){
 #telephones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 12% 18px;gap:8%;scrollbar-width:none}
 .phone,.phone:nth-child(2){width:100%;scroll-snap-align:center}
-.phone:nth-child(2){order:-1}
+#telephones .phone:nth-child(2){order:-1;width:100%}
+#projections{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;gap:6%;padding:12px 8% 18px}
+#projections .phone{width:100%;scroll-snap-align:center}
 .phone video{max-height:60svh;max-width:33.75svh;margin:auto}
 .comparaison.aerien{grid-template-columns:1fr}
 #cinema .bar{font-size:15px}

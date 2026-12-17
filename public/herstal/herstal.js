@@ -53,6 +53,9 @@ function anchor(){
 }
 window.onhashchange = anchor
 
+function imageUrl(key){
+  return 'media/'+key+'.webp'+(['grenier','coupe-grenier'].includes(key) ? '?v=20261217b' : '')
+}
 function choices(container, items, select, thumbnails=true){
   const group = $(container)
   items.forEach(([key,name],i)=>{
@@ -61,7 +64,7 @@ function choices(container, items, select, thumbnails=true){
       const img = document.createElement('img')
       img.alt = ''
       img.loading = 'lazy'
-      img.src = 'media/'+key+'.webp'
+      img.src = imageUrl(key)
       button.append(img)
     }
     button.append(name)
@@ -150,14 +153,14 @@ choices('#paires',[
 ],(key,name,id)=>{
   $('.comparaison').classList.toggle('aerien',id===27)
   $('#avant').src = 'media/agence-'+id+'.webp'
-  $('#apres').src = 'media/'+key+'.webp'
+  $('#apres').src = imageUrl(key)
   $('#avant').alt = name+' · Photo d’agence'
   $('#apres').alt = name+' · Visualisation générée numériquement'
 },false)
 function enlarge(key,title){
   $('dialog strong').textContent = title
   $('dialog img').alt = title
-  $('dialog img').src = 'media/'+key+'.webp'
+  $('dialog img').src = imageUrl(key)
   $('dialog').showModal()
 }
 choices('#details',[

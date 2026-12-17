@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr-BE">
 <head>
 <meta charset="utf-8">
@@ -59,7 +59,7 @@ if(new URLSearchParams(location.search).has('integree')) document.body.classList
     <img id="ph-facade" src="facade.jpg" alt="La maison et sa parcelle sur fond neutre, en début de soirée.">
     <img id="ph-rez" class="cache" src="rez.jpg" alt="Le rez-de-chaussée vu d'en haut, toit et étage retirés">
     <img id="ph-etage" class="cache" src="etage.jpg" alt="L'étage vu d'en haut, toit retiré">
-    <img id="ph-grenier" class="cache" src="grenier.jpg" alt="Le grenier vu d'en haut, tuiles retirées">
+    <img id="ph-grenier" class="cache" src="grenier.jpg?v=20261217b" alt="Le grenier vu d'en haut, tuiles retirées">
     <video id="film" class="cache" muted playsinline preload="none" disablepictureinpicture></video>
     <svg id="zones" viewBox="0 0 100 56.25" preserveAspectRatio="none">
       <polygon data-zone="grenier" tabindex="0" points="33.5,24.9 37.5,18.3 61.5,17.7 65.5,25.8 41,28"><title>Grenier</title></polygon>
@@ -196,8 +196,9 @@ header>*{pointer-events:auto}
   const ORDRE_CHARGEMENT = ['rez', 'etage', 'grenier', 'rez_inv', 'etage_inv', 'grenier_inv'];
   const promesses = {}, pretes = {};
   function obtenir(n) {
-    if (location.protocol === 'file:') return Promise.resolve(pretes[n] = 'videos/' + n + '.mp4');
-    return promesses[n] ||= fetch('videos/' + n + '.mp4')
+    const url = 'videos/' + n + '.mp4' + (['grenier', 'grenier_inv'].includes(n) ? '?v=20261217b' : '');
+    if (location.protocol === 'file:') return Promise.resolve(pretes[n] = url);
+    return promesses[n] ||= fetch(url)
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
       .then(b => (pretes[n] = URL.createObjectURL(b)))
       .catch(e => { delete promesses[n]; throw e; });
@@ -304,7 +305,7 @@ header>*{pointer-events:auto}
   function poserCarte(k) {
     if (vue !== 'facade' || occupe) return;
     clearTimeout(delai); survol = k;
-    $('#c-img').src = k + '.jpg'; $('#c-nom').textContent = NIVEAUX[k].nom; $('#c-details').textContent = NIVEAUX[k].details;
+    $('#c-img').src = photo(k).src; $('#c-nom').textContent = NIVEAUX[k].nom; $('#c-details').textContent = NIVEAUX[k].details;
     document.querySelectorAll('#zones polygon, #etiquettes button').forEach(e => e.classList.toggle('vu', e.dataset.zone === k));
     let r = null; document.querySelectorAll(`#zones polygon[data-zone="${k}"]`).forEach(p => { const b = p.getBoundingClientRect();
       r = r ? { left: Math.min(r.left, b.left), right: Math.max(r.right, b.right), top: Math.min(r.top, b.top), bottom: Math.max(r.bottom, b.bottom) } : b; });

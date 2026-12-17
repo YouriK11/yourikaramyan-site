@@ -135,3 +135,18 @@ h3{font:600 clamp(24px,3vw,34px)/1.15 Archivo,Arial,sans-serif;letter-spacing:-.
 .comparaison small{position:absolute;bottom:clamp(8px,2vw,18px);background:#19191be6;color:white;font-size:clamp(12px,1.3vw,15px);padding:5px 9px;border-radius:6px}
 .comparaison small:first-of-type{left:clamp(8px,2vw,18px)}
 .comparaison small:last-of-type{right:clamp(8px,2vw,18px)}
+
+/* en-tête plus fin, images d'accueil plus hautes pour bien voir la maison */
+header{padding:8px 0;font-size:14px}
+header .cta{padding:7px 12px;font-size:14px}
+#accueil h1{font-size:clamp(32px,4.4vw,56px);margin:.35em 0 .4em}
+#accueil img,#boucle{height:clamp(240px,47svh,560px)}
+#accueil img{object-position:40% 55%}
+#boucle{object-position:center 55%}
+#accueil fieldset{margin:12px 0 6px}
+#adresse button{padding:4px 10px;font-size:13px;margin-left:6px}
+@media(max-width:760px){
+  header{padding:6px 0}
+  #accueil h1{margin:14px auto 12px}
+  #accueil img,#boucle{height:58vw}
+}

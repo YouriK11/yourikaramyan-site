@@ -285,3 +285,12 @@ $('#plein').onclick = ()=> document.fullscreenElement ? document.exitFullscreen(
 document.onfullscreenchange = ()=> $('#plein').textContent = document.fullscreenElement ? 'Quitter le plein écran':'Plein écran'
 anchor()
 updateStep()
+// lien mail : sur un ordinateur sans logiciel de messagerie, le lien ne fait rien. On copie aussi l'adresse et on le dit.
+const ADRESSE = 'yourikaramyan@gmail.com'
+function copierAdresse(bouton){
+  const fini = ok => { bouton.dataset.texte ??= bouton.textContent; bouton.textContent = ok ? 'Adresse copiée' : ADRESSE; setTimeout(()=>bouton.textContent = bouton.dataset.texte, 2500) }
+  navigator.clipboard?.writeText(ADRESSE).then(()=>fini(true), ()=>fini(false)) ?? fini(false)
+}
+document.querySelectorAll('#contact a[href^="mailto:"].cta').forEach(a=>a.addEventListener('click',()=>copierAdresse(a)))
+$('#copier').onclick = e=>copierAdresse(e.currentTarget)
+

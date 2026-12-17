@@ -46,12 +46,10 @@ section>small{font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 #trajet p{font-size:24px;margin:15px 0}
 #explorer:fullscreen{background:#19191b;padding:12px;overflow:auto}
 #explorer:fullscreen #scene{height:72svh}
-.comparaison{margin:22px 0 38px;grid-template-columns:1.65fr 1fr}
+.comparaison{margin:22px 0 38px;grid-template-columns:minmax(0,1.501fr) minmax(0,0.941fr)}
 .comparaison figure{display:flex;flex-direction:column;justify-content:flex-end}
 .comparaison figcaption{font-size:15px}
-.comparaison img{height:min(55vw,65vh);background:#111}
-#contact p{max-width:58ch;font-size:20px}
-#contact a+p{color:#cbc8c4;font-size:16px;margin:26px 0 60px}
+.comparaison img{height:auto;object-fit:contain;aspect-ratio:1.501}
 dialog{background:#222;border:none;border-radius:12px;width:min(95%,1100px)}
 dialog::backdrop{background:#000c}
 dialog img{max-height:76svh}
@@ -73,7 +71,6 @@ label,.choix button{font-size:14px;padding:12px 8px;gap:5px}
 .grille{grid-template-columns:repeat(3,1fr)}
 #scene{height:clamp(365px,58svh,510px)}
 
-.comparaison{grid-template-columns:1.3fr 1fr}
 .comparaison figcaption{font-size:13px}
 .bar small{flex:1 1 55%}
 #trajet .choix{font-size:12px}
@@ -86,15 +83,11 @@ label,.choix button{font-size:14px;padding:12px 8px;gap:5px}
 .phone span{display:block;margin-top:16px}
 .phone span::after{content:" ↗";color:var(--accent)}
 #telephones .phone:nth-child(2){width:min(32%,34svh)}
-#transformations{margin-top:clamp(42px,6vw,80px);border-top:1px solid var(--line);padding-top:12px}
 #projections{display:flex;justify-content:center;gap:2%;padding:12px 0}
-#projections .phone{width:min(23.5%,29svh)}
+#projections .phone{width:min(30%,32svh)}
 #projections small{display:block;margin-top:5px;font-weight:400}
-#transformations p{color:#c6c3be;text-align:center;max-width:68ch;margin:12px auto 0}
 #cinema{width:min(94vw,900px)}
 #cinema video{height:68svh;margin-top:10px;background:#101010}
-.comparaison.aerien{grid-template-columns:1fr 1fr}
-.aerien img{aspect-ratio:1.55;height:auto;object-fit:cover}
 @media(max-width:760px){
 #telephones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 12% 18px;gap:8%;scrollbar-width:none}
 .phone,.phone:nth-child(2){width:100%;scroll-snap-align:center}
@@ -102,6 +95,26 @@ label,.choix button{font-size:14px;padding:12px 8px;gap:5px}
 #projections{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;gap:6%;padding:12px 8% 18px}
 #projections .phone{width:100%;scroll-snap-align:center}
 .phone video{max-height:60svh;max-width:33.75svh;margin:auto}
-.comparaison.aerien{grid-template-columns:1fr}
 #cinema .bar{font-size:15px}
+}
+
+#etapes{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:safe center;overflow-x:auto;white-space:nowrap;gap:clamp(16px,4vw,48px);padding:0 4%;background:#19191b;border-bottom:1px solid var(--line);scrollbar-width:none}
+#etapes a{flex:none;padding:13px 0 11px;text-decoration:none;font-size:14px;font-weight:600;color:#c6c3be;border-bottom:2px solid transparent}
+#etapes a[aria-current]{color:var(--accent);border-color:currentColor}
+header .cta{padding:10px 14px}
+section,#photos{scroll-margin-top:50px}
+section>h2+p{max-width:68ch;font-size:clamp(17px,2vw,21px);margin-bottom:32px}
+h3{font:600 clamp(24px,3vw,34px)/1.15 Archivo,Arial,sans-serif;letter-spacing:-.03em;margin:40px 0 20px}
+.comparaison img#apres{aspect-ratio:.941}
+.comparaison.entree{grid-template-columns:minmax(0,1.501fr) minmax(0,.563fr)}
+.comparaison.entree #apres{aspect-ratio:.563}
+#offre ul,#offre ol{padding-left:1.4em}
+#offre li{padding:6px 0 6px 6px}
+#offre li::marker{color:var(--accent)}
+#offre p{color:#c6c3be}
+#contact .duo{max-width:680px;text-align:center}
+#contact{padding-bottom:max(94px,30svh)}
+@media(max-width:760px){
+  #contact .duo{grid-template-columns:1fr}
+  #etapes{justify-content:flex-start}
 }

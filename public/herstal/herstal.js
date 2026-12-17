@@ -6,7 +6,7 @@ const agences = new Map([
 ])
 const agence = agences.get(new URLSearchParams(location.search).get('agence'))
 if (agence?.nom && agence.observation) {
-  $('#agence').textContent = agence.nom + ' — ' + agence.observation
+  $('#agence').textContent = agence.nom + ' · ' + agence.observation
   $('#agence').hidden = false
 }
 
@@ -35,6 +35,8 @@ observer.observe(loop)
 
 function reveal(){
   $('#demo').hidden = false
+  $('#etapes').hidden = false
+  updateStep()
 }
 $('fieldset').onchange = event=>{
   $('#suite').hidden = true
@@ -46,12 +48,31 @@ $('fieldset').onchange = event=>{
 }
 $('#suite').onclick = reveal
 function anchor(){
-  if (['#videos','#photos','#visite','#plans','#contact'].includes(location.hash)){
+  if (['#videos','#photos','#projection','#offre','#visite','#plans','#contact'].includes(location.hash)){
     reveal()
     $(location.hash === '#plans' ? '#visite' : location.hash).scrollIntoView()
   }
 }
 window.onhashchange = anchor
+
+const steps = [...$('#etapes').querySelectorAll('a')]
+const sections = steps.map(link=>$(link.hash))
+function updateStep(){
+  if ($('#demo').hidden) return
+  const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const index = bottom ? steps.length-1 : Math.max(0,sections.findLastIndex(section=>section.getBoundingClientRect().top <= innerHeight * .35))
+  const current = steps[index]
+  if(current.hasAttribute('aria-current')) return
+  steps.forEach(link=>link.removeAttribute('aria-current'))
+  current.setAttribute('aria-current','step')
+  const nav = $('#etapes')
+  nav.scrollLeft = current.offsetLeft - (nav.clientWidth-current.offsetWidth)/2
+}
+const stepObserver = new IntersectionObserver(updateStep,{threshold:[0,.25,.5,.75,1]})
+sections.forEach(section=>stepObserver.observe(section))
+window.addEventListener('scroll',updateStep,{passive:true})
+window.addEventListener('resize',updateStep)
+
 
 function imageUrl(key){
   return 'media/'+key+'.webp'+(['grenier','coupe-grenier'].includes(key) ? '?v=20261217b' : '')
@@ -92,7 +113,7 @@ const clips = [
 const strip = $('#telephones')
 const phones = [...strip.children]
 const projections = $('#projections')
-const rooms = [['sejour-ia','Séjour'],['diner-ia','Salle à manger'],['terrasse','Terrasse'],['chambre-ia','Chambre']]
+const rooms = [['sejour-ia','Séjour'],['diner-ia','Salle à manger'],['terrasse','Terrasse']]
 const roomPhones = rooms.map(([file,name])=>{
   const b = document.createElement('button')
   b.className = 'phone'
@@ -180,14 +201,14 @@ choices('#clips',clips,(poster,name,file)=>{
   playback()
 })
 choices('#paires',[
-  ['cuisine','Cuisine',9],['entree','Entrée et garages',4],
-  ['damier','Salle de bains',16],['facade','Toiture',27]
+  ['projection-sejour','Séjour',6],['projection-diner','Salle à manger',9],
+  ['projection-terrasse','Terrasse',20],['entree','Entrée et garages',4]
 ],(key,name,id)=>{
-  $('.comparaison').classList.toggle('aerien',id===27)
+  $('.comparaison').classList.toggle('entree',id===4)
   $('#avant').src = 'media/agence-'+id+'.webp'
   $('#apres').src = imageUrl(key)
   $('#avant').alt = name+' · Photo d’agence'
-  $('#apres').alt = name+' · Visualisation générée numériquement'
+  $('#apres').alt = name+' · Projection IA'
 },false)
 function enlarge(key,title){
   $('dialog strong').textContent = title

@@ -9,7 +9,14 @@
 <script defer src="herstal.js"></script>
 <style>#explorer:has(iframe:not([hidden])) #avertissement{display:none}</style></head>
 <body>
-<header><strong>Youri Karamyan</strong></header>
+<header><strong>Youri Karamyan</strong><a class="cta" href="#contact">Me contacter</a></header>
+<nav id="etapes" aria-label="Étapes de la démonstration" hidden>
+<a href="#videos">S’arrêter</a>
+<a href="#visite">Comprendre</a>
+<a href="#projection">Se projeter</a>
+<a href="#offre">Ce que vous recevez</a>
+<a href="#contact">Essayer</a>
+</nav>
 <main>
 <div id="accueil">
 <p id="agence" hidden></p>
@@ -28,7 +35,9 @@
 </div>
 <div id="demo" hidden>
 <section id="videos" tabindex="-1">
-<small>01 / Vidéo immobilière</small>
+<small>S’arrêter</small>
+<h2>Votre annonce passe dans un fil rempli de vidéos.</h2>
+<p>Le Reel et les plans vidéo donnent à l’acheteur une raison de s’arrêter sur votre bien, sur les réseaux comme sur les portails.</p>
 <div class="bar"><small>Visualisation générée numériquement</small><button id="lecture">Pause</button></div>
 <div id="telephones" aria-label="Plans vidéo à agrandir">
 <button class="phone"><video muted loop playsinline preload="none"></video><span>Portail et cour</span></button>
@@ -36,15 +45,11 @@
 <button class="phone"><video muted loop playsinline preload="none"></video><span>Jour → nuit</span></button>
 </div>
 <div class="grille" id="clips"></div>
-<div id="transformations">
-<h2>La pièce se transforme</h2>
-<div id="projections" role="group" aria-label="Transformations des pièces"></div>
-<p>Meubles et éclairage ajoutés par IA. Les murs, les fenêtres et le volume de la pièce sont ceux de la maison.</p>
-</div>
 </section>
 <section id="visite" tabindex="-1">
-<small>02 / Visualisation 3D & visite interactive</small>
+<small>Comprendre</small>
 <h2>Vous l’avez vue en mouvement.<br>Maintenant, ouvrez-la.</h2>
+<p>L’acheteur voit comment les niveaux s’enchaînent avant de se déplacer. Vous recevez des visites mieux préparées.</p>
 <div id="explorer">
 <div class="bar"><small>Visualisation générée numériquement</small><button id="plein">Plein écran</button></div>
 <div id="scene">
@@ -64,24 +69,46 @@
 <p id="aide" hidden>Choisissez un point ou une vignette. Utilisez les flèches ou balayez pour parcourir les photos. Fermez avec × ou Échap pour revenir à la coupe.</p>
 </div>
 </section>
-<section id="photos">
-<small>03 / Transformations photo</small>
-<h2>Même adresse, quatre façons de la regarder.</h2>
+<section id="projection" tabindex="-1">
+<small>Se projeter</small>
+<h2>Une pièce vide ou datée devient un lieu de vie.</h2>
+<p>Meubles et éclairage ajoutés par IA. Les murs, les fenêtres et le volume de la pièce sont ceux de la maison.</p>
+<div id="projections" role="group" aria-label="Transformations des pièces"></div>
+<h3 id="photos">Avant et après</h3>
 <div id="paires" class="choix"></div>
 <div class="duo comparaison">
 <figure><figcaption>Photo d’agence</figcaption><img id="avant" loading="lazy" alt=""></figure>
-<figure><figcaption>Visualisation générée numériquement</figcaption><img id="apres" loading="lazy" alt=""></figure>
+<figure><figcaption>Projection IA</figcaption><img id="apres" loading="lazy" alt=""></figure>
 </div>
 <div class="bar"><strong>Les détails</strong><small>Visualisation générée numériquement</small></div>
 <div class="grille" id="details"></div>
 </section>
-<section id="contact">
-<small>04 / Votre prochain mandat</small>
+<section id="offre" tabindex="-1">
+<small>Ce que vous recevez</small>
+<h2>Ce que vous recevez pour un bien</h2>
+<ul>
+<li>Un Reel vertical prêt à publier sur vos réseaux.</li>
+<li>Des plans vidéo séparés, pièce par pièce, pour vos portails et vos stories.</li>
+<li>Une visite 3D par niveaux, à intégrer à votre annonce.</li>
+<li>Des projections IA des pièces à aménager, toujours signalées comme telles.</li>
+<li>Des visuels avant/après pour vos annonces.</li>
+</ul>
+<h3>Comment ça marche</h3>
+<ol>
+<li>Vous m’envoyez le lien de votre annonce.</li>
+<li>Je vous envoie un devis.</li>
+<li>Vous recevez tout sous 48 h après accord.</li>
+</ol>
+<p>Tarif sur devis, selon le bien et les livrables choisis.</p>
+</section>
+<section id="contact" tabindex="-1">
+<small>Essayer</small>
 <h2>Et si on faisait le test avec l’un de vos biens ?</h2>
-<p>Envoyez-moi une annonce. Je vous dirai quel angle de présentation aiderait le mieux vos acheteurs à comprendre le bien.</p>
-<a class="cta" href="mailto:yourikaramyan@gmail.com?subject=Mon%20annonce%20immobili%C3%A8re&amp;body=Bonjour%20Youri%2C%0A%0AVoici%20le%20lien%20de%20mon%20annonce%20%3A%20">Envoyer une annonce ↗</a>
-<p>Selon le bien, vous pouvez recevoir un Reel, des plans vidéo, des coupes 3D, une visite interactive et des visuels.</p>
-<a href="https://yourikaramyan.com">Youri Karamyan</a> · yourikaramyan@gmail.com
+<div class="duo">
+<a class="cta" href="tel:+32472650403">Appeler le 04 72 65 04 03</a>
+<a class="cta" href="mailto:yourikaramyan@gmail.com?subject=Mon%20annonce%20immobili%C3%A8re&amp;body=Bonjour%20Youri%2C%0A%0AVoici%20le%20lien%20de%20mon%20annonce%20%3A%20">Envoyer un mail</a>
+</div>
+<p><small>Réponse et devis sous 48 h.</small></p>
 </section>
 </div>
 </main>

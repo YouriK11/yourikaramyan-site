@@ -105,7 +105,7 @@ function choices(container, items, select, thumbnails=true){
   if(container === '#paires') group.firstChild.click()
 }
 const clips = [
-  ['soir','Reel','reel'],['affiche-portail','Portail et cour','portail'],
+  ['affiche-portail','Portail et cour','portail'],
   ['affiche-hall','Hall','hall'],['affiche-sejour','Séjour','sejour'],
   ['affiche-cuisine','Cuisine','cuisine'],['affiche-terrasse','Terrasse','terrasse'],
   ['affiche-jardin','Jour → nuit','jardin'],['affiche-recul','Recul aérien','recul'],
@@ -160,11 +160,11 @@ function loadPhone(b,[poster,name,file]){
   v.poster = 'media/'+poster+'.webp'
   v.dataset.src = 'media/'+file+'.mp4'
   v.load()
-  b.querySelector('span').textContent = file==='reel'?'Reel complet':name
+  b.querySelector('span').textContent = name
   b.setAttribute('aria-label','Agrandir · '+b.querySelector('span').textContent+(b.querySelector('small')?' · Projection IA':''))
 }
 phones.forEach((b,i)=>{
-  loadPhone(b,clips[[1,0,6][i]])
+  loadPhone(b,clips[[0,2,5][i]])
   b.onclick = ()=>openCinema(b)
 })
 function openCinema(b){
@@ -199,8 +199,8 @@ new IntersectionObserver(([entry])=>{
   playback()
 }).observe(projections)
 choices('#clips',clips,(poster,name,file)=>{
-  const b = phones[file==='reel'?1:['jardin','recul','terrasse','vol'].includes(file)?2:0]
-  if(file!=='reel') loadPhone(b,[poster,name,file])
+  const b = phones[['jardin','recul','terrasse','vol'].includes(file)?2:0]
+  loadPhone(b,[poster,name,file])
   b.scrollIntoView({block:'center',inline:'center'})
   playback()
 })

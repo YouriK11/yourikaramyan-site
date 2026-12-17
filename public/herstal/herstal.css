@@ -150,3 +150,14 @@ header .cta{padding:7px 12px;font-size:14px}
   #accueil h1{margin:14px auto 12px}
   #accueil img,#boucle{height:58vw}
 }
+
+/* accueil : images au format 16:9 sans rogner le toit, limitées en hauteur pour garder le vote visible */
+#accueil .duo{max-width:calc(2 * 16 / 9 * min(44svh, 520px) + 20px);margin-inline:auto}
+#accueil img,#boucle{height:auto;aspect-ratio:16/9;object-fit:cover}
+#accueil img{object-position:center 30%}
+#boucle{object-position:center}
+#accueil fieldset{max-width:calc(2 * 16 / 9 * min(44svh, 520px) + 20px);margin-inline:auto}
+@media(max-width:760px){
+  #accueil .duo,#accueil fieldset{max-width:none}
+  #accueil img,#boucle{height:auto}
+}

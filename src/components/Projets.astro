@@ -21,7 +21,7 @@ const projets = [
 ].map(item=>{
  const p=PROJETS.find(p=>p.slug===item.slug);
  if(!p && item.slug!=='herstal') throw new Error(item.slug);
- return {...item, titre:p?.titre ?? 'Immobilier', href:p?lienProjet(p.slug):'/herstal/',
+ return {...item, titre:p?.titre ?? 'Immobilier', href:p?lienProjet(p.slug):'/demo/',
    resultat:p?.resultat ?? 'Une même villa présentée dans deux annonces interactives.'};
 });
 ---
@@ -39,7 +39,7 @@ const projets = [
      {i<4 && <div class="visuel" aria-hidden="true">
        {p.ecrans && <div class="ecrans">{p.ecrans.map(src=><Image src={src} width={460} decoding="sync" format="webp" alt="" loading={i===0?'eager':'lazy'}/>)}</div>}
        {p.image && <Image class="photo" src={p.image} width={1200} decoding="sync" format="webp" alt="" loading="eager"/>}
-       {p.slug==='herstal' && <img class="photo" src="/herstal/media/rez.webp" alt="" loading="lazy"/>}
+       {p.slug==='herstal' && <img class="photo" src="/demo/media/rez.webp" alt="" loading="lazy"/>}
        {['herstal','maison-sillage'].includes(p.slug) && <span>Projection IA</span>}
      </div>}
      <div class="texte"><div><h3>{p.titre}</h3><p>{p.discipline}</p></div>

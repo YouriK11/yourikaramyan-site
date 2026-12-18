@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { PROFIL } from '../data/profil';
+
+const vues = [
+  {
+    titre: 'Ce que vous publiez', fichier: 'jour', largeur: 1120, hauteur: 840,
+    alt: 'Façade arrière en briques et jardin de la maison en plein jour.',
+    legende: 'Photo d’agence · Waucomont',
+  },
+  {
+    titre: 'Ce que je vous livre', fichier: 'soir', largeur: 940, hauteur: 705,
+    alt: 'Même façade au crépuscule, fenêtres éclairées et ciel rose et bleu.',
+    legende: 'Visualisation à l’heure bleue',
+  },
+];
+const plans = [
+  { titre: 'Plan d’agence', fichier: 'plan', alt: 'Plan Waucomont du rez-de-chaussée avec séjour, hall, terrasse et garages.', hauteur: 879, largeur: 1480 },
+  { titre: 'Visualisation 3D', fichier: 'coupe', alt: 'Vue en coupe du rez-de-chaussée, du jardin et de la cour sur fond neutre.', hauteur: 960, largeur: 1440 },
+];
+const objet = encodeURIComponent('Proposer un bien immobilier');
+---
+
+<Base titre="De la photo d’agence au Reel | Youri Karamyan"
+  description="Immobilier en images, de la photo de jour à l’heure bleue. Découvrez le Reel et la coupe 3D du rez-de-chaussée."
+  image="/agences/partage.png" imageAlt="Maison de jour et à l’heure bleue." noindex>
+  <main id="contenu" class="conteneur">
+    <header>
+      <p>Youri Karamyan</p>
+      <h1>Immobilier</h1>
+    </header>
+    <div class="duo ouverture">
+      {vues.map(v => (
+        <section>
+          <h2>{v.titre}</h2>
+          <figure>
+            <img src={`/agences/${v.fichier}.webp`} width={v.largeur} height={v.hauteur} alt={v.alt} fetchpriority="high" />
+            <figcaption>{v.legende}</figcaption>
+          </figure>
+        </section>
+      ))}
+    </div>
+    <div class="suite">
+      <section class="film">
+        <h2>Le Reel</h2>
+        <video controls playsinline preload="none" poster="/agences/reel.webp" width="720" height="1280"
+          aria-label="Visualisation sans son de la maison, de l’entrée au jardin en passant par le séjour et la cuisine"
+          src="/agences/herstal.mp4"></video>
+        <p>Visualisation animée · 8 s</p>
+      </section>
+      <section class="plans">
+        <h2>Le rez-de-chaussée</h2>
+        <div class="duo">
+          {plans.map(p => (
+            <figure>
+              <a href={`/agences/${p.fichier}.webp`} aria-label={`Agrandir · ${p.titre}`}>
+                <img src={`/agences/${p.fichier}.webp`} width={p.largeur} height={p.hauteur} alt={p.alt} loading="lazy" />
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 15V9h6m2 0h6v6m0 2v6h-6m-2 0H9v-6"/>
+                </svg>
+              </a>
+              <figcaption>{p.titre}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p>La coupe illustre les volumes. Pour les dimensions et la disposition exacte, consultez le plan d’agence.</p>
+      </section>
+      <section class="contact sur-nuit" aria-label="Contact">
+        <p>Envoyez-moi le lien de votre annonce ou vos photos et plans.</p>
+        <a class="bouton bouton--abricot" href={`mailto:${PROFIL.contact.email}?subject=${objet}`}>Proposer un bien</a>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<style>
+  main { padding-bottom: 2.5rem; }
+  header, .contact { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  header { padding-block: 1.25rem; border-bottom: 1px solid var(--trait); }
+  header p, h1, h2 { font-family: var(--police-titre); font-weight: 700; line-height: 1.1; }
+  header p { font-size: clamp(1rem, 2vw, 1.4rem); }
+  h1 { font-size: var(--texte-s); display: flex; align-items: center; gap: .55rem; }
+  h1::before { content: ''; width: .55rem; height: .55rem; background: var(--abricot); border-radius: 50%; }
+  h2 { font-size: clamp(1.65rem, 3.2vw, 2.9rem); letter-spacing: -.035em; margin-bottom: 1rem; }
+  .duo, .suite { display: grid; gap: clamp(1rem, 2vw, 1.75rem); }
+  .ouverture { padding-block: clamp(1.4rem, 3vw, 2.75rem); border-bottom: 1px solid var(--trait); }
+  img, video { display: block; width: 100%; height: auto; border-radius: var(--rayon); }
+  figcaption, .film p, .plans p { margin-top: .55rem; color: var(--ardoise); font-size: var(--texte-s); }
+  .suite { margin-top: 2rem; }
+  .suite h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+  .film { width: min(100%, 19rem); justify-self: center; }
+  video { background: var(--nuit); }
+  .plans a { position: relative; display: block; }
+  .plans img { aspect-ratio: 3/2; object-fit: contain; border: 1px solid var(--trait); }
+  svg { position: absolute; top: .5rem; right: .5rem; color: white; background: var(--nuit); border-radius: 50%; }
+  .plans figcaption { color: var(--nuit); font-weight: 600; }
+  .plans p { margin-top: 1rem; max-width: 62ch; }
+  .contact { padding: clamp(1.25rem, 3vw, 2rem); background: var(--nuit); border-radius: var(--rayon); flex-wrap: wrap; }
+  .contact p { font-size: var(--texte-l); line-height: 1.35; flex: 1 1 18rem; }
+  @media (min-width: 43em) {
+    .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .suite { grid-template-columns: 25% 1fr; grid-template-rows: auto 1fr; }
+    .film { grid-row: span 2; }
+    .contact { align-self: end; }
+  }
+  @media (max-width: 42.99em) {
+    .suite { gap: 2rem; }
+    .contact a { width: 100%; }
+    h2 { margin-bottom: .65rem; }
+  }
+</style>

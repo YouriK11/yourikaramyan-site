@@ -104,6 +104,9 @@ h3{font:600 clamp(24px,3vw,34px)/1.15 Archivo,Arial,sans-serif;letter-spacing:-.
 #offre li{padding:6px 0 6px 6px}
 #offre li::marker{color:var(--accent)}
 #offre p{color:#c6c3be}
+#essai{max-width:680px;margin-bottom:20px;padding:clamp(16px,3vw,28px);background:#262628;border:1px solid var(--line);border-radius:12px}
+#essai h3{margin:0 0 16px;color:var(--accent);text-wrap:balance}
+#essai p{margin:8px 0 0}
 #contact .duo{max-width:680px;text-align:center}
 #contact{padding-bottom:max(94px,30svh)}
 @media(max-width:760px){

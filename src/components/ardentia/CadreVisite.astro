@@ -5,8 +5,10 @@
 ---
 
 <div id="vol" hidden>
-  <video muted playsinline preload="none" src="/ardentia/medias/films/v5_drone.mp4"></video>
-  <img alt="" decoding="async" data-src="/ardentia/medias/residence.webp" />
+  <div class="camera">
+    <video muted playsinline preload="none" src="/ardentia/medias/films/v5_drone.mp4"></video>
+    <img alt="" decoding="async" data-src="/ardentia/medias/residence.webp" />
+  </div>
   <button type="button">Passer</button>
 </div>
 <div class="cadre-visite" id="cadre-visite" data-cadre hidden>
@@ -24,6 +26,20 @@
     inset: 0;
     z-index: 101;
     overflow: hidden;
+  }
+  .camera {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    transform-origin: 0 0;
+    background: center / cover no-repeat;
+    mask-image: linear-gradient(transparent, #000 14%, #000 88%, transparent);
+    mask-size: 100% 145%;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    will-change: transform;
   }
   #vol video, #vol img {
     position: absolute;
@@ -96,6 +112,7 @@
       if (!fenetre.getAttribute('src')) fenetre.setAttribute('src', fenetre.dataset.src ?? '/ardentia/visite/');
     };
     const vol = document.querySelector<HTMLElement>('#vol')!;
+    const camera = vol.querySelector<HTMLElement>('.camera')!;
     const film = vol.querySelector('video')!;
     const aerienne = vol.querySelector('img')!;
     const passer = vol.querySelector('button')!;
@@ -104,6 +121,15 @@
     let depart = 0;
     let prete = false;
     let termine = false;
+    let arrivee = false;
+    // Un seul repère pour la rue, le film et la vue aérienne, même en portrait.
+    const cadrage = (x: number, y: number, largeur: number) =>
+      `translate3d(${x}px,${y}px,0) scale(${largeur / camera.offsetWidth})`;
+    const pleinEcran = () => {
+      const { clientWidth: w, clientHeight: h } = vol;
+      const largeur = Math.max(w, h * 16/9);
+      return cadrage((w-largeur)/2, (h-largeur*9/16)/2, largeur);
+    };
     const montrer = () => {
       clearTimeout(minuterie);
       prete = true;
@@ -123,37 +149,60 @@
       film.pause();
       vol.hidden = true;
       vol.getAnimations({ subtree: true }).forEach(a => a.cancel());
+      fenetre.getAnimations().forEach(a => a.cancel());
+      cadre.style.transition = '';
       fenetre.inert = false;
     };
     const atterrir = async () => {
+      if (arrivee) return;
+      arrivee = true;
       const id = sequence;
       termine = false;
-      await aerienne.decode().catch(() => {});
-      if (sequence !== id) return;
+      clearTimeout(chargement);
+      passer.disabled = true;
+      passer.animate([{opacity: 1}, {opacity: 0}], {duration: 240, fill: 'forwards'});
       const cible = fenetre.contentDocument?.getElementById('stage')?.getBoundingClientRect();
-      cadre.classList.add('visible');
-      if (cible && aerienne.naturalWidth) {
+      if (cible?.width && aerienne.naturalWidth) {
+        if (camera.style.opacity === '0') {
+          camera.style.transform = pleinEcran();
+          camera.style.opacity = '1';
+        }
+        const duree = vol.clientHeight > vol.clientWidth ? 1650 : 1350;
+        // Révéler les commandes une fois que le cadre a libéré le panneau latéral.
+        cadre.style.transition = 'none';
+        cadre.classList.add('visible');
+        fenetre.animate([{opacity: 0}, {opacity: 1}], {
+          delay: duree * .78, duration: 320, fill: 'backwards'
+        });
+        // Le dernier plan continue son recul pendant que le film se fond dans l'image interactive.
+        const debut = getComputedStyle(camera).transform;
+        camera.getAnimations().forEach(a => a.cancel());
+        camera.style.transform = cadrage(cible.left, cible.top, cible.width);
         aerienne.style.opacity = '1';
-        film.style.opacity = '0';
-        await aerienne.animate([
-          { width: '100%', height: '100%', left: '0px', top: '0px' },
-          { width: cible.width+'px', height: cible.height+'px', left: cible.left+'px', top: cible.top+'px' }
-        ], { duration: 580, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished.catch(() => {});
-      }
+        aerienne.animate([{opacity: 0}, {opacity: 1}], {duration: 560, easing: 'ease-in-out'});
+        await camera.animate([{transform: debut}, {transform: camera.style.transform}], {
+          duration: duree, easing: 'cubic-bezier(.32,0,.16,1)'
+        }).finished.catch(() => {});
+        if (sequence !== id) return;
+        await camera.animate([{opacity: 1}, {opacity: 0}], {duration: 190, fill:'forwards'}).finished.catch(()=>{});
+      } else cadre.classList.add('visible');
       if (sequence !== id) return;
       arreter();
       fenetre.focus({ preventScroll: true });
     };
     const decoller = () => {
       const id = ++sequence;
-      prete = termine = false;
+      prete = termine = arrivee = false;
       vol.hidden = false;
       fenetre.inert = true;
       passer.disabled = false;
       passer.focus({ preventScroll: true });
       aerienne.src = aerienne.dataset.src!;
       aerienne.style.opacity = film.style.opacity = '0';
-      const rue = ouverture?.querySelector('.rue')?.getBoundingClientRect();
+      const photo = ouverture?.querySelector<HTMLImageElement>('.rue--fond');
+      camera.style.backgroundImage = photo ? `url("${photo.currentSrc || photo.src}")` : 'none';
+      camera.style.opacity = '0';
+      void aerienne.decode().catch(()=>{});
       const fin = () => {
         if (sequence !== id || passer.disabled) return;
         passer.disabled = true;
@@ -169,14 +218,30 @@
         if (sequence !== id || passer.disabled) return;
         clearTimeout(chargement);
         chargement = window.setTimeout(fin, 16000);
-        const w = Math.max(innerWidth, innerHeight * film.videoWidth / film.videoHeight);
-        const h = w * film.videoHeight / film.videoWidth;
-        const depart = rue ? `translate(${rue.left + rue.width/2 - innerWidth/2}px,${rue.top + rue.height/2 - innerHeight/2}px) scale(${rue.width/w},${rue.height/h})` : 'none';
+        const rue = photo?.getBoundingClientRect();
+        const initial = rue ? cadrage(rue.left, rue.top, rue.width) : pleinEcran();
+        camera.style.transform = pleinEcran();
+        camera.style.opacity = '1';
+        camera.animate([{transform: initial}, {transform: camera.style.transform}],
+          { duration: 1120, easing: 'cubic-bezier(.36,0,.28,1)' });
+        camera.animate([
+          {maskSize:'100% 100%', opacity: 0},
+          {maskSize:'100% 100%', opacity: 1, offset: .16},
+          {maskSize:'100% 100%', opacity: 1, offset: .69},
+          {maskSize:'100% 145%', opacity: 1}
+        ], { duration: 1120 });
         film.style.opacity = '1';
-        film.animate([{ opacity: 0, transform: depart }, { opacity: 1, transform: 'none' }], 620);
+        film.animate([
+          {opacity: 0, filter:'brightness(1.38) saturate(.72)'},
+          {opacity: 1, filter:'brightness(1.12) saturate(.9)', offset:.64},
+          {opacity: 1, filter:'none'}
+        ], {duration: 900, easing:'ease-in-out'});
         const raccord = () => {
           if (sequence !== id || passer.disabled) return;
-          if (aerienne.naturalWidth) aerienne.style.opacity = String(Math.max(0, 1 - (film.duration - film.currentTime)/.5));
+          if (prete && aerienne.naturalWidth && film.duration - film.currentTime <= .52) {
+            atterrir();
+            return;
+          }
           requestAnimationFrame(raccord);
         };
         raccord();

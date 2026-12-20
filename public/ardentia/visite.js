@@ -243,6 +243,17 @@ function urlsPano(L,lot,id){
   return {low:base+'-leger.jpg',src:base+'.jpg'};
 }
 let lotEnCours='',generation=0;
+const enFond=new Set();
+async function chargerEnFond(src,cache,numero,priorite='low'){
+  // Normalement une requête à la fois. Une réponse lente peut être dépassée
+  // sans relancer le fichier ni saturer la connexion.
+  while(enFond.size>=2 && numero===generation) await Promise.race(enFond);
+  if(numero!==generation) return;
+  const demande=chargerImage(src,priorite,cache);
+  enFond.add(demande);
+  demande.then(()=>enFond.delete(demande));
+  await Promise.race([demande,wait(1800)]);
+}
 function suspendrePrechargement(){ generation++; lotEnCours=''; }
 function preparerRendu(){
   if(moteur) return;
@@ -258,7 +269,7 @@ async function preparerVisite(L,lot){
   lotEnCours=cle;
   const numero=++generation;
   const ids=Object.keys(VIEWS);
-  if(S.v!=='piece'||S.room==='sejour') await chargerImage(urlsPano(L,lot,'sejour').low,'high',legeres);
+  if(S.v!=='piece'||S.room==='sejour') await chargerEnFond(urlsPano(L,lot,'sejour').low,legeres,numero,'high');
   if(numero!==generation) return;
   if(S.v!=='piece') preparerRendu();
   // Une seule file de fond. La pièce demandée passe directement devant elle.
@@ -268,7 +279,7 @@ async function preparerVisite(L,lot){
     ...suite.flatMap(id=>[urlsPano(L,lot,id).low,vueFixe(L,lot,id)])];
   for(const src of file){
     if(numero!==generation) return;
-    await chargerImage(src,'low',src.endsWith('.jpg')?legeres:images);
+    await chargerEnFond(src,src.endsWith('.jpg')?legeres:images,numero);
   }
 }
 function vPiece(){ showScene(false); const r=ROOMS.find(q=>q.id===S.room), el=$('room'); el.style.display='block'; $('tag').textContent=''; $('hint').textContent='';
@@ -406,9 +417,10 @@ function panoView(host,cfg,onSpot){
   const wrap=()=>{ st.yaw=((st.yaw+540)%360)-180; };
   setTimeout(()=>{ if(live&&!has){ tip.textContent='Chargement de la vue 360°…'; tip.style.opacity=1; } },1500);
   setTimeout(()=>{ if(live&&!has){ tip.textContent='Vue 360° indisponible. Voici une vue fixe.'; api.onFail&&api.onFail(); } },12000);
-  chargerImage(cfg.low,'high',legeres).then(img=>{
+  const basse=chargerImage(cfg.low,'high',legeres);
+  basse.then(put);
+  Promise.race([basse,wait(3000)]).then(()=>{
     if(!live) return;
-    put(img);
     // Laisser le navigateur présenter la texture légère avant de transférer la HD.
     if(big) requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(live) chargerImage(cfg.src,'high',hautes).then(put);

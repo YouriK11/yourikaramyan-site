@@ -1,0 +1,229 @@
+---
+// Cadre de la visite : le choix de l'appartement et la vue à 360° s'ouvrent par-dessus la page, sur le même site.
+// La visite reste isolée dans son propre document : ses styles ne touchent pas la page, et la page ne défile plus
+// derrière elle. L'adresse garde l'état (/ardentia/#piece-2-1-sejour) : un lien envoyé rouvre la même vue.
+---
+
+<div class="cadre-visite" id="cadre-visite" data-cadre hidden>
+  <iframe
+    title="Résidence Ardentia : choix de l’appartement et visite à 360°"
+    data-src="/ardentia/visite/"
+    allow="fullscreen"
+    allowfullscreen
+    tabindex="0"></iframe>
+</div>
+
+<style>
+  .cadre-visite {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--noir);
+    opacity: 0;
+    transition: opacity 0.5s var(--souple);
+  }
+  .cadre-visite.visible {
+    opacity: 1;
+  }
+  .cadre-visite[hidden] {
+    display: none;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--noir);
+  }
+</style>
+
+<script>
+  const cadre = document.querySelector<HTMLElement>('[data-cadre]');
+  const fenetre = cadre?.querySelector('iframe');
+  const page = document.querySelector<HTMLElement>('[data-page]');
+  const ouverture = document.querySelector<HTMLElement>('[data-ouverture]');
+
+  if (cadre && fenetre && page) {
+    // États de la visite reconnus dans l'adresse.
+    const ETAT = /^(bloc-a|niveau-[0-3]|lot-[0-3]-[1-4]|piece-[0-3]-[1-4]-[a-z0-9]+)$/;
+    const CLE = 'ardentia-appartement';
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let chargee = false; // le document de la visite est arrivé
+    let ouverte = false;
+    let empilee = false; // une entrée d'historique a été ajoutée à l'ouverture
+    let origine: HTMLElement | null = null;
+    let enAttente: string | null = null;
+    let minuterie = 0;
+    let courant = ''; // dernier état connu de la visite
+
+    const envoyer = (message: Record<string, unknown>) =>
+      fenetre.contentWindow?.postMessage({ source: 'ardentia-page', ...message }, location.origin);
+
+    // Le document de la visite n'est demandé qu'au premier besoin.
+    const preparer = () => {
+      if (!fenetre.getAttribute('src')) fenetre.setAttribute('src', fenetre.dataset.src ?? '/ardentia/visite/');
+    };
+    const montrer = () => {
+      clearTimeout(minuterie);
+      cadre.classList.add('visible');
+      fenetre.focus({ preventScroll: true });
+    };
+
+    const ouvrir = (etat: string, depuis: HTMLElement | null, empiler: boolean) => {
+      if (!ETAT.test(etat)) return;
+      origine = depuis ?? origine;
+      if (!ouverte) {
+        ouverte = true;
+        cadre.hidden = false;
+        document.documentElement.classList.add('visite-ouverte');
+        page.inert = true;
+        if (depuis?.dataset.depuis === 'point') ouverture?.classList.add('depart');
+        if (empiler) {
+          history.pushState({ ardentia: 'visite' }, '', `#${etat}`);
+          empilee = true;
+        }
+        // La visite prévient quand sa première image est prête. Sans réponse, le cadre s'affiche quand même.
+        minuterie = window.setTimeout(montrer, 2200);
+      }
+      else if (etat === courant) return;
+      courant = etat;
+      preparer();
+      if (chargee) envoyer({ type: 'aller', hash: etat, force: true });
+      else enAttente = etat;
+    };
+
+    const fermerCadre = () => {
+      if (!ouverte) return;
+      ouverte = false;
+      empilee = false;
+      courant = '';
+      clearTimeout(minuterie);
+      cadre.classList.remove('visible');
+      document.documentElement.classList.remove('visite-ouverte');
+      page.inert = false;
+      ouverture?.classList.remove('depart');
+      envoyer({ type: 'veille' });
+      window.setTimeout(
+        () => {
+          if (!ouverte) cadre.hidden = true;
+        },
+        calme ? 0 : 520,
+      );
+      (origine?.isConnected ? origine : document.querySelector<HTMLElement>('.marque'))?.focus({ preventScroll: true });
+      origine = null;
+    };
+    // Quitter la visite : retour à la page, à l'endroit où le visiteur l'avait laissée.
+    let sortie = false;
+    const sansEtat = () => history.replaceState(null, '', location.pathname + location.search);
+    const quitter = () => {
+      if (!ouverte) return;
+      if (empilee) {
+        // Retour à l'entrée d'historique d'avant l'ouverture. Si le navigateur ne répond pas, la visite se ferme quand même.
+        sortie = true;
+        history.back();
+        window.setTimeout(() => {
+          if (sortie) {
+            sortie = false;
+            sansEtat();
+            fermerCadre();
+          }
+        }, 450);
+      } else {
+        sansEtat();
+        fermerCadre();
+      }
+    };
+
+    // Appartement retenu pour le lien « Visite 360° ».
+    const retenir = (niveau: unknown, lot: unknown) => {
+      if (typeof niveau !== 'number' || typeof lot !== 'number') return;
+      try {
+        sessionStorage.setItem(CLE, `${niveau}-${lot}`);
+      } catch {
+        /* stockage indisponible : le lien garde l'appartement A2.1 */
+      }
+      majLiens();
+    };
+    const majLiens = () => {
+      let choix: string | null = null;
+      try {
+        choix = sessionStorage.getItem(CLE);
+      } catch {
+        choix = null;
+      }
+      if (!choix || !/^[0-3]-[1-4]$/.test(choix)) return;
+      document.querySelectorAll<HTMLAnchorElement>('[data-visite-choisie]').forEach((a) => (a.href = `#piece-${choix}-sejour`));
+    };
+
+    addEventListener('message', (e) => {
+      if (e.origin !== location.origin || e.source !== fenetre.contentWindow || e.data?.source !== 'ardentia-visite') return;
+      const d = e.data as { type: string; hash?: string; L?: number; lot?: number };
+      if (d.type === 'charge') {
+        chargee = true;
+        if (enAttente) {
+          envoyer({ type: 'aller', hash: enAttente, force: true });
+          enAttente = null;
+        }
+      } else if (d.type === 'pret') {
+        if (ouverte) montrer();
+      } else if (d.type === 'etat') {
+        if (ouverte && d.hash && ETAT.test(d.hash)) {
+          courant = d.hash;
+          if (location.hash !== `#${d.hash}`) history.replaceState(history.state, '', `#${d.hash}`);
+        }
+        retenir(d.L, d.lot);
+      } else if (d.type === 'lot') {
+        retenir(d.L, d.lot);
+      } else if (d.type === 'fermer') {
+        quitter();
+      }
+    });
+
+    // Liens de la page qui ouvrent la visite.
+    document.addEventListener('click', (e) => {
+      const lien = (e.target as Element).closest<HTMLAnchorElement>('a[data-visite]');
+      if (!lien || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const etat = lien.hash.slice(1);
+      if (!ETAT.test(etat)) return;
+      e.preventDefault();
+      ouvrir(etat, lien, true);
+    });
+    // Dès que le visiteur s'approche d'un lien, la visite se prépare : elle s'ouvre ensuite sans attente.
+    const approche = (e: Event) => {
+      if (!(e.target instanceof Element) || !e.target.closest('a[data-visite]')) return;
+      preparer();
+      if (chargee) envoyer({ type: 'chauffer' });
+    };
+    document.addEventListener('pointerover', approche, { passive: true });
+    document.addEventListener('focusin', approche);
+    document.addEventListener('touchstart', approche, { passive: true });
+
+    // Bouton Retour du navigateur, adresse modifiée à la main, lien direct.
+    const suivreAdresse = () => {
+      const etat = location.hash.slice(1);
+      if (sortie) {
+        sortie = false;
+        if (ETAT.test(etat)) sansEtat();
+        fermerCadre();
+        return;
+      }
+      if (ETAT.test(etat)) ouvrir(etat, null, false);
+      else if (ouverte) fermerCadre();
+      if (etat === 'residence') document.getElementById('la-residence')?.scrollIntoView();
+    };
+    addEventListener('popstate', suivreAdresse);
+    addEventListener('hashchange', suivreAdresse);
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && ouverte && document.activeElement !== fenetre) quitter();
+    });
+
+    majLiens();
+    suivreAdresse();
+    // Sans lien direct, le document de la visite est préparé plus tard, quand la page est au repos.
+    if (!ouverte) {
+      const plusTard = () => window.setTimeout(preparer, 2500);
+      if (document.readyState === 'complete') plusTard();
+      else addEventListener('load', plusTard, { once: true });
+    }
+  }
+</script>

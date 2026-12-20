@@ -1,0 +1,89 @@
+---
+// Résidence Ardentia : choix de l'appartement et visite à 360°.
+// Cette page s'affiche dans le cadre ouvert par /ardentia/ (même site, même document de départ).
+// Les appartements, leurs statuts et leurs prix viennent de src/data/ardentia.ts, comme sur le premier écran.
+import { Font } from 'astro:assets';
+import { donneesVisite } from '../../data/ardentia';
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#11100e" />
+    <title>Ardentia · Choisir et visiter un appartement</title>
+    <link rel="icon" href="/ardentia/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-body" />
+    <link rel="stylesheet" href="/ardentia/visite.css" />
+  </head>
+  <body data-v="none">
+    <header class="barre">
+      <button type="button" class="rond" id="back" aria-label="Retour à la résidence">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7 7-7-7 7-7"></path></svg>
+        <span>Retour</span>
+      </button>
+      <nav id="crumbs" aria-label="Fil d'Ariane"></nav>
+      <button type="button" class="rond" id="quitter" aria-label="Fermer la visite et revenir à la page">
+        <span>Fermer</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg>
+      </button>
+    </header>
+    <main class="cadre">
+      <div class="scene">
+        <section id="stage" aria-live="polite" aria-label="Meuse">
+          <div id="zoom">
+            <img id="base" class="layer" alt="" />
+            <img id="fade" class="layer" alt="" style="opacity:0" />
+            <div id="lift" class="layer"></div>
+            <div id="vids"></div>
+            <svg id="hot" viewBox="0 0 100 56.25" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Zones à choisir sur l'image">
+              <defs>
+                <filter id="soft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation=".35"></feGaussianBlur></filter>
+                <linearGradient id="warm" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ffbf6a" stop-opacity=".25"></stop>
+                  <stop offset=".5" stop-color="#ffd59a" stop-opacity=".95"></stop>
+                  <stop offset="1" stop-color="#ffbf6a" stop-opacity=".25"></stop>
+                </linearGradient>
+              </defs>
+              <g id="hotg"></g>
+            </svg>
+          </div>
+          <div class="miss" id="miss">Image indisponible. La liste à côté permet de continuer.</div>
+          <div id="sheet"></div>
+          <div id="room"></div>
+          <div id="spots"></div>
+          <div id="tag"></div>
+          <div id="hint"></div>
+          <div id="load"></div>
+          <button type="button" id="skip" hidden>Passer</button>
+          <div id="toast" role="status"></div>
+          <img id="hold" alt="" />
+        </section>
+      </div>
+      <aside id="panneau" aria-label="Sélection">
+        <div id="info"></div>
+        <section id="ard-card" aria-live="polite" aria-labelledby="titre-fiche" hidden></section>
+        <div id="extra"></div>
+        <div id="lvls" hidden></div>
+        <div id="ardLegend" hidden></div>
+      </aside>
+    </main>
+    <div id="ard-chip" hidden></div>
+    <div id="rail" hidden></div>
+    <dialog id="pdlg" aria-labelledby="titre-plan">
+      <div class="plan-tete">
+        <h2 id="titre-plan">Plan de l’appartement</h2>
+        <button type="button" id="pferme">Fermer</button>
+      </div>
+      <div id="pbody"></div>
+      <p class="plan-note">Surfaces indicatives. Choisissez une pièce sur le plan pour la visiter.</p>
+      <p class="plan-note plan-glisser">Faites glisser pour parcourir le plan.</p>
+    </dialog>
+    <img id="holdx" alt="" />
+    <script is:inline set:html={`window.ARDENTIA=${JSON.stringify(donneesVisite)};`} />
+    <script is:inline src="/ardentia/donnees.js"></script>
+    <script is:inline src="/ardentia/visite.js"></script>
+  </body>
+</html>

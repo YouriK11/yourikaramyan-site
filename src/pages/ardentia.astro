@@ -1,0 +1,63 @@
+---
+// Résidence Ardentia : page autonome, à partager par lien.
+// Hors du menu du site, hors du plan du site (la liste blanche d'astro.config.mjs ne la contient pas), jamais indexée.
+// Elle n'utilise ni la mise en page ni les styles du portfolio : tout est dans src/components/ardentia/.
+import { Font } from 'astro:assets';
+import '../styles/ardentia.css';
+import Ouverture from '../components/ardentia/Ouverture.astro';
+import Residence from '../components/ardentia/Residence.astro';
+import Appartements from '../components/ardentia/Appartements.astro';
+import Fin from '../components/ardentia/Fin.astro';
+import CadreVisite from '../components/ardentia/CadreVisite.astro';
+
+const titre = 'Ardentia · Visite immersive à Liège';
+const description =
+  'Résidence Ardentia à Liège. Choisissez un appartement de deux chambres sur la façade de Meuse, puis visitez-le à 360°.';
+const adresse = new URL(Astro.url.pathname, Astro.site);
+const partage = new URL('/ardentia/partage.jpg', Astro.site);
+const tailles = '(max-width: 700px) 118vh, (max-aspect-ratio: 4/5) 118vh, max(100vw, 131vh)';
+const jeuAvif = [960, 1280, 1672].map((l) => `/ardentia/medias/rue-${l}.avif ${l}w`).join(', ');
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={adresse} />
+    <meta name="theme-color" content="#11100e" />
+    <link rel="icon" href="/ardentia/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_BE" />
+    <meta property="og:site_name" content="Résidence Ardentia" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresse} />
+    <meta property="og:image" content={partage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Le mot Ardentia dans le ciel, derrière la toiture de Meuse, au-dessus d’une rue de Liège." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" as="image" type="image/avif" imagesrcset={jeuAvif} imagesizes={tailles} fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/ardentia/polices/inter-display-light.woff2" crossorigin />
+    <Font cssVariable="--font-body" preload />
+  </head>
+  <body>
+    <div data-page>
+      <a class="evitement" href="#la-residence">Aller à la résidence</a>
+      <main>
+        <Ouverture />
+        <Residence />
+        <Appartements />
+      </main>
+      <Fin />
+    </div>
+    <CadreVisite />
+  </body>
+</html>

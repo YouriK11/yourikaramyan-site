@@ -1,0 +1,593 @@
+---
+// La résidence : une vue aérienne que le visiteur fait tourner en glissant, à la souris ou au doigt.
+// Les trois repères suivent les bâtiments : leur place est calculée pour chaque angle avec la même caméra
+// que celle des prises de vue. Meuse ouvre le choix de l'étage. Ourthe et Vesdre sont des aperçus.
+import { LOTS, compter } from '../../data/ardentia';
+import { TOUR } from '../../data/ardentia-tour';
+
+const { total } = compter(LOTS);
+const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).padStart(3, '0')}.webp`;
+---
+
+<section class="residence section" id="la-residence" aria-labelledby="titre-residence">
+  <div class="intro">
+    <p class="repere">La résidence</p>
+    <h2 class="grand-titre" id="titre-residence">Un jardin, trois résidences.</h2>
+    <div class="suite">
+      <p class="chapeau">
+        Meuse, Ourthe et Vesdre se partagent un jardin intérieur. Découvrez les quatre niveaux de Meuse et choisissez
+        votre vue.
+      </p>
+      <a class="lien lien--trace" href="#bloc-a" data-visite>
+        Entrer dans Meuse
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h17m-7-7 7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="tour"
+    data-tour
+    data-images={TOUR.images}
+    data-pas={TOUR.pas}
+    data-boucle={TOUR.boucle ? 'oui' : 'non'}
+    data-dossier={TOUR.dossier}
+  >
+    <div
+      class="vue"
+      data-vue
+      role="slider"
+      tabindex="0"
+      aria-label="Angle de vue autour de la résidence"
+      aria-valuemin="0"
+      aria-valuemax={TOUR.boucle ? 359 : Math.round((TOUR.images - 1) * TOUR.pas)}
+      aria-valuenow="0"
+      aria-valuetext="Vue à 0 degré, Meuse au premier plan"
+      aria-describedby="aide-tour"
+    >
+      <canvas
+        width="1280"
+        height="720"
+        role="img"
+        aria-label="La résidence Ardentia vue du ciel au coucher du soleil : Meuse, Ourthe et Vesdre autour du jardin."
+      ></canvas>
+      <noscript>
+        <img
+          class="affiche"
+          src={image('g', 0)}
+          width="1280"
+          height="720"
+          alt="La résidence Ardentia vue du ciel au coucher du soleil : Meuse, Ourthe et Vesdre autour du jardin."
+        />
+      </noscript>
+      <div class="reperes" data-reperes>
+        <a class="rep rep--meuse" href="#bloc-a" data-visite data-batiment="A">
+          <b>Meuse</b>
+          <small>{total} appartements</small>
+          <i aria-hidden="true"></i>
+        </a>
+        <p class="rep" data-batiment="B">
+          <b>Ourthe</b>
+          <small>Aperçu</small>
+          <i aria-hidden="true"></i>
+        </p>
+        <p class="rep" data-batiment="C">
+          <b>Vesdre</b>
+          <small>Aperçu</small>
+          <i aria-hidden="true"></i>
+        </p>
+      </div>
+    </div>
+    <div class="barre">
+      <p id="aide-tour">Faites glisser l’image pour tourner autour de la résidence.</p>
+      <div class="pas">
+        <button type="button" class="rond" data-tourner="-1" aria-label="Tourner vers la gauche">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12H4m7 7-7-7 7-7"></path>
+          </svg>
+        </button>
+        <output data-angle aria-hidden="true">000°</output>
+        <button type="button" class="rond" data-tourner="1" aria-label="Tourner vers la droite">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12h17m-7-7 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <figure class="survol">
+    <video
+      controls
+      playsinline
+      muted
+      preload="none"
+      data-affiche="/ardentia/medias/survol.webp"
+      width="1280"
+      height="720"
+      aria-label="Survol sans son : de la rue de Meuse jusqu’au-dessus du jardin"
+      src="/ardentia/medias/films/survol.mp4"></video>
+    <figcaption>
+      <b>Le survol</b>
+      De la rue au jardin, en cinq secondes.
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    gap: clamp(20px, 3vw, 44px);
+  }
+  .suite {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+    max-width: 34em;
+  }
+
+  .tour {
+    margin-top: clamp(36px, 5vw, 80px);
+  }
+  .vue {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1b1915;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .vue.saisie {
+    cursor: grabbing;
+  }
+  .vue:focus-visible {
+    outline-offset: 6px;
+  }
+  .affiche,
+  .vue canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .vue canvas {
+    opacity: 0;
+  }
+  .vue.prete canvas {
+    opacity: 1;
+  }
+
+  /* Repères posés sur les toits. Leur place est donnée par le script, en pourcentage de l'image. */
+  .reperes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .rep {
+    position: absolute;
+    left: calc(var(--x, 50) * 1%);
+    top: calc(var(--y, 50) * 1%);
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    padding-bottom: 34px;
+    transform: translate(-50%, -100%);
+    text-align: center;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.65);
+    white-space: nowrap;
+    transition: opacity 0.3s;
+  }
+  .rep[hidden] {
+    display: none;
+  }
+  .rep b {
+    font: 300 clamp(17px, 1.7vw, 28px) / 1.05 var(--fin);
+    letter-spacing: -0.03em;
+  }
+  .rep small {
+    font-size: clamp(10px, 0.85vw, 12px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ece7db;
+  }
+  /* Tige fine et point d'ancrage sur le toit */
+  .rep i {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 1px;
+    height: 28px;
+    background: rgb(247 242 231 / 0.75);
+  }
+  .rep i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ivoire);
+    transform: translateX(-50%);
+  }
+  .rep--meuse {
+    pointer-events: auto;
+    padding: 8px 14px 36px;
+  }
+  .rep--meuse b {
+    padding: 9px 18px;
+    border-radius: 100px;
+    background: var(--ivoire);
+    color: var(--encre);
+    font-weight: 300;
+    text-shadow: none;
+    transition: background 0.3s;
+  }
+  .rep--meuse small {
+    margin-top: 5px;
+  }
+  .rep--meuse i::after {
+    box-shadow:
+      0 0 0 6px #f4e8d550,
+      0 0 0 7px #fff6;
+  }
+  @media (hover: hover) {
+    .rep--meuse:hover b {
+      background: #fff;
+    }
+  }
+
+  .barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--filet);
+  }
+  .barre p {
+    font-size: 13px;
+    color: var(--brume);
+  }
+  .pas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pas output {
+    min-width: 3.4em;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  .pas .rond {
+    width: 40px;
+    height: 40px;
+  }
+  .pas .rond:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .survol {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    align-items: end;
+    gap: 20px;
+    margin-top: clamp(48px, 7vw, 110px);
+    max-width: 640px;
+    margin-left: auto;
+  }
+  .survol video {
+    width: 100%;
+    height: auto;
+    background: #1b1915;
+  }
+  .survol figcaption {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--brume);
+  }
+  .survol b {
+    display: block;
+    margin-bottom: 4px;
+    font: 300 22px/1.1 var(--fin);
+    letter-spacing: -0.03em;
+    color: var(--ivoire);
+  }
+
+  @media (min-width: 900px) {
+    .intro {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      align-items: end;
+      column-gap: var(--marge);
+    }
+    .intro .repere {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .vue {
+      aspect-ratio: 4 / 3;
+      margin-inline: calc(var(--marge) * -1);
+    }
+    .rep {
+      padding-bottom: 24px;
+    }
+    .rep i {
+      height: 20px;
+    }
+    .rep--meuse {
+      padding: 6px 10px 26px;
+    }
+    .rep--meuse b {
+      padding: 7px 14px;
+    }
+    .barre p {
+      font-size: 12px;
+    }
+    .survol {
+      grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  // Vue tournante : une suite d'images prises autour de la résidence, affichée selon l'angle choisi.
+  const racine = document.querySelector<HTMLElement>('[data-tour]');
+  const vue = racine?.querySelector<HTMLElement>('[data-vue]');
+  const toile = vue?.querySelector('canvas');
+
+  if (racine && vue && toile) {
+    const N = Number(racine.dataset.images);
+    const PAS = Number(racine.dataset.pas);
+    const BOUCLE = racine.dataset.boucle === 'oui';
+    const DOSSIER = racine.dataset.dossier ?? '';
+    const MAX = BOUCLE ? 360 : (N - 1) * PAS;
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const petit = matchMedia('(max-width: 700px)');
+    const leger = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    const dessin = toile.getContext('2d');
+    const sortie = racine.querySelector<HTMLOutputElement>('[data-angle]');
+    const reperes = [...racine.querySelectorAll<HTMLElement>('[data-batiment]')];
+    const boutons = [...racine.querySelectorAll<HTMLButtonElement>('[data-tourner]')];
+
+    let jeu: 'g' | 'p' = petit.matches ? 'p' : 'g';
+    let images: (HTMLImageElement | undefined)[] = new Array(N);
+    let demande = new Set<number>();
+    let angle = 0;
+    let vitesse = 0;
+    let affichee = -1;
+    let lance = false;
+
+    // ---- place des repères : même caméra que les prises de vue ----
+    // Centre de la résidence, rayon et hauteur du tour, angle de champ. Longueurs en mètres.
+    const CAM = { cx: 15, cz: -15, rayon: 90, haut: 76, cible: 2, champ: 34, depart: Math.atan2(0.759, -0.651) };
+    const TOITS: Record<string, [number, number, number]> = { A: [0, 13.6, 0], B: [20, 13.6, -32], C: [34, 13.6, -4] };
+    const projeter = (deg: number, [x, y, z]: [number, number, number]) => {
+      const a = CAM.depart + (deg * Math.PI) / 180;
+      const p = [CAM.cx + CAM.rayon * Math.cos(a), CAM.haut, CAM.cz + CAM.rayon * Math.sin(a)];
+      const f = [CAM.cx - p[0], CAM.cible - p[1], CAM.cz - p[2]];
+      const lf = Math.hypot(f[0], f[1], f[2]);
+      f[0] /= lf; f[1] /= lf; f[2] /= lf;
+      const d = [-f[2], 0, f[0]];
+      const ld = Math.hypot(d[0], d[2]);
+      d[0] /= ld; d[2] /= ld;
+      const h = [d[1] * f[2] - d[2] * f[1], d[2] * f[0] - d[0] * f[2], d[0] * f[1] - d[1] * f[0]];
+      const v = [x - p[0], y - p[1], z - p[2]];
+      const prof = v[0] * f[0] + v[1] * f[1] + v[2] * f[2];
+      const t = Math.tan((CAM.champ * Math.PI) / 360);
+      const u = ((v[0] * d[0] + v[2] * d[2]) / (prof * t * (16 / 9)) + 1) / 2;
+      const w = (1 - (v[0] * h[0] + v[1] * h[1] + v[2] * h[2]) / (prof * t)) / 2;
+      return { u, w, prof };
+    };
+    const placer = () => {
+      const ordre = reperes
+        .map((el) => ({ el, ...projeter(angle, TOITS[el.dataset.batiment ?? 'A']) }))
+        .sort((a, b) => b.prof - a.prof);
+      ordre.forEach(({ el, u, w }, rang) => {
+        // Sur téléphone, l'image est recadrée au centre en 4:3 : les trois quarts du milieu.
+        const x = jeu === 'p' ? ((u - 0.125) / 0.75) * 100 : u * 100;
+        el.hidden = x < 6 || x > 94;
+        el.style.setProperty('--x', x.toFixed(2));
+        el.style.setProperty('--y', (w * 100).toFixed(2));
+        el.style.zIndex = String(rang + 1);
+      });
+    };
+
+    // ---- images ----
+    const adresse = (i: number) => `${DOSSIER}${jeu}/${String(i).padStart(3, '0')}.webp`;
+    const indice = (deg: number) => {
+      const i = Math.round(deg / PAS);
+      return BOUCLE ? ((i % N) + N) % N : Math.min(N - 1, Math.max(0, i));
+    };
+    const plusProche = (i: number) => {
+      for (let e = 0; e < N; e++) {
+        for (const k of e === 0 ? [i] : [i + e, i - e]) {
+          const j = BOUCLE ? ((k % N) + N) % N : k;
+          if (j >= 0 && j < N && images[j]) return j;
+        }
+      }
+      return -1;
+    };
+    const dessiner = () => {
+      const j = plusProche(indice(angle));
+      if (j < 0 || !dessin) return;
+      if (j !== affichee) {
+        const im = images[j]!;
+        if (toile.width !== im.naturalWidth) {
+          toile.width = im.naturalWidth;
+          toile.height = im.naturalHeight;
+        }
+        dessin.drawImage(im, 0, 0);
+        affichee = j;
+        vue.classList.add('prete');
+      }
+    };
+    const charger = (i: number) => {
+      if (demande.has(i)) return;
+      demande.add(i);
+      const serie = jeu;
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => {
+        if (serie !== jeu) return;
+        images[i] = im;
+        affichee = -1;
+        dessiner();
+      };
+      im.src = adresse(i);
+    };
+    // Du plus espacé au plus serré : la vue tourne tout de suite, puis s'affine.
+    const chargerTout = (fin: boolean) => {
+      const ecarts = fin ? [16, 8, 4, 2, 1] : [16, 8, 4];
+      for (const e of ecarts) for (let i = 0; i < N; i += e) charger(i);
+      if (!BOUCLE) charger(N - 1);
+    };
+    const lancer = (fin = !leger) => {
+      if (!lance) charger(indice(angle));
+      lance = true;
+      chargerTout(fin);
+    };
+
+    // ---- angle ----
+    const borner = (deg: number) => (BOUCLE ? ((deg % 360) + 360) % 360 : Math.min(MAX, Math.max(0, deg)));
+    const NOMS: Record<string, string> = { A: 'Meuse', B: 'Ourthe', C: 'Vesdre' };
+    const dire = (deg: number) => {
+      const proche = Object.keys(TOITS)
+        .map((k) => ({ k, prof: projeter(deg, TOITS[k]).prof }))
+        .sort((x, y) => x.prof - y.prof)[0].k;
+      return `Vue à ${Math.round(deg) % 360} degrés, ${NOMS[proche]} au premier plan`;
+    };
+    const tourner = (deg: number) => {
+      angle = borner(deg);
+      dessiner();
+      placer();
+      const a = Math.round(angle) % 360;
+      if (sortie) sortie.textContent = `${String(a).padStart(3, '0')}°`;
+      vue.setAttribute('aria-valuenow', String(a));
+      vue.setAttribute('aria-valuetext', dire(angle));
+      if (!BOUCLE) {
+        boutons.forEach((b) => (b.disabled = Number(b.dataset.tourner) < 0 ? angle <= 0 : angle >= MAX));
+      }
+    };
+
+    // ---- glisser : la souris et le doigt font tourner la vue, le défilement vertical reste libre ----
+    let saisi: number | null = null;
+    let dernierX = 0;
+    let dernierT = 0;
+    let image = 0;
+    const degresParPixel = () => 190 / Math.max(320, vue.clientWidth);
+    const elan = () => {
+      if (saisi !== null || Math.abs(vitesse) < 0.02) return;
+      tourner(angle + vitesse);
+      vitesse *= 0.93;
+      image = requestAnimationFrame(elan);
+    };
+    vue.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || (e.target as Element).closest('a')) return;
+      lancer(true);
+      saisi = e.pointerId;
+      dernierX = e.clientX;
+      dernierT = e.timeStamp;
+      vitesse = 0;
+      cancelAnimationFrame(image);
+      vue.setPointerCapture(e.pointerId);
+      vue.classList.add('saisie');
+    });
+    vue.addEventListener('pointermove', (e) => {
+      if (saisi !== e.pointerId) return;
+      const dx = e.clientX - dernierX;
+      const dt = Math.max(1, e.timeStamp - dernierT);
+      dernierX = e.clientX;
+      dernierT = e.timeStamp;
+      const pas = dx * degresParPixel();
+      vitesse = (pas / dt) * 16;
+      tourner(angle + pas);
+    });
+    const lacher = (e: PointerEvent) => {
+      if (saisi !== e.pointerId) return;
+      saisi = null;
+      vue.classList.remove('saisie');
+      if (!calme) image = requestAnimationFrame(elan);
+    };
+    vue.addEventListener('pointerup', lacher);
+    vue.addEventListener('pointercancel', lacher);
+
+    // ---- clavier et boutons ----
+    const glisserVers = (cible: number) => {
+      lancer(true);
+      cancelAnimationFrame(image);
+      vitesse = 0;
+      if (calme) return tourner(cible);
+      const depart = angle;
+      const t0 = performance.now();
+      const pasA = () => {
+        const k = Math.min(1, (performance.now() - t0) / 650);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        tourner(depart + (cible - depart) * e);
+        if (k < 1) image = requestAnimationFrame(pasA);
+      };
+      image = requestAnimationFrame(pasA);
+    };
+    vue.addEventListener('keydown', (e) => {
+      const saut: Record<string, number> = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 45, PageDown: -45 };
+      if (e.key in saut) {
+        e.preventDefault();
+        lancer(true);
+        tourner(angle + saut[e.key]);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        tourner(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        lancer(true);
+        tourner(BOUCLE ? 315 : MAX);
+      }
+    });
+    boutons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const pas = 45 * Number(b.dataset.tourner);
+        glisserVers(BOUCLE ? angle + pas : borner(angle + pas));
+      }),
+    );
+
+    // ---- chargement différé : les images arrivent quand la section approche de l'écran ----
+    const film = document.querySelector<HTMLVideoElement>('.survol video');
+    const guet = new IntersectionObserver(
+      (vues) => {
+        if (vues.some((v) => v.isIntersecting)) {
+          lancer();
+          if (film?.dataset.affiche) film.poster = film.dataset.affiche;
+          guet.disconnect();
+        }
+      },
+      { rootMargin: '20% 0px' },
+    );
+    guet.observe(racine);
+
+    petit.addEventListener('change', () => {
+      jeu = petit.matches ? 'p' : 'g';
+      images = new Array(N);
+      demande = new Set();
+      affichee = -1;
+      if (lance) {
+        charger(indice(angle));
+        chargerTout(!leger);
+      }
+      placer();
+    });
+
+    tourner(0);
+  }
+</script>

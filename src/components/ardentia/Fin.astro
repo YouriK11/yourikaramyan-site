@@ -1,0 +1,115 @@
+---
+// Fin de page : du noir chaud à un panneau ivoire, un seul bouton vers le contact de Youri Karamyan.
+---
+
+<section class="fin" id="projet" aria-labelledby="titre-fin">
+  <div class="panneau">
+    <h2 id="titre-fin">Et si vous faisiez visiter votre projet sur plan ?</h2>
+    <a class="parler" href="/#contact">
+      <b>Parler de mon projet</b>
+      <i>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h17m-7-7 7 7-7 7"></path>
+        </svg>
+      </i>
+    </a>
+    <footer class="signature">
+      <p>
+        <svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+          <path d="M2 42 19 4h4l17 38M8 42 21 13l13 29M14 42l7-16 7 16"></path>
+        </svg>
+        Résidence Ardentia · Liège
+      </p>
+      <p>Visite conçue et réalisée par <a href="/">Youri Karamyan</a></p>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .fin {
+    padding: clamp(40px, 6vw, 96px) var(--marge) var(--marge);
+    background: linear-gradient(var(--noir), #1c1a16);
+  }
+  .panneau {
+    display: grid;
+    justify-items: start;
+    gap: clamp(32px, 5vw, 72px);
+    padding: clamp(36px, 7vw, 120px) clamp(24px, 6vw, 110px) clamp(24px, 3vw, 44px);
+    background: var(--ivoire);
+    color: var(--encre);
+  }
+  h2 {
+    max-width: 11em;
+    font: 200 clamp(42px, 7.2vw, 128px) / 0.96 var(--fin);
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+  .parler {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 66px;
+    padding: 8px 8px 8px 26px;
+    border-radius: 100px;
+    background: #161512;
+    color: var(--ivoire);
+    transition: background 0.28s;
+  }
+  .parler b {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .parler i {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--ivoire);
+    color: #161512;
+  }
+  .parler svg {
+    transition: transform 0.3s;
+  }
+  .parler:focus-visible,
+  .signature a:focus-visible {
+    outline-color: #161512;
+  }
+  @media (hover: hover) {
+    .parler:hover {
+      background: #34302a;
+    }
+    .parler:hover svg {
+      transform: translateX(4px);
+    }
+  }
+  .signature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    width: 100%;
+    margin-top: clamp(20px, 4vw, 70px);
+    padding-top: 18px;
+    border-top: 1px solid rgb(27 24 19 / 0.2);
+    font-size: 13px;
+    color: #524b40;
+  }
+  .signature p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .signature svg {
+    width: 22px;
+    height: 24px;
+  }
+  .signature a {
+    color: var(--encre);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+</style>

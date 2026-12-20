@@ -10,7 +10,30 @@ const HAUT=k=>k==='A3'||k==='A4';
 const IMG={top:L=>VUES.top,lot:M+'appartement.webp',res:M+'residence.webp'};
 const LOTI=k=>HAUT(k)?VUES.lotH:IMG.lot;
 const ENT=k=>HAUT(k)&&CL.entree_h?'entree_h':'entree', RENT=k=>HAUT(k)&&CL.r_entree_h?'r_entree_h':'r_entree';
-const COUPEH={"sejour":{"poly":[[50,13],[90,13],[90,42.5],[50,42.5]]},"chambre1":{"poly":[[30.8,9.5],[50,9.5],[50,29.5],[30.8,29.5]]},"chambre2":{"poly":[[10.5,9.5],[30.8,9.5],[30.8,29.5],[10.5,29.5]]},"degagement":{"poly":[[11,28.6],[42,28.6],[42,32.2],[11,32.2]]},"hall":{"poly":[[38.2,31],[50,31],[50,47.5],[38.2,47.5]]},"sdb":{"poly":[[23.2,32.2],[38.2,32.2],[38.2,43],[23.2,43]]},"wc":{"poly":[[14.8,32.2],[23.2,32.2],[23.2,43],[14.8,43]]},"buanderie":{"poly":[[6,32.2],[14.8,32.2],[14.8,43],[6,43]]},"terrasse":{"poly":[[51.5,3],[80,3],[80,13],[51.5,13]]}};
+// Contours visibles en perspective, relev?s sur les rendus ramen?s ? 896 ? 504.
+// Le miroir A2/A3 s'applique ? l'image et au SVG ensemble.
+const COUPEH={
+  sejour:[[451,129],[704,129],[737,142],[759,230],[789,350],[585,350],[575,355],[566,378],[457,378],[456,324],[450,324]],
+  chambre1:[[301,118],[331,118],[333,128],[438,128],[439,221],[328,221],[328,227],[298,227],[291,184]],
+  chambre2:[[155,128],[256,128],[251,158],[259,201],[277,201],[274,226],[283,267],[239,267],[225,221],[129,221]],
+  degagement:[[116,267],[283,267],[292,267],[298,227],[328,227],[333,267],[383,267],[383,282],[350,282],[350,277],[335,277],[335,318],[295,318],[286,277],[211,277],[203,318],[179,318],[160,276],[141,276],[133,317],[113,317],[107,298]],
+  hall:[[383,267],[449,267],[450,324],[445,326],[445,378],[439,378],[439,382],[383,382]],
+  sdb:[[218,282],[233,321],[295,321],[335,319],[334,378],[200,378]],
+  wc:[[152,282],[171,322],[179,322],[203,320],[192,378],[126,378]],
+  buanderie:[[77,281],[98,321],[112,321],[133,319],[119,378],[48,378]],
+  terrasse:[[461,29],[704,29],[717,72],[468,72]]
+};
+const COUPEB={
+  sejour:[[217,237],[338,194],[346,212],[393,197],[407,213],[423,207],[429,231],[430,260],[470,321],[293,394],[280,398]],
+  chambre1:[[436,236],[488,215],[489,233],[505,254],[529,282],[543,287],[483,310]],
+  chambre2:[[536,195],[594,172],[655,236],[636,245],[634,251],[579,273],[537,217]],
+  degagement:[[423,207],[440,202],[448,218],[463,214],[469,190],[488,181],[489,209],[515,198],[526,193],[525,166],[540,185],[547,185],[534,190],[530,217],[512,199],[507,198],[505,228],[489,233],[489,208],[429,231]],
+  hall:[[399,164],[426,154],[430,186],[440,202],[423,207],[407,213],[407,185]],
+  sdb:[[440,150],[493,131],[519,165],[489,177],[488,181],[469,190],[470,186]],
+  wc:[[497,130],[519,122],[544,157],[540,185],[525,166]],
+  buanderie:[[525,121],[548,113],[575,147],[564,178],[548,185],[552,156]],
+  terrasse:[[306,421],[471,353],[497,391],[326,472]]
+};
 function orientPlan(svg,lot){ if(!svg) return; const h=HAUT(lot), m=lot==='A2'||lot==='A3';
   const T=h?(m?'scaleY(-1)':'rotate(180deg)'):(m?'scaleX(-1)':'none'); svg.style.transform=T;
   svg.querySelectorAll('g.lbl').forEach(g=>{ g.style.transformBox='fill-box'; g.style.transformOrigin='center'; g.style.transform=T; });
@@ -132,7 +155,7 @@ function vNiveau(useTop){ showScene(true); $('tag').textContent='Meuse · '+NIV(
 // ---- un appartement : plan et vue du dessus ----
 function vLot(){ showScene(false); const sh=$('sheet'); sh.style.display='block'; $('tag').textContent=''; $('hint').textContent=isTouch?'Touchez une pièce':'Cliquez sur une pièce';
   const m=lotInfo(S.L,S.lot), st=stOf(m), MIR=S.lot==='A2'||S.lot==='A3';
-  sh.innerHTML=`<div class="sh${MIR?' mir':''}"><button type="button" class="plan" id="planMini" aria-label="Agrandir le plan de l’appartement">${D.planSvg}<span class="cap">Plan de l’appartement</span></button><div class="cp"><img src="${LOTI(S.lot)}" alt="Appartement ${m.id} vu du dessus, pièces meublées" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'miss',style:'display:grid',textContent:'Vue indisponible'}))"><svg viewBox="0 0 100 56.25" preserveAspectRatio="xMidYMid slice">${ROOMS.map(r=>`<polygon class="z" data-room="${r.id}" points="${pts((HAUT(S.lot)?COUPEH:D.coupe[2])[r.id].poly)}"><title>${r.name}</title></polygon>`).join('')}</svg><span class="cap">Appartement ${m.id}</span><div class="mini2" aria-hidden="true"><img src="${IMG.top(S.L)}" alt=""><svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><polygon points="${pts((D.lotsTop?.[S.L]||D.lots[S.L])[S.lot].lot)}"/></svg></div></div></div>`;
+  sh.innerHTML=`<div class="sh${MIR?' mir':''}"><button type="button" class="plan" id="planMini" aria-label="Agrandir le plan de l’appartement">${D.planSvg}<span class="cap">Plan de l’appartement</span></button><div class="cp"><img src="${LOTI(S.lot)}" alt="Appartement ${m.id} vu du dessus, pièces meublées" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'miss',style:'display:grid',textContent:'Vue indisponible'}))"><svg viewBox="0 0 896 504" preserveAspectRatio="xMidYMid slice">${ROOMS.map(r=>`<polygon class="z" style="stroke-width:2;stroke-linejoin:round" data-room="${r.id}" points="${pts((HAUT(S.lot)?COUPEH:COUPEB)[r.id])}"><title>${r.name}</title></polygon>`).join('')}</svg><span class="cap">Appartement ${m.id}</span><div class="mini2" aria-hidden="true"><img src="${IMG.top(S.L)}" alt=""><svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><polygon points="${pts((D.lotsTop?.[S.L]||D.lots[S.L])[S.lot].lot)}"/></svg></div></div></div>`;
   info('Appartement '+m.id,`Meuse, ${NIVL(S.L)}, côté ${COTE(S.lot)}.`,
     [[eur(prixOf(m)),'Prix indicatif hors frais'],[`<span class="st ${st}">${stTxt[st]}</span>`,'Statut'],[fr(HAB)+' m²','Surface habitable'],[String(DATA.chambres),'Chambres'],[TERRASSE,'Terrasse'],[NIV(S.L),'Étage']],
     `<div class="acts"><button type="button" class="bt plein" id="enterA">Visiter en 360°</button><button type="button" class="bt" id="bigPlan">Agrandir le plan</button></div>`);

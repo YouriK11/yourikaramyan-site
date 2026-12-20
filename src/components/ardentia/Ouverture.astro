@@ -78,7 +78,7 @@ const tailles = '(max-width: 700px) 118vh, (max-aspect-ratio: 4/5) 118vh, max(10
 
   <div class="bas">
     <p class="accroche">Deux chambres et une terrasse, côté rue ou côté jardin.</p>
-    <a class="entrer" href="#la-residence">
+    <a class="entrer" href="#vue-aerienne" data-visite data-survol>
       <span>
         <small>{plancher === null ? 'Meuse est complet' : `À partir de ${euros(plancher)}`}</small>
         <b>Découvrir la résidence</b>
@@ -414,6 +414,10 @@ const tailles = '(max-width: 700px) 118vh, (max-aspect-ratio: 4/5) 118vh, max(10
   }
 
   /* Le visiteur a choisi le point : le nom s'efface pendant que le sélecteur arrive. */
+  .ouverture :is(.tete,.bas,.rail,.point,.voile) {
+    transition: opacity .55s var(--souple);
+  }
+  .ouverture.depart :is(.tete,.bas,.rail,.point,.voile),
   .ouverture.depart .titre {
     opacity: 0;
   }

@@ -126,14 +126,33 @@ function levels(){ const el=$('lvls'), show=S.v==='bloc'||S.v==='niveau'; el.hid
   const cur=S.v==='bloc'?sel:S.L;
   el.innerHTML=`<h3 id="titre-etages">Étages</h3><div class="lvls" role="group" aria-labelledby="titre-etages">`+[3,2,1,0].map(L=>{ const n=libres(L);
     return `<button type="button" data-l="${L}" aria-pressed="${cur===L}"${S.v==='niveau'?` aria-label="${NIVL(L)}, ${n} disponible${n>1?'s':''} sur 4"`:''}><span>${S.v==='niveau'?NIV(L):NIVL(L)}</span><small>${n} disponible${n>1?'s':''} sur 4</small></button>`; }).join('')+`</div>`; }
-function crumbs(){ const c=[['res','Ardentia'],['bloc','Meuse']]; if(['niveau','lot','piece'].includes(S.v)) c.push(['niveau',NIV(S.L)]); if(['lot','piece'].includes(S.v)) c.push(['lot',lotInfo(S.L,S.lot).id]); if(S.v==='piece') c.push(['piece',ROOMS.find(r=>r.id===S.room).name]);
+function crumbs(){ const c=[['res','Ardentia']]; if(S.v!=='res') c.push(['bloc','Meuse']); if(['niveau','lot','piece'].includes(S.v)) c.push(['niveau',NIV(S.L)]); if(['lot','piece'].includes(S.v)) c.push(['lot',lotInfo(S.L,S.lot).id]); if(S.v==='piece') c.push(['piece',ROOMS.find(r=>r.id===S.room).name]);
   $('crumbs').innerHTML=c.map(([k,t],i)=>`<button type="button" data-c="${k}" ${i===c.length-1?'aria-current="page"':''}>${t}</button>`).join('<span aria-hidden="true">/</span>');
-  $('back').setAttribute('aria-label',S.v==='bloc'?'Retour à la résidence':'Revenir à la vue précédente'); }
+  $('back').setAttribute('aria-label',S.v==='res'?'Retour à l’accueil':S.v==='bloc'?'Retour à la résidence':'Revenir à la vue précédente'); }
 function showScene(on){ $('zoom').style.display=on?'':'none'; $('sheet').style.display='none'; $('room').style.display='none'; }
 const contours=[[[24.35,38.35],[38.28,50.43],[72.90,33.54]],[[23.70,34.21],[37.99,45.45],[73.25,29.31]],[[23.11,29.69],[37.59,39.97],[73.64,25.09]],[[22.45,24.70],[37.09,34.40],[74.01,20.80]],[[21.65,19.86],[36.81,28.27],[74.19,16.06]]];
 const photoEdge=contours.slice(0,4).map((edge,i)=>[...edge,...contours[i+1].slice().reverse()]);
 let sel=null;
 // ---- Meuse : choix de l'étage sur la façade ----
+const batiments={A:'Meuse',B:'Ourthe',C:'Vesdre'};
+function vueAerienne(){
+  $('tag').textContent='';
+  $('hint').textContent=isTouch?'Touchez un bâtiment':'Choisissez un bâtiment';
+  const centres={A:[47,23],B:[43,7],C:[80,13]};
+  zones(['B','C','A'].map(k=>({
+    k,p:D.zones.blocks[k],text:batiments[k],c:centres[k],
+    label:batiments[k]+(k==='A'?', choisir un étage':', aperçu')
+  })));
+  info('Résidence Ardentia','Trois bâtiments autour d’un jardin intérieur. Sélectionnez Meuse pour visiter les appartements.');
+  $('extra').innerHTML='<h3>Bâtiments</h3><div class="list batiments">'+Object.entries(batiments).map(([k,nom])=>
+    '<button type="button" data-bloc="'+k+'"><span>'+nom+'</span><small>'+(k==='A'?'Visiter':'Aperçu')+'</small></button>').join('')+'</div>';
+  $('panneau').scrollTop=0;
+}
+function choisirBloc(k){
+  if(k==='A') return go({v:'bloc'});
+  lit(k);
+  toast(batiments[k]+' est présenté en aperçu. Seul Meuse est ouvert à la visite.');
+}
 function vBloc(){ showScene(true); $('tag').textContent='Meuse · quatre niveaux'; $('hint').textContent=isTouch?'Touchez un étage, puis Entrer':'Choisissez un étage';
   zones([0,1,2,3].map(L=>{ const p=photoEdge[L]; return {k:'L'+L,p,label:'Étage '+NIVL(L),num:NIV(L),ny:(p[2][1]+p[3][1])/2}; }));
   $('extra').innerHTML=''; pickLevel(sel??2,false); }
@@ -377,6 +396,13 @@ async function go(n,fromHash){
   const backToBloc=async L=>{ if(!CL['r_etage'+L]) return false; showScene(true); zones([]); $('hint').textContent=''; $('tag').textContent='';
     setZoom(NOZ); setImg(base,IMG.top(L)); const ok=await playClip('r_etage'+L,t,Date.now()+2500,false,[IMG.top(L),0],[VUES.bloc,0]); if(t!==tok) return null;
     setImg(base,VUES.bloc); await Promise.race([decBase(base),wait(1500)]); return ok; };
+  $('stage').setAttribute('aria-label',n.v==='res'?'Résidence Ardentia':'Meuse');
+  if(n.v==='res'){
+    showScene(true); setZoom(NOZ); setImg(base,IMG.res);
+    vueAerienne();
+    await decBase(base);
+    return;
+  }
   if(n.v==='bloc'){
     if(p.v==='niveau'){ const r=await backToBloc(p.L); if(r===null) return; }
     if(p.v==='res'){ vBloc(); setImg(base,IMG.res); await anim(zoomEl,[{transform:NOZ},{transform:ZOOM}],{duration:800}); if(t!==tok) return; }
@@ -409,13 +435,14 @@ async function go(n,fromHash){
   if(n.v==='piece'){ const fr=n.frame; vPiece(); if(fr) release($('room').querySelector('.ph img')); else { $('hold').style.display='none'; { const hx=$('holdx'); if(hx) hx.style.display='none'; } await anim($('room'),[{opacity:0},{opacity:1}],{duration:300}); } return; }
 }
 // ---- adresses ----
-const hashOf=n=>n.v==='bloc'?'bloc-a':n.v==='niveau'?'niveau-'+n.L:n.v==='lot'?`lot-${n.L}-${LOTN[n.lot]}`:n.v==='piece'?`piece-${n.L}-${LOTN[n.lot]}-${n.room}`:'bloc-a';
+const hashOf=n=>n.v==='res'?'vue-aerienne':n.v==='bloc'?'bloc-a':n.v==='niveau'?'niveau-'+n.L:n.v==='lot'?`lot-${n.L}-${LOTN[n.lot]}`:n.v==='piece'?`piece-${n.L}-${LOTN[n.lot]}-${n.room}`:'bloc-a';
 function parse(h){ let m; h=(h||'').replace('#','');
+  if(h==='vue-aerienne') return {v:'res'};
   if(m=h.match(/^niveau-([0-3])$/)) return {v:'niveau',L:+m[1]};
   if(m=h.match(/^lot-([0-3])-([1-4])$/)) return {v:'lot',L:+m[1],lot:KEYS[m[2]-1]};
   if((m=h.match(/^piece-([0-3])-([1-4])-([a-z0-9]+)$/))&&ROOMS.some(r=>r.id===m[3])) return {v:'piece',L:+m[1],lot:KEYS[m[2]-1],room:m[3]};
   return {v:'bloc'}; }
-function up(){ const s=S; if(s.v==='piece') return {v:'lot',L:s.L,lot:s.lot}; if(s.v==='lot') return {v:'niveau',L:s.L,lot:s.lot}; if(s.v==='niveau') return {v:'bloc'}; return {v:'res'}; }
+function up(){ const s=S; if(s.v==='res') return {v:'accueil'}; if(s.v==='piece') return {v:'lot',L:s.L,lot:s.lot}; if(s.v==='lot') return {v:'niveau',L:s.L,lot:s.lot}; if(s.v==='niveau') return {v:'bloc'}; return {v:'res'}; }
 function openRoom(id){ if(VIEWS[id]) go({v:'piece',L:S.L??2,lot:S.lot??'A1',room:id}); else mark(id); }
 // ---- fiche de l'appartement, légende des statuts, rappel discret pendant la visite ----
 const ardCounts=list=>({dispo:list.filter(m=>stOf(m)==='dispo').length,res:list.filter(m=>stOf(m)==='res').length,sold:list.filter(m=>stOf(m)==='sold').length});
@@ -441,12 +468,14 @@ function ardChip(){ const el=$('ard-chip'), on=S.v==='piece'&&S.lot; el.hidden=!
   el.innerHTML=`<span>Meuse · ${m.id}</span><b class="${st==='sold'?'sold':''}">${eur(prixOf(m))}</b><span class="st ${st}">${stTxt[st]}</span>`; }
 // Chaque changement de vue met à jour la fiche, la légende et la rangée des pièces. « Résidence » ramène à la page.
 const _go=go;
-go=async function(n,fromHash){ if(n.v==='res'){ quitter(); return; } ardClose(); const r=_go(n,fromHash); setTimeout(()=>{ ardLegend(); ardChip(); rail(); },0); return r; };
+go=async function(n,fromHash){ if(n.v==='accueil'){ quitter(); return; } ardClose(); const r=_go(n,fromHash); setTimeout(()=>{ ardLegend(); ardChip(); rail(); },0); return r; };
 // ---- événements ----
 $('hot').addEventListener('click',e=>{ const g=e.target.closest('#hotg>g'); if(!g) return; const k=g.dataset.k;
+  if(S.v==='res') return choisirBloc(k);
   if(S.v==='bloc'){ const L=+k.slice(1); if(isTouch){ pickLevel(L); return; } go({v:'niveau',L}); }
   else if(S.v==='niveau'){ if(ardPick===k) go({v:'lot',L:S.L,lot:k}); else ardOpen(k); } });
 $('hot').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hit')){ e.preventDefault(); const g=e.target.closest('#hotg>g'), k=g.dataset.k;
+  if(S.v==='res') return choisirBloc(k);
   if(S.v==='bloc') go({v:'niveau',L:+k.slice(1)}); else if(S.v==='niveau'){ if(ardPick===k) go({v:'lot',L:S.L,lot:k}); else { ardOpen(k); const t=$('titre-fiche'); if(t) t.focus({preventScroll:true}); } } } });
 const survol=e=>{ const g=e.target.closest&&e.target.closest('#hotg>g'); if(!g) return; if(S.v==='bloc') pickLevel(+g.dataset.k.slice(1),true); else lit(g.dataset.k); };
 $('hot').addEventListener('mouseover',e=>{ if(!isTouch) survol(e); });
@@ -456,6 +485,7 @@ $('lvls').addEventListener('click',e=>{ const b=e.target.closest('button[data-l]
   if(S.v==='bloc'){ if(sel===L) go({v:'niveau',L}); else { pickLevel(L); const n=$('lvls').querySelector(`[data-l="${L}"]`); if(n) n.focus({preventScroll:true}); } }
   else if(L!==S.L) go({v:'niveau',L}); });
 $('extra').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.bloc&&S.v==='res') return choisirBloc(b.dataset.bloc);
   if(b.dataset.lot&&S.v==='niveau'){ if(ardPick===b.dataset.lot) go({v:'lot',L:S.L,lot:b.dataset.lot}); else ardOpen(b.dataset.lot); }
   else if(b.dataset.room) openRoom(b.dataset.room); });
 $('sheet').addEventListener('click',e=>{ const r=e.target.closest('.cp [data-room]'); if(r) openRoom(r.dataset.room); });

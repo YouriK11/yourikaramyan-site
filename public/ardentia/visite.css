@@ -59,6 +59,8 @@ video.layer{opacity:0}video.layer.on{opacity:1}
 #hint{position:absolute;left:12px;top:12px;font-size:13px;padding:7px 13px;border-radius:100px;background:rgba(17,16,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
 #hint:empty,#tag:empty,#load:empty{display:none}
 #load{position:absolute;right:12px;top:12px;font-size:12px;color:#f1ece0;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.list.batiments button{grid-template-columns:1fr auto;font-size:17px}
+#stage[data-v=res] .tag2{font-size:2.4px}
 #skip{position:absolute;right:12px;bottom:12px;z-index:6;height:38px;padding:0 16px;border-radius:100px;border:1px solid rgba(247,242,231,.5);background:rgba(17,16,14,.55);font-size:13px}
 .miss{position:absolute;inset:0;display:none;place-items:center;color:#ddd8cc;font-size:14px;text-align:center;padding:20px;background:#24221f}
 #toast{position:absolute;left:50%;bottom:16px;z-index:7;transform:translate(-50%,20px);opacity:0;background:var(--ivoire);color:#1b1813;padding:10px 16px;border-radius:4px;font-size:14px;transition:.25s;pointer-events:none;max-width:90%}
@@ -252,6 +254,8 @@ dialog :focus-visible{outline-color:#161512}
   .rond{padding:0;width:40px;justify-content:center}
   #quitter{padding:0}
   #hint{font-size:12px;top:8px;left:8px;padding:6px 11px}
+  #stage[data-v=res] #hint{top:auto;bottom:8px}
+  #stage[data-v=res] .tag2{font-size:3.1px}
   #hot .num text{font-size:2.5px}
   #hot .tag2{font-size:2.6px}
   #hotg .sold-mark{font-size:2.3px}

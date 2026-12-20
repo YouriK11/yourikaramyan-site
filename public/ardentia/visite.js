@@ -140,7 +140,21 @@ function vLot(){ showScene(false); const sh=$('sheet'); sh.style.display='block'
   orientPlan(sh.querySelector('.plan svg'),S.lot); $('enterA').onclick=enterFlat; prefetch();
   $('planMini').onclick=$('bigPlan').onclick=()=>ouvrirPlan(MIR,S.lot);
   $('extra').innerHTML='<h3 id="titre-pieces">Pièces</h3><div class="list pieces" role="group" aria-labelledby="titre-pieces">'+ROOMS.map(r=>`<button type="button" data-room="${r.id}"><span>${r.name}</span><small>${fr(AREA[r.id])} m²</small></button>`).join('')+'</div>';
-  sh.querySelectorAll('[data-room]').forEach(e=>{ e.addEventListener('mouseenter',()=>mark(e.dataset.room)); e.addEventListener('mouseleave',()=>mark(null)); }); }
+  const vue=sh.querySelector('.sh');
+  if(HAUT(S.lot)){
+    vue.classList.add('couloir');
+    vue.append(vue.querySelector('.mini2'));
+  }
+  const pieces=document.querySelectorAll('#sheet .z, #sheet .room, #extra [data-room]');
+  pieces.forEach(e=>{
+    e.addEventListener('mouseenter',()=>mark(e.dataset.room));
+    e.addEventListener('mouseleave',()=>mark(null));
+    if(e.matches('button')){
+      e.addEventListener('focus',()=>mark(e.dataset.room));
+      e.addEventListener('blur',()=>mark(null));
+    }
+  });
+}
 function ouvrirPlan(mir,lot){ $('pbody').innerHTML=D.planSvg; $('pbody').classList.toggle('mir',!!mir); orientPlan($('pbody').querySelector('svg'),lot); try{$('pdlg').showModal()}catch(e){} }
 function mark(id){ document.querySelectorAll('#sheet [data-room]').forEach(e=>e.classList.toggle('on',e.dataset.room===id)); document.querySelectorAll('#extra [data-room]').forEach(e=>e.classList.toggle('on',e.dataset.room===id)); }
 // ---- une pièce : vue à 360°, plan et rangée des pièces ----

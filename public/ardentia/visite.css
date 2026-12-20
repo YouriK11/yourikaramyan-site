@@ -77,9 +77,9 @@ video.layer{opacity:0}video.layer.on{opacity:1}
 .facts dt,#ard-card dt{font-size:12px;letter-spacing:.03em;color:var(--brume)}
 .facts dd{margin-top:2px;font-size:16px;letter-spacing:-.01em}
 #info.sold .facts>div:first-child dd{color:var(--gris)}
-.big{display:flex;align-items:flex-end;gap:14px;margin-top:22px}
-.big b{font:200 clamp(46px,4.6vw,76px)/.86 var(--fin);letter-spacing:-.06em}
-.big span{color:var(--brume);font-size:13px;line-height:1.3;padding-bottom:3px}
+.big{container-type:inline-size;display:grid;gap:8px;margin-top:22px}
+.big b{font:200 clamp(32px,12.5cqi,76px)/1.08 var(--fin);letter-spacing:-.055em}
+.big span{color:var(--brume);font-size:clamp(13px,4cqi,16px);line-height:1.35}
 .bt{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 24px;border-radius:100px;border:1px solid rgba(247,242,231,.42);background:none;font-size:15px;font-weight:500;letter-spacing:-.015em;transition:background .3s,color .3s}
 .bt.plein{background:var(--ivoire);border-color:var(--ivoire);color:#1b1813}
 @media (hover:hover){.bt:hover{background:#fff;border-color:#fff;color:#16140f}}
@@ -146,11 +146,18 @@ body[data-v=niveau] .lvls button[aria-pressed=true]{border-color:var(--ivoire)}
 .cp>img{width:100%;height:100%;object-fit:cover;display:block}
 .cp>svg{position:absolute;inset:0;width:100%;height:100%}
 .cp .z{fill:transparent;cursor:pointer;transition:fill .2s}
-.cp .z.on{fill:rgba(247,242,231,.26);stroke:#fff;stroke-width:.25}
-@media (hover:hover){.cp .z:hover{fill:rgba(247,242,231,.26);stroke:#fff;stroke-width:.25}}
+.cp .z.on{fill:rgb(0 198 220 / .54);stroke:#c0fbff;stroke-width:.32;pointer-events:fill}
+.sh>.plan .room{pointer-events:all;transition:fill .2s}
+.sh>.plan .room.on{fill:#63deeb;stroke:#006678;stroke-width:4}
+.list.pieces button.on{background:#83e5ed;color:#102124}
+.list.pieces button.on::before{background:currentColor}
 .cap{position:absolute;left:12px;top:12px;font-size:12px;padding:6px 11px;border-radius:100px;background:rgba(17,16,14,.6);color:var(--ivoire);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap}
 .sh>.plan{position:absolute;left:12px;bottom:12px;z-index:3;width:min(30%,280px);aspect-ratio:946/711;padding:5px;border:0;border-radius:4px;background:#fbfaf7;box-shadow:0 6px 22px rgba(0,0,0,.34);cursor:zoom-in;transition:transform .3s}
 .sh>.plan svg{width:100%;height:100%;display:block;pointer-events:none}
+/* Côté couloir, dégager les pièces du bas et garder image et zones superposées. */
+.sh.couloir>.cp{inset:0 0 0 28%;width:72%;height:auto;aspect-ratio:16/9;margin-block:auto}
+.sh.couloir>.plan{width:26%;left:1%;bottom:50%;translate:0 50%}
+.sh.couloir .mini2{bottom:1%;width:17%;pointer-events:none}
 .sh>.plan .cap{left:5px;top:auto;bottom:calc(100% + 6px)}
 @media (hover:hover){.sh>.plan:hover{transform:scale(1.03)}}
 .mini2{position:absolute;right:12px;bottom:12px;width:min(22%,200px);overflow:hidden;border:1px solid rgba(247,242,231,.7);border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.35)}

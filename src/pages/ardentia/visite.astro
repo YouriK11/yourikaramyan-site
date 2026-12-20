@@ -4,6 +4,18 @@
 // Les appartements, leurs statuts et leurs prix viennent de src/data/ardentia.ts, comme sur le premier écran.
 import { Font } from 'astro:assets';
 import { donneesVisite } from '../../data/ardentia';
+import { readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import sharp from 'sharp';
+
+// Une première image est disponible même avant la première réponse du réseau.
+const dossier = resolve('public/ardentia/medias/vignettes');
+const apercus = Object.fromEntries(await Promise.all(
+  (await readdir(dossier)).filter(n => n.endsWith('.webp')).map(async nom => {
+    const image = await sharp(resolve(dossier, nom)).resize(48).webp({quality: 45}).toBuffer();
+    return [nom, 'data:image/webp;base64,' + image.toString('base64')];
+  })
+));
 ---
 
 <!doctype html>
@@ -82,7 +94,7 @@ import { donneesVisite } from '../../data/ardentia';
       <p class="plan-note plan-glisser">Faites glisser pour parcourir le plan.</p>
     </dialog>
     <img id="holdx" alt="" />
-    <script is:inline set:html={`window.ARDENTIA=${JSON.stringify(donneesVisite)};`} />
+    <script is:inline set:html={`window.ARDENTIA=${JSON.stringify({...donneesVisite, apercus})};`} />
     <script is:inline src="/ardentia/donnees.js"></script>
     <script is:inline src="/ardentia/visite.js"></script>
   </body>

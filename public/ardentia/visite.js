@@ -10,30 +10,41 @@ const HAUT=k=>k==='A3'||k==='A4';
 const IMG={top:L=>VUES.top,lot:M+'appartement.webp',res:M+'residence.webp'};
 const LOTI=k=>HAUT(k)?VUES.lotH:IMG.lot;
 const ENT=k=>HAUT(k)&&CL.entree_h?'entree_h':'entree', RENT=k=>HAUT(k)&&CL.r_entree_h?'r_entree_h':'r_entree';
-// Contours visibles en perspective, relev?s sur les rendus ramen?s ? 896 ? 504.
-// Le miroir A2/A3 s'applique ? l'image et au SVG ensemble.
+// Arêtes hautes des cloisons, puis leur projection au sol (rendus 896 × 504).
+// A2 et A3 inversent ensemble le rendu et son calque SVG.
 const COUPEH={
-  sejour:[[451,129],[704,129],[737,142],[759,230],[789,350],[585,350],[575,355],[566,378],[457,378],[456,324],[450,324]],
-  chambre1:[[301,118],[331,118],[333,128],[438,128],[439,221],[328,221],[328,227],[298,227],[291,184]],
-  chambre2:[[155,128],[256,128],[251,158],[259,201],[277,201],[274,226],[283,267],[239,267],[225,221],[129,221]],
-  degagement:[[116,267],[283,267],[292,267],[298,227],[328,227],[333,267],[383,267],[383,282],[350,282],[350,277],[335,277],[335,318],[295,318],[286,277],[211,277],[203,318],[179,318],[160,276],[141,276],[133,317],[113,317],[107,298]],
-  hall:[[383,267],[449,267],[450,324],[445,326],[445,378],[439,378],[439,382],[383,382]],
-  sdb:[[218,282],[233,321],[295,321],[335,319],[334,378],[200,378]],
-  wc:[[152,282],[171,322],[179,322],[203,320],[192,378],[126,378]],
-  buanderie:[[77,281],[98,321],[112,321],[133,319],[119,378],[48,378]],
-  terrasse:[[461,29],[704,29],[717,72],[468,72]]
+  sejour:[[[446,76],[747,76],[846,383],[452,383]],[[449,128],[728,128],[821,430],[452,430]]],
+  chambre1:[[[300,76],[446,76],[449,224],[278,224]],[[307,128],[442,128],[446,267],[292,267]]],
+  chambre2:[[[132,76],[300,76],[278,224],[90,224]],[[153,128],[307,128],[292,267],[115,267]]],
+  degagement:[[[90,224],[343,224],[343,280],[74,280]],[[115,267],[350,267],[350,321],[99,321]]],
+  hall:[[[343,224],[449,224],[452,383],[338,383]],[[350,267],[446,267],[452,430],[347,430]]],
+  sdb:[[[214,280],[343,280],[338,383],[195,383]],[[231,321],[350,321],[347,430],[212,430]]],
+  wc:[[[147,280],[214,280],[195,383],[122,383]],[[166,321],[231,321],[212,430],[148,430]]],
+  buanderie:[[[74,280],[147,280],[122,383],[38,383]],[[99,321],[166,321],[148,430],[65,430]]],
+  terrasse:[[[459,28],[704,28],[721,76],[455,76]],[[461,71],[690,71],[705,128],[455,128]]]
 };
 const COUPEB={
-  sejour:[[217,237],[338,194],[346,212],[393,197],[407,213],[423,207],[429,231],[430,260],[470,321],[293,394],[280,398]],
-  chambre1:[[436,236],[488,215],[489,233],[505,254],[529,282],[543,287],[483,310]],
-  chambre2:[[536,195],[594,172],[655,236],[636,245],[634,251],[579,273],[537,217]],
-  degagement:[[423,207],[440,202],[448,218],[463,214],[469,190],[488,181],[489,209],[515,198],[526,193],[525,166],[540,185],[547,185],[534,190],[530,217],[512,199],[507,198],[505,228],[489,233],[489,208],[429,231]],
-  hall:[[399,164],[426,154],[430,186],[440,202],[423,207],[407,213],[407,185]],
-  sdb:[[440,150],[493,131],[519,165],[489,177],[488,181],[469,190],[470,186]],
-  wc:[[497,130],[519,122],[544,157],[540,185],[525,166]],
-  buanderie:[[525,121],[548,113],[575,147],[564,178],[548,185],[552,156]],
-  terrasse:[[306,421],[471,353],[497,391],[326,472]]
+  sejour:[[[210,229],[398,163],[472,319],[279,405]],[[224,264],[406,197],[477,353],[296,438]]],
+  chambre1:[[[431,232],[509,201],[567,277],[472,319]],[[439,266],[510,235],[565,311],[477,353]]],
+  chambre2:[[[509,201],[594,167],[667,233],[567,277]],[[510,235],[590,201],[660,268],[565,311]]],
+  degagement:[[[457,191],[577,146],[594,167],[467,217]],[[461,225],[574,180],[590,201],[471,251]]],
+  hall:[[[398,163],[437,149],[467,217],[431,232]],[[406,197],[443,183],[471,251],[439,266]]],
+  sdb:[[[437,149],[495,128],[524,166],[457,191]],[[443,183],[496,162],[524,200],[461,225]]],
+  wc:[[[495,128],[521,119],[550,156],[524,166]],[[496,162],[521,153],[548,190],[524,200]]],
+  buanderie:[[[521,119],[548,110],[577,146],[550,156]],[[521,153],[546,144],[574,180],[548,190]]],
+  terrasse:[[[293,398],[464,322],[497,391],[326,472]],[[306,424],[471,349],[502,418],[337,498]]]
 };
+function volumePiece(r,lot){
+  const [haut,bas]=(HAUT(lot)?COUPEH:COUPEB)[r.id];
+  // Faces visibles seulement. Une cloison partagée ne doit pas intercepter le survol voisin.
+  const faces=haut.map((a,i)=>{
+    const j=(i+1)%haut.length,b=haut[j],p=bas[i];
+    if((b[0]-a[0])*(p[1]-a[1]) >= (b[1]-a[1])*(p[0]-a[0])) return '';
+    return '<polygon class="face" points="'+pts([a,b,bas[j],p])+'"/>';
+  }).join('');
+  return '<g class="z" data-room="'+r.id+'"><title>'+r.name+'</title>'+faces+
+    '<polygon class="dessus" points="'+pts(haut)+'"/></g>';
+}
 function orientPlan(svg,lot){ if(!svg) return; const h=HAUT(lot), m=lot==='A2'||lot==='A3';
   const T=h?(m?'scaleY(-1)':'rotate(180deg)'):(m?'scaleX(-1)':'none'); svg.style.transform=T;
   svg.querySelectorAll('g.lbl').forEach(g=>{ g.style.transformBox='fill-box'; g.style.transformOrigin='center'; g.style.transform=T; });
@@ -64,9 +75,31 @@ const TERRASSE=fr(DATA.terrasse)+' m²';
 // Dialogue avec la page qui affiche la visite
 function dire(type,extra){ try{ window.parent.postMessage({source:'ardentia-visite',type,...(extra||{})},location.origin); }catch(e){} }
 function quitter(){ dire('fermer'); }
-const ok={},bad={};
-const KEEP={};
-function pre(src){ return new Promise(r=>{ if(ok[src]) return r(true); if(bad[src]) return r(false); const i=new Image(); KEEP[src]=i; i.onload=()=>{ i.decode().catch(()=>{}).then(()=>{ok[src]=1;r(true)}); }; i.onerror=()=>{bad[src]=1;r(false)}; i.src=src; }); }
+// Une promesse par URL, même si on ouvre une pièce pendant son préchargement.
+const images=new Map(),legeres=new Map(),hautes=new Map();
+function chargerImage(src,priorite='auto',cache=images){
+  const entree=cache.get(src);
+  if(entree){
+    if(priorite==='high') entree.image.fetchPriority='high';
+    cache.delete(src); cache.set(src,entree);
+    return entree.pret;
+  }
+  const image=new Image();
+  image.fetchPriority=priorite;
+  const pret=new Promise(resolve=>{
+    image.onload=async()=>{
+      try{ await image.decode(); }catch{}
+      resolve(image);
+    };
+    image.onerror=()=>{ cache.delete(src); resolve(null); };
+  });
+  cache.set(src,{image,pret});
+  const limite=cache===hautes?2:cache===legeres?8:40;
+  if(cache.size>limite) cache.delete(cache.keys().next().value);
+  image.src=src;
+  return pret;
+}
+const pre=src=>chargerImage(src);
 let S={v:'none'}, tok=0, anims=[];
 function stopAnims(){ for(const a of anims){ try{a.cancel()}catch(e){} } anims=[]; document.querySelectorAll('#vids video').forEach(v=>{v.pause();v.classList.remove('on')}); hideOvl(); $('spots').innerHTML=''; }
 function anim(el,kf,o){ const a=el.animate(kf,{fill:'forwards',easing:'cubic-bezier(.4,0,.2,1)',...o}); anims.push(a); return a.finished.catch(()=>{}); }
@@ -170,11 +203,12 @@ function vNiveau(useTop){ showScene(true); $('tag').textContent='Meuse · '+NIV(
   zones(KEYS.map(k=>{ const m=lotInfo(S.L,k); return {k,p:P[k].lot,label:`Appartement ${m.id}, côté ${COTE(k)}, ${stTxt[stOf(m)]}`,text:m.id,c:P[k].center}; })); marquerLots();
   info('Meuse · '+NIVL(S.L),'Quatre appartements de deux chambres avec terrasse. Sélectionnez un appartement pour ouvrir sa fiche.');
   lotsList(); if(useTop) prefetchLevel(S.L);
+  preparerRendu();
   if(S.lot) ardOpen(S.lot,true); }
 // ---- un appartement : plan et vue du dessus ----
 function vLot(){ showScene(false); const sh=$('sheet'); sh.style.display='block'; $('tag').textContent=''; $('hint').textContent=isTouch?'Touchez une pièce':'Cliquez sur une pièce';
   const m=lotInfo(S.L,S.lot), st=stOf(m), MIR=S.lot==='A2'||S.lot==='A3';
-  sh.innerHTML=`<div class="sh${MIR?' mir':''}"><button type="button" class="plan" id="planMini" aria-label="Agrandir le plan de l’appartement">${D.planSvg}<span class="cap">Plan de l’appartement</span></button><div class="cp"><img src="${LOTI(S.lot)}" alt="Appartement ${m.id} vu du dessus, pièces meublées" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'miss',style:'display:grid',textContent:'Vue indisponible'}))"><svg viewBox="0 0 896 504" preserveAspectRatio="xMidYMid slice">${ROOMS.map(r=>`<polygon class="z" style="stroke-width:2;stroke-linejoin:round" data-room="${r.id}" points="${pts((HAUT(S.lot)?COUPEH:COUPEB)[r.id])}"><title>${r.name}</title></polygon>`).join('')}</svg><span class="cap">Appartement ${m.id}</span><div class="mini2" aria-hidden="true"><img src="${IMG.top(S.L)}" alt=""><svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><polygon points="${pts((D.lotsTop?.[S.L]||D.lots[S.L])[S.lot].lot)}"/></svg></div></div></div>`;
+  sh.innerHTML=`<div class="sh${MIR?' mir':''}"><button type="button" class="plan" id="planMini" aria-label="Agrandir le plan de l’appartement">${D.planSvg}<span class="cap">Plan de l’appartement</span></button><div class="cp"><img src="${LOTI(S.lot)}" alt="Appartement ${m.id} vu du dessus, pièces meublées" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'miss',style:'display:grid',textContent:'Vue indisponible'}))"><svg viewBox="0 0 896 504" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lumiere" x2="0.35" y2="1"><stop stop-color="#fff8dc" stop-opacity=".16"/><stop offset="1" stop-color="#ffce78" stop-opacity=".36"/></linearGradient></defs>${ROOMS.map(r=>volumePiece(r,S.lot)).join('')}</svg><span class="cap">Appartement ${m.id}</span><div class="mini2" aria-hidden="true"><img src="${IMG.top(S.L)}" alt=""><svg viewBox="0 0 100 56.25" preserveAspectRatio="none"><polygon points="${pts((D.lotsTop?.[S.L]||D.lots[S.L])[S.lot].lot)}"/></svg></div></div></div>`;
   info('Appartement '+m.id,`Meuse, ${NIVL(S.L)}, côté ${COTE(S.lot)}.`,
     [[eur(prixOf(m)),'Prix indicatif hors frais'],[`<span class="st ${st}">${stTxt[st]}</span>`,'Statut'],[fr(HAB)+' m²','Surface habitable'],[String(DATA.chambres),'Chambres'],[TERRASSE,'Terrasse'],[NIV(S.L),'Étage']],
     `<div class="acts"><button type="button" class="bt plein" id="enterA">Visiter en 360°</button><button type="button" class="bt" id="bigPlan">Agrandir le plan</button></div>`);
@@ -204,11 +238,51 @@ const VARN={rue_bas:'rue-rez',rue_haut:'rue-etages',cour_bas:'jardin-rez',cour_h
 const nomVue=(room,vk)=>vk?`${room}-${VARN[vk]}`:room;
 const vueFixe=(L,lot,room)=>room==='terrasse'?TERR(L,lot):M+`pieces/${nomVue(room,viewKey(L,lot,room))}.webp`;
 const vignette=(L,lot,room)=>room==='terrasse'?M+`vignettes/terrasse-r${L}-a${LOTN[lot]}.webp`:M+`vignettes/${nomVue(room,viewKey(L,lot,room))}.webp`;
+function urlsPano(L,lot,id){
+  const base=M+'panoramas/'+nomVue(id,viewKey(L,lot,id));
+  return {low:base+'-leger.jpg',src:base+'.jpg'};
+}
+let lotEnCours='',generation=0;
+function suspendrePrechargement(){ generation++; lotEnCours=''; }
+function preparerRendu(){
+  if(moteur) return;
+  const initialiser=()=>{
+    if(!moteur && (S.v==='niveau'||S.v==='lot')) moteur=creerMoteur();
+  };
+  if(window.requestIdleCallback) requestIdleCallback(initialiser);
+  else setTimeout(initialiser,350);
+}
+async function preparerVisite(L,lot){
+  const cle=L+'-'+lot;
+  if(lotEnCours===cle) return;
+  lotEnCours=cle;
+  const numero=++generation;
+  const ids=Object.keys(VIEWS);
+  if(S.v!=='piece'||S.room==='sejour') await chargerImage(urlsPano(L,lot,'sejour').low,'high',legeres);
+  if(numero!==generation) return;
+  if(S.v!=='piece') preparerRendu();
+  // Une seule file de fond. La pièce demandée passe directement devant elle.
+  if(LEGER) return;
+  const suite=ids.filter(id=>PANO[id]&&id!=='terrasse');
+  const file=[...ids.map(id=>vignette(L,lot,id)),
+    ...suite.flatMap(id=>[urlsPano(L,lot,id).low,vueFixe(L,lot,id)])];
+  for(const src of file){
+    if(numero!==generation) return;
+    await chargerImage(src,'low',src.endsWith('.jpg')?legeres:images);
+  }
+}
 function vPiece(){ showScene(false); const r=ROOMS.find(q=>q.id===S.room), el=$('room'); el.style.display='block'; $('tag').textContent=''; $('hint').textContent='';
-  const L=S.L??2, lot=S.lot??'A1', m=lotInfo(L,lot), mir=lot==='A2'||lot==='A3', terr=r.id==='terrasse', fixe=vueFixe(L,lot,r.id), depart=S.frame||(terr?fixe:'');
-  el.innerHTML=`<div class="rm"><div class="ph"><img ${depart?`src="${depart}"`:''} alt="${terr?`Vue depuis la terrasse de l’appartement ${m.id}, côté ${COTE(lot)}`:r.name}"></div><button type="button" class="mini" id="planPiece" aria-label="Agrandir le plan de l’appartement">${D.planSvg}</button></div>`;
+  const L=S.L??2, lot=S.lot??'A1', m=lotInfo(L,lot), mir=lot==='A2'||lot==='A3', terr=r.id==='terrasse', fixe=vueFixe(L,lot,r.id), depart=S.frame||fixe;
+  el.innerHTML=`<div class="rm"><div class="ph"><img alt="${terr?`Vue depuis la terrasse de l’appartement ${m.id}, côté ${COTE(lot)}`:r.name}"></div><button type="button" class="mini" id="planPiece" aria-label="Agrandir le plan de l’appartement">${D.planSvg}</button></div>`;
   const ph=el.querySelector('.ph'), img=ph.querySelector('img');
-  img.onerror=()=>{ if(img.getAttribute('src')) img.replaceWith(Object.assign(document.createElement('div'),{className:'miss',style:'display:grid',textContent:'Vue indisponible'})); };
+  const miniature=vignette(L,lot,r.id);
+  const fond=DATA.apercus[miniature.split('/').pop()];
+  const photo=images.get(depart)?.image;
+  img.src=(S.frame||photo?.naturalWidth) ? depart : fond;
+  if(img.src===fond) chargerImage(depart,'high').then(image=>{
+    if(image && img.isConnected) img.src=image.src;
+  });
+  img.onerror=()=>{ img.onerror=null; img.src=fond; };
   $('planPiece').onclick=()=>ouvrirPlan(mir,lot);
   el.querySelectorAll('.mini .room').forEach(e=>e.classList.toggle('on',e.dataset.room===r.id)); if(HAUT(lot)) orientPlan(el.querySelector('.mini svg'),lot);
   if((S.frame&&mir)||(!S.frame&&mir&&!terr)) img.style.transform='scaleX(-1)';
@@ -219,22 +293,43 @@ function vPiece(){ showScene(false); const r=ROOMS.find(q=>q.id===S.room), el=$(
     };
   const pz=PANO[r.id]&&!terr?{...PANO[r.id],...initial[r.id]}:null;
   if(r.id==='hall'&&pz)pz.spots=pz.spots.map(s=>s.to==='degagement'?{...s,lon:-112,lat:-27,label:'Vers le dégagement'}:{...s,lon:(s.lon+620)%360-180});
-  let is360=false; freeVids(); if(r.id==='sejour'&&CL[RENT(lot)]&&!REDUIT) setTimeout(()=>{ if(S.v==='piece') load(RENT(lot)); },1500);
-  const montrerFixe=()=>{ if(!img.isConnected) return; if(!img.getAttribute('src')){ img.src=fixe; if(mir) img.style.transform='scaleX(-1)'; } img.style.opacity='1'; };
+  freeVids();
+  if(curPano) curPano.stop();
+  if(r.id==='sejour'&&CL[RENT(lot)]&&!REDUIT&&!LEGER) setTimeout(()=>{ if(ph.isConnected&&S.v==='piece') load(RENT(lot)); },1500);
+  const details=is360=>info(`${r.name}<small>${is360?'360°':terr?'Vue côté '+COTE(lot):'Vue fixe'}</small>`,
+    terr?`${fr(AREA[r.id])} m². Vue depuis la terrasse de l’appartement ${m.id}, ${AUNIV(L)}, côté ${COTE(lot)}.`:`${fr(AREA[r.id])} m². ${is360?'Faites glisser pour regarder autour de vous.':'Vue à hauteur d’œil.'}`,roomFacts(r.id),roomEquip(r.id));
+  details(!!pz);
   if(pz){ const svg=el.querySelector('.mini svg');
     if(mir&&svg) el.querySelector('.mini').classList.add('mirror');
-    const nom=nomVue(r.id,viewKey(L,lot,r.id)), pzs={...pz,src:M+`panoramas/${nom}.jpg`,low:M+`panoramas/${nom}-leger.jpg`};
-    const v=panoView(ph,{...pzs,mirror:mir,onView:svg?povMarker(svg,pz.eye):null},s=>{ if(s.to==='lot') go({v:'lot',L:S.L,lot:S.lot}); else openRoom(s.to); });
-    if(v){ is360=true; if(!S.frame) img.style.opacity='0';
-      img.style.position='absolute'; img.style.inset='0'; img.style.width='100%'; img.style.height='100%'; img.style.objectFit='cover'; img.style.zIndex='0';
-      v.onFirst=()=>setTimeout(()=>{ if(img.isConnected) img.remove(); },1000); v.onFail=montrerFixe; S.frame=null; }
-    else montrerFixe(); }
-  info(`${r.name}<small>${is360?'360°':terr?'Vue côté '+COTE(lot):'Vue fixe'}</small>`,
-    terr?`${fr(AREA[r.id])} m². Vue depuis la terrasse de l’appartement ${m.id}, ${AUNIV(L)}, côté ${COTE(lot)}.`:`${fr(AREA[r.id])} m². ${is360?'Faites glisser pour regarder autour de vous.':'Vue à hauteur d’œil.'}`,roomFacts(r.id),roomEquip(r.id)); }
+    const pzs={...pz,...urlsPano(L,lot,r.id)};
+    const etat=S;
+    S.frame=null;
+    const demarrer=()=>{
+      if(S!==etat || !ph.isConnected) return;
+      const v=panoView(ph,{...pzs,mirror:mir,onView:svg?povMarker(svg,pz.eye):null},s=>{ if(s.to==='lot') go({v:'lot',L:S.L,lot:S.lot}); else openRoom(s.to); });
+      if(!v) details(false);
+    };
+    if(moteur) demarrer();
+    else {
+      chargerImage(pzs.low,'high',legeres);
+      requestAnimationFrame(()=>setTimeout(demarrer,0));
+    }
+  }
+  preparerVisite(L,lot);
+}
 let railFerme=false;
 function rail(){ const el=$('rail'), on=S.v==='piece'; el.hidden=!on; document.body.classList.toggle('rail-ferme',on&&railFerme); if(!on){ el.innerHTML=''; return; }
   const L=S.L??2, lot=S.lot??'A1', mir=lot==='A2'||lot==='A3';
   el.classList.toggle('ferme',railFerme);
+  const cle=L+'-'+lot+'-'+railFerme;
+  if(el.firstChild && el.dataset.cle===cle){
+    el.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    const actif=el.querySelector('[data-room="'+S.room+'"]');
+    actif.setAttribute('aria-current','true');
+    if(!railFerme) actif.scrollIntoView({block:'nearest',inline:'center'});
+    return;
+  }
+  el.dataset.cle=cle;
   el.innerHTML=`<button type="button" class="rail-pli" id="railPli" aria-expanded="${!railFerme}" aria-controls="railListe"><span>Pièces</span></button><div class="rail-corps" id="railListe"${railFerme?' hidden':''}><button type="button" class="rail-pas" data-step="-1" aria-label="Pièce précédente">‹</button><div class="rail-liste" role="group" aria-label="Pièces de l’appartement">`+
     Object.keys(VIEWS).map(k=>{ const q=ROOMS.find(x=>x.id===k); return `<button type="button" data-room="${k}"${k===S.room?' aria-current="true"':''}><img src="${vignette(L,lot,k)}" alt="" width="320" height="180" loading="lazy"${mir&&k!=='terrasse'?' class="mir"':''}><span>${q.name}</span></button>`; }).join('')+
     `</div><button type="button" class="rail-pas" data-step="1" aria-label="Pièce suivante">›</button></div>`;
@@ -242,10 +337,18 @@ function rail(){ const el=$('rail'), on=S.v==='piece'; el.hidden=!on; document.b
 function stepRoom(d){ const v=Object.keys(VIEWS), i=v.indexOf(S.room); go({v:'piece',L:S.L,lot:S.lot,room:v[(i+d+v.length)%v.length]}); }
 // ---- vue à 360° ----
 const PANO=D.panos||{};
-let curPano=null;
-function panoView(host,cfg,onSpot){ if(curPano) curPano.stop(); const box=document.createElement('div'); box.className='pano'; box.style.opacity=0; box.style.transition='opacity .3s'; box.style.zIndex='1'; const cv=document.createElement('canvas'); box.appendChild(cv); host.insertBefore(box,host.firstChild);
-  let gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false}); if(!gl){ freeVids(); gl=cv.getContext('webgl',{antialias:false}); } if(!gl){ box.remove(); return null; }
-  cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); if(!live||!cv.isConnected) return; const r=S.room; setTimeout(()=>{ if(cv.isConnected&&S.v==='piece'&&S.room===r) go({...S},true); },300); },{once:true});
+let curPano=null, moteur=null;
+// Conserver le contexte et les shaders pendant les changements de pièce.
+function creerMoteur(){
+  const cv=document.createElement('canvas');
+  const gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});
+  if(!gl) return null;
+  cv.addEventListener('webglcontextlost',e=>{
+    e.preventDefault();
+    if(moteur?.cv!==cv) return;
+    moteur=null;
+    if(cv.isConnected&&S.v==='piece') go({...S},true);
+  });
   const der=gl.getExtension("OES_standard_derivatives");
   const vs='attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }';
   const fs=(der?'#extension GL_OES_standard_derivatives : enable\n':'')+'precision highp float; uniform sampler2D t; uniform vec2 res,px; uniform float yw,pt,tf,mr,of;\n'+
@@ -262,14 +365,26 @@ function panoView(host,cfg,onSpot){ if(curPano) curPano.stop(); const box=docume
    ' rgb=clamp(rgb,0.,1.)*vec3(1.05,.96,.84); gl_FragColor=vec4(clamp(rgb,0.,1.),1.); }';
   const sh=(ty,src)=>{ const o=gl.createShader(ty); gl.shaderSource(o,src); gl.compileShader(o); return o; };
   const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr);
-  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ box.remove(); return null; } gl.useProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ return null; } gl.useProgram(pr);
   const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const lp=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  return {cv,gl,der,pr};
+}
+function panoView(host,cfg,onSpot){
+  if(curPano) curPano.stop();
+  moteur=moteur||creerMoteur();
+  if(!moteur) return null;
+  const {cv,gl,der,pr}=moteur;
+  const box=document.createElement('div');
+  box.className='pano';
+  box.style.cssText='opacity:0;transition:opacity .14s;z-index:1';
+  box.appendChild(cv);
+  host.insertBefore(box,host.firstChild);
   const U=n=>gl.getUniformLocation(pr,n); let tex=gl.createTexture(); let has=false;
   const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE), big=maxTex>=4096;
   let quality=0;
   const put=img=>{
-    if(!live||!img||img.width<=quality||img.width>maxTex||gl.isContextLost())return;
+    if(!live||!img||img.naturalWidth<=quality||img.naturalWidth>maxTex||gl.isContextLost())return;
     const pot=(n)=>(n&(n-1))===0, tiles=pot(img.width)&&pot(img.height);
     const next=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,next);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
@@ -284,15 +399,21 @@ function panoView(host,cfg,onSpot){ if(curPano) curPano.stop(); const box=docume
     quality=img.width; has=true; dirty=true;
     if(tip.textContent.startsWith('Chargement')||tip.textContent.startsWith('Vue 360'))tip.style.opacity=0;
   };
-  const ld=src=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
+
   const MR=cfg.mirror?-1:1, st={yaw:(cfg.yaw||0)*MR,pitch:cfg.pitch||0,fov:Math.max(46,Math.min(71,Math.atan(1.13*box.clientHeight/Math.max(1,box.clientWidth))*360/Math.PI))}; let dirty=true, raf=0, live=true, vy=0, vp=0;
   const R=Math.PI/180;
   const clampP=()=>{ const m=90-st.fov/2, lo=-62+st.fov/2; st.pitch=Math.max(lo,Math.min(m,st.pitch)); };
   const wrap=()=>{ st.yaw=((st.yaw+540)%360)-180; };
   setTimeout(()=>{ if(live&&!has){ tip.textContent='Chargement de la vue 360°…'; tip.style.opacity=1; } },1500);
   setTimeout(()=>{ if(live&&!has){ tip.textContent='Vue 360° indisponible. Voici une vue fixe.'; api.onFail&&api.onFail(); } },12000);
-  ld(cfg.low).then(put);
-  if(big) ld(cfg.src).then(put);
+  chargerImage(cfg.low,'high',legeres).then(img=>{
+    if(!live) return;
+    put(img);
+    // Laisser le navigateur présenter la texture légère avant de transférer la HD.
+    if(big) requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(live) chargerImage(cfg.src,'high',hautes).then(put);
+    }));
+  });
   const spots=(cfg.spots||[]).map(s=>{ const e=document.createElement('button'); e.type='button'; e.className='hs'; e.textContent=s.label; e.onclick=ev=>{ ev.stopPropagation(); onSpot&&onSpot(s); }; box.appendChild(e); return [s,e]; });
   const tip=document.createElement('div'); tip.className='tip'; tip.textContent='Glissez pour regarder autour de vous'; box.appendChild(tip); setTimeout(()=>tip.style.opacity=0,3500);
   const tools=document.createElement('div'); tools.className='tools'; tools.innerHTML='<button type="button" data-z="-1" aria-label="Zoomer">+</button><button type="button" data-z="1" aria-label="Dézoomer">−</button><button data-f aria-label="Plein écran"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>'; box.appendChild(tools);
@@ -319,7 +440,7 @@ function panoView(host,cfg,onSpot){ if(curPano) curPano.stop(); const box=docume
         const bw=box.clientWidth, ew=e.offsetWidth||0, ex=(sx+1)/2*bw; e.style.left=Math.min(Math.max(ex,ew/2+8),Math.max(ew/2+8,bw-ew/2-8))+'px'; e.style.top=((1-sy)/2*100)+'%'; }
       pov&&pov({yaw:st.yaw*MR,fov:Math.atan(tf*asp)*360/Math.PI}); dirty=false; if(!api.drawn){ api.drawn=true; api.onFirst&&api.onFirst(); box.style.opacity=1; } }
     raf=requestAnimationFrame(frame); }
-  function stop(){ live=false; cancelAnimationFrame(raf); const x=gl.getExtension('WEBGL_lose_context'); x&&x.loseContext(); if(curPano===api) curPano=null; }
+  function stop(){ live=false; cancelAnimationFrame(raf); gl.deleteTexture(tex); if(curPano===api) curPano=null; }
   const api={stop,state:st,init:{...st},room:S.room,get quality(){return quality},look(y,p,f){ st.yaw=y; st.pitch=p; if(f) st.fov=f; clampP(); dirty=true; }}; curPano=api; window.__pano=api; frame(); return api; }
 function povMarker(svg,eye){ const NS='http://www.w3.org/2000/svg', X=70+eye[0]*62, Y=40+(7.3-eye[1])*62; const g=document.createElementNS(NS,'g'); g.innerHTML=`<path class="pov"/><circle class="povdot" cx="${X}" cy="${Y}" r="9"/>`; svg.appendChild(g);
   return st=>{ if(!isFinite(st.fov)||!isFinite(st.yaw)) return; const a=(st.fov/2)*Math.PI/180, y=st.yaw*Math.PI/180, L=95, p=t=>[X+Math.sin(y+t)*L, Y-Math.cos(y+t)*L]; const A1=p(-a), B=p(a);
@@ -345,9 +466,9 @@ function freeVids(keep){ for(const id in vids){ if(keep&&keep.includes(id)) cont
   if(blobs[id]&&String(blobs[id]).startsWith('blob:')){ const u=CL[id], others=Object.keys(blobs).some(k=>k!==id&&blobs[k]===blobs[id]&&(keep||[]).includes(k)); if(!others){ URL.revokeObjectURL(blobs[id]); if(window.__vc) delete __vc[u]; } } delete blobs[id]; delete loading[id]; } }
 // Les films se chargent une fois le choix fait : étage survolé, appartement dont la fiche est ouverte, entrée de l'appartement affiché.
 const LEGER=!!(navigator.connection&&navigator.connection.saveData);
-function prefetch(){ if(REDUIT) return; const ids=[ENT(S.lot)]; if(!LEGER){ ids.push(RENT(S.lot)); if(S.lot) ids.push('r_lot'+LOTN[S.lot]); } for(const id of ids) if(CL[id]) load(id); }
+function prefetch(){ preparerVisite(S.L,S.lot); if(!REDUIT&&CL[ENT(S.lot)]) load(ENT(S.lot)); }
 function prefetchLevel(L){ if(REDUIT||LEGER) return; setTimeout(()=>{ if(S.v==='niveau'&&S.L===L&&CL['r_etage'+L]) load('r_etage'+L); },1500); }
-function prefetchLot(k){ pre(LOTI(k)); if(!REDUIT&&CL['lot'+LOTN[k]]) load('lot'+LOTN[k]); }
+function prefetchLot(k){ preparerVisite(S.L,k); pre(LOTI(k)); if(!REDUIT&&CL['lot'+LOTN[k]]) load('lot'+LOTN[k]); }
 function ovl(k){ let o=$('ov'+k); if(!o){ o=document.createElement('img'); o.id='ov'+k; o.className='layer'; o.alt=''; o.style.cssText='opacity:0;display:none;pointer-events:none'; } $('vids').appendChild(o); return o; }
 function hideOvl(){ for(const k of ['a','b']){ const o=$('ov'+k); if(o){ o.style.display='none'; o.style.opacity=0; } } }
 async function playClip(id,t,deadline,flip,a,b){ if(!CL[id]||REDUIT) return false; $('load').textContent='Chargement de la vidéo…';
@@ -390,6 +511,8 @@ function skip(){}
 async function go(n,fromHash){
   const t=++tok; stopAnims(); skip(false); const p=S; S=n;
   { const h=hashOf(n); if(location.hash!=='#'+h) history.replaceState(null,'','#'+h); dire('etat',{hash:h,v:n.v,L:n.L,lot:n.lot?LOTN[n.lot]:undefined}); }
+  if(!['lot','piece'].includes(n.v)) suspendrePrechargement();
+  if(n.v==='lot') preparerVisite(n.L,n.lot);
   setV(n.v); ZOOM=zoomT(); levels(); crumbs();
   const base=$('base'), fade=$('fade'), lift=$('lift'); lift.style.display='none'; fade.style.opacity=0; base.style.transform=''; if(!n.frame) setTimeout(()=>{ if(S===n&&n.v!=='piece'){ $('hold').style.display='none'; { const hx=$('holdx'); if(hx) hx.style.display='none'; } } },6000);
   const MIRp=p.lot==='A2'||p.lot==='A3';
@@ -432,7 +555,13 @@ async function go(n,fromHash){
       if(HAUT(n.lot)&&CL.rot){ await playClip('rot',t,Date.now()+2500,false,[st,0],[VUES.topr,0]); if(t!==tok) return; st=VUES.topr; setImg(base,st); await decBase(base); }
       await playClip('lot'+LOTN[n.lot],t,Date.now()+2500,false,[st,0],[LOTI(n.lot),MIRl]); if(t!==tok) return; const MIRn=n.lot==='A2'||n.lot==='A3'; await hold(LOTI(n.lot),MIRn); vLot(); stopAnims(); release($('sheet').querySelector('.cp>img')); return; }
     vLot(); await anim($('sheet'),[{opacity:0},{opacity:1}],{duration:300}); return; }
-  if(n.v==='piece'){ const fr=n.frame; vPiece(); if(fr) release($('room').querySelector('.ph img')); else { $('hold').style.display='none'; { const hx=$('holdx'); if(hx) hx.style.display='none'; } await anim($('room'),[{opacity:0},{opacity:1}],{duration:300}); } return; }
+  if(n.v==='piece'){
+    const fr=n.frame;
+    vPiece();
+    if(fr) release($('room').querySelector('.ph img'));
+    else $('hold').style.display=$('holdx').style.display='none';
+    return;
+  }
 }
 // ---- adresses ----
 const hashOf=n=>n.v==='res'?'vue-aerienne':n.v==='bloc'?'bloc-a':n.v==='niveau'?'niveau-'+n.L:n.v==='lot'?`lot-${n.L}-${LOTN[n.lot]}`:n.v==='piece'?`piece-${n.L}-${LOTN[n.lot]}-${n.room}`:'bloc-a';
@@ -513,6 +642,6 @@ function demarrer(n){ pretDit=false;
 addEventListener('message',e=>{ if(e.origin!==location.origin||!e.data||e.data.source!=='ardentia-page') return; const d=e.data;
   if(d.type==='aller'){ const n=parse(d.hash); if(d.force||S.v==='none'||S.v==='veille'||hashOf(n)!==hashOf(S)) demarrer(n); else pret(); }
   else if(d.type==='chauffer'){ pre(IMG.res); pre(VUES.bloc); }
-  else if(d.type==='veille'){ ++tok; stopAnims(); if(curPano) curPano.stop(); freeVids(); try{ if($('pdlg').open) $('pdlg').close(); }catch(err){} $('room').innerHTML=''; $('rail').hidden=true; S={v:'veille'}; } });
+  else if(d.type==='veille'){ suspendrePrechargement(); ++tok; stopAnims(); if(curPano) curPano.stop(); moteur=null; freeVids(); try{ if($('pdlg').open) $('pdlg').close(); }catch(err){} $('room').innerHTML=''; $('rail').hidden=true; S={v:'veille'}; } });
 if(location.hash.length>1) demarrer(parse(location.hash)); else dire('charge');
 })();

@@ -51,7 +51,7 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
         width="1280"
         height="720"
         role="img"
-        aria-label="La résidence Ardentia vue du ciel au coucher du soleil : Meuse, Ourthe et Vesdre autour du jardin."
+        aria-label="La résidence Ardentia vue du ciel, sur fond blanc : Meuse, Ourthe et Vesdre autour du jardin."
       ></canvas>
       <noscript>
         <img
@@ -59,7 +59,7 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
           src={image('g', 0)}
           width="1280"
           height="720"
-          alt="La résidence Ardentia vue du ciel au coucher du soleil : Meuse, Ourthe et Vesdre autour du jardin."
+          alt="La résidence Ardentia vue du ciel, sur fond blanc : Meuse, Ourthe et Vesdre autour du jardin."
         />
       </noscript>
       <div class="reperes" data-reperes>
@@ -135,7 +135,7 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: #1b1915;
+    background: #fff;
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
@@ -179,7 +179,10 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     padding-bottom: 34px;
     transform: translate(-50%, -100%);
     text-align: center;
-    text-shadow: 0 1px 8px rgb(0 0 0 / 0.65);
+    color: var(--encre);
+    text-shadow:
+      0 0 6px #fff,
+      0 0 12px #fff;
     white-space: nowrap;
     transition: opacity 0.3s;
   }
@@ -194,7 +197,7 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     font-size: clamp(10px, 0.85vw, 12px);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #ece7db;
+    color: #5a5348;
   }
   /* Tige fine et point d'ancrage sur le toit */
   .rep i {
@@ -203,7 +206,7 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     bottom: 0;
     width: 1px;
     height: 28px;
-    background: rgb(247 242 231 / 0.75);
+    background: rgb(27 24 19 / 0.6);
   }
   .rep i::after {
     content: '';
@@ -213,7 +216,8 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--ivoire);
+    background: var(--encre);
+    box-shadow: 0 0 0 2px #fff;
     transform: translateX(-50%);
   }
   .rep--meuse {
@@ -223,8 +227,8 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
   .rep--meuse b {
     padding: 9px 18px;
     border-radius: 100px;
-    background: var(--ivoire);
-    color: var(--encre);
+    background: var(--encre);
+    color: var(--ivoire);
     font-weight: 300;
     text-shadow: none;
     transition: background 0.3s;
@@ -234,13 +238,30 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
   }
   .rep--meuse i::after {
     box-shadow:
-      0 0 0 6px #f4e8d550,
-      0 0 0 7px #fff6;
+      0 0 0 2px #fff,
+      0 0 0 7px rgb(27 24 19 / 0.18);
   }
   @media (hover: hover) {
     .rep--meuse:hover b {
-      background: #fff;
+      background: #3b352b;
     }
+  }
+  /* Près du haut de l'image, l'étiquette passe sous le point d'ancrage pour rester visible. */
+  .rep.bas {
+    padding-bottom: 0;
+    padding-top: 34px;
+    transform: translate(-50%, 0);
+  }
+  .rep.bas i {
+    top: 0;
+    bottom: auto;
+  }
+  .rep.bas i::after {
+    top: -3px;
+    bottom: auto;
+  }
+  .rep--meuse.bas {
+    padding: 36px 14px 8px;
   }
 
   .barre {
@@ -326,8 +347,18 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     .rep i {
       height: 20px;
     }
+    .rep.bas {
+      padding-top: 24px;
+    }
     .rep--meuse {
       padding: 6px 10px 26px;
+    }
+    .rep--meuse.bas {
+      padding: 26px 10px 6px;
+    }
+    /* Sur petit écran, Ourthe et Vesdre gardent seulement leur nom : moins d'étiquettes qui se touchent. */
+    .rep:not(.rep--meuse) small {
+      display: none;
     }
     .rep--meuse b {
       padding: 7px 14px;
@@ -343,6 +374,8 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
 </style>
 
 <script>
+  import REPERES from '../../data/ardentia-reperes.json';
+
   // Vue tournante : une suite d'images prises autour de la résidence, affichée selon l'angle choisi.
   const racine = document.querySelector<HTMLElement>('[data-tour]');
   const vue = racine?.querySelector<HTMLElement>('[data-vue]');
@@ -370,30 +403,21 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     let affichee = -1;
     let lance = false;
 
-    // ---- place des repères : même caméra que les prises de vue ----
-    // Centre de la résidence, rayon et hauteur du tour, angle de champ. Longueurs en mètres.
-    const CAM = { cx: 15, cz: -15, rayon: 90, haut: 76, cible: 2, champ: 34, depart: Math.atan2(0.759, -0.651) };
-    const TOITS: Record<string, [number, number, number]> = { A: [0, 13.6, 0], B: [20, 13.6, -32], C: [34, 13.6, -4] };
-    const projeter = (deg: number, [x, y, z]: [number, number, number]) => {
-      const a = CAM.depart + (deg * Math.PI) / 180;
-      const p = [CAM.cx + CAM.rayon * Math.cos(a), CAM.haut, CAM.cz + CAM.rayon * Math.sin(a)];
-      const f = [CAM.cx - p[0], CAM.cible - p[1], CAM.cz - p[2]];
-      const lf = Math.hypot(f[0], f[1], f[2]);
-      f[0] /= lf; f[1] /= lf; f[2] /= lf;
-      const d = [-f[2], 0, f[0]];
-      const ld = Math.hypot(d[0], d[2]);
-      d[0] /= ld; d[2] /= ld;
-      const h = [d[1] * f[2] - d[2] * f[1], d[2] * f[0] - d[0] * f[2], d[0] * f[1] - d[1] * f[0]];
-      const v = [x - p[0], y - p[1], z - p[2]];
-      const prof = v[0] * f[0] + v[1] * f[1] + v[2] * f[2];
-      const t = Math.tan((CAM.champ * Math.PI) / 360);
-      const u = ((v[0] * d[0] + v[2] * d[2]) / (prof * t * (16 / 9)) + 1) / 2;
-      const w = (1 - (v[0] * h[0] + v[1] * h[1] + v[2] * h[2]) / (prof * t)) / 2;
-      return { u, w, prof };
+    // ---- place des repères : position de chaque toit relevée image par image dans le tour ----
+    // u, w : position dans l'image (0 à 1) ; prof : distance à la caméra, pour l'ordre d'affichage.
+    const repere = (deg: number, k: string) => {
+      const n = REPERES.length;
+      const pos = deg / PAS;
+      const i0 = ((Math.floor(pos) % n) + n) % n;
+      const i1 = (i0 + 1) % n;
+      const t = pos - Math.floor(pos);
+      const a = REPERES[i0][k as 'A' | 'B' | 'C'];
+      const b = REPERES[i1][k as 'A' | 'B' | 'C'];
+      return { u: a[0] + (b[0] - a[0]) * t, w: a[1] + (b[1] - a[1]) * t, prof: a[2] + (b[2] - a[2]) * t };
     };
     const placer = () => {
       const ordre = reperes
-        .map((el) => ({ el, ...projeter(angle, TOITS[el.dataset.batiment ?? 'A']) }))
+        .map((el) => ({ el, ...repere(angle, el.dataset.batiment ?? 'A') }))
         .sort((a, b) => b.prof - a.prof);
       ordre.forEach(({ el, u, w }, rang) => {
         // Sur téléphone, l'image est recadrée au centre en 4:3 : les trois quarts du milieu.
@@ -401,8 +425,20 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
         el.hidden = x < 6 || x > 94;
         el.style.setProperty('--x', x.toFixed(2));
         el.style.setProperty('--y', (w * 100).toFixed(2));
+        el.classList.toggle('bas', !el.hidden && w * vue.clientHeight < el.offsetHeight + 6);
         el.style.zIndex = String(rang + 1);
       });
+      // Deux étiquettes qui se chevauchent : celle du bâtiment le plus proche passe sous son toit.
+      const vues = ordre.filter((o) => !o.el.hidden);
+      for (let i = 0; i < vues.length; i++) {
+        for (let j = i + 1; j < vues.length; j++) {
+          const a = vues[i].el.getBoundingClientRect();
+          const b = vues[j].el.getBoundingClientRect();
+          if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+            (vues[i].w > vues[j].w ? vues[i] : vues[j]).el.classList.add('bas');
+          }
+        }
+      }
     };
 
     // ---- images ----
@@ -420,19 +456,36 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
       }
       return -1;
     };
+    // Entre deux images voisines, la suivante apparaît en fondu selon l'angle exact : le tour glisse sans à-coups.
+    let dernier = '';
     const dessiner = () => {
-      const j = plusProche(indice(angle));
-      if (j < 0 || !dessin) return;
-      if (j !== affichee) {
+      if (!dessin) return;
+      const pos = angle / PAS;
+      const i0 = BOUCLE ? ((Math.floor(pos) % N) + N) % N : Math.min(N - 1, Math.max(0, Math.floor(pos)));
+      const i1 = BOUCLE ? (i0 + 1) % N : Math.min(N - 1, i0 + 1);
+      const a = images[i0], b = images[i1];
+      const t = pos - Math.floor(pos);
+      if (!a || !b) {
+        const j = plusProche(indice(angle));
+        if (j < 0) return;
+        const cle = 'p' + j;
+        if (cle === dernier) return;
         const im = images[j]!;
-        if (toile.width !== im.naturalWidth) {
-          toile.width = im.naturalWidth;
-          toile.height = im.naturalHeight;
-        }
+        if (toile.width !== im.naturalWidth) { toile.width = im.naturalWidth; toile.height = im.naturalHeight; }
+        dessin.globalAlpha = 1;
         dessin.drawImage(im, 0, 0);
-        affichee = j;
+        dernier = cle; affichee = j;
         vue.classList.add('prete');
+        return;
       }
+      const cle = i0 + ':' + i1 + ':' + Math.round(t * 32);
+      if (cle === dernier) return;
+      if (toile.width !== a.naturalWidth) { toile.width = a.naturalWidth; toile.height = a.naturalHeight; }
+      dessin.globalAlpha = 1;
+      dessin.drawImage(a, 0, 0);
+      if (t > 0.02) { dessin.globalAlpha = t; dessin.drawImage(b, 0, 0); dessin.globalAlpha = 1; }
+      dernier = cle; affichee = i0;
+      vue.classList.add('prete');
     };
     const charger = (i: number) => {
       if (demande.has(i)) return;
@@ -444,13 +497,14 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
         if (serie !== jeu) return;
         images[i] = im;
         affichee = -1;
+        dernier = '';
         dessiner();
       };
       im.src = adresse(i);
     };
     // Du plus espacé au plus serré : la vue tourne tout de suite, puis s'affine.
     const chargerTout = (fin: boolean) => {
-      const ecarts = fin ? [16, 8, 4, 2, 1] : [16, 8, 4];
+      const ecarts = fin ? [32, 16, 8, 4, 2, 1] : [32, 16, 8, 4];
       for (const e of ecarts) for (let i = 0; i < N; i += e) charger(i);
       if (!BOUCLE) charger(N - 1);
     };
@@ -464,8 +518,8 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
     const borner = (deg: number) => (BOUCLE ? ((deg % 360) + 360) % 360 : Math.min(MAX, Math.max(0, deg)));
     const NOMS: Record<string, string> = { A: 'Meuse', B: 'Ourthe', C: 'Vesdre' };
     const dire = (deg: number) => {
-      const proche = Object.keys(TOITS)
-        .map((k) => ({ k, prof: projeter(deg, TOITS[k]).prof }))
+      const proche = Object.keys(NOMS)
+        .map((k) => ({ k, prof: repere(deg, k).prof }))
         .sort((x, y) => x.prof - y.prof)[0].k;
       return `Vue à ${Math.round(deg) % 360} degrés, ${NOMS[proche]} au premier plan`;
     };
@@ -581,6 +635,7 @@ const image = (jeu: 'g' | 'p', i: number) => `${TOUR.dossier}${jeu}/${String(i).
       images = new Array(N);
       demande = new Set();
       affichee = -1;
+      dernier = '';
       if (lance) {
         charger(indice(angle));
         chargerTout(!leger);

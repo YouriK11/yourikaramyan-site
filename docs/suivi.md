@@ -264,3 +264,12 @@ Dossier : `public/herstal/` (`index.html`, `media/`, `visite/`). Public : agents
 - **À confirmer par Youri** : clip du hall filmé ou généré (marqué IA en attendant) ; grenier affiché 91,55 m² (somme des trois pièces, le cahier disait 91) ; accord de l'agence pour ses photos.
 - `src/pages/agences.astro` et `public/agences/` (autre page de Codex, non versionnée, cite l'agence deux fois) : ne pas publier sans l'accord de Youri.
 - Version de Codex gardée dans `captures/herstal-avant/page-codex/`. Comparaisons : `captures/herstal-apres/avant-apres-{390,768,1440}.png`.
+
+
+## Ardentia : tour 360° sur fond blanc et photo d'accueil (20/12/2026)
+
+La page `/ardentia/` est en ligne depuis le commit 13ea324 (travail de Codex, suivi de ses commits jusqu'à a5e7007). Ce commit ajoute deux changements demandés par Youri, préparés par Claude.
+- **Tour 360°** : refait sur fond blanc (« les trois immeubles et un fond blanc », tour plus fluide). 192 images (`public/ardentia/tour/g` en 1280 × 720, `p` en 720 × 540), pas de 1,875°, fondu entre images voisines. Étiquettes Meuse, Ourthe et Vesdre placées image par image depuis `src/data/ardentia-reperes.json`, texte foncé pour le fond blanc. Ancien tour photo : `C:\Users\youri\Projets\sauvegardes-ardentia\tour-photo-ancien.zip`.
+- **Photo d'accueil** : la photo de rue de la V5 au coucher du soleil (`public/ardentia/medias/rue-*`), qui est la première image du film drone. Le passage de l'accueil au vol n'a plus de faux raccord. Même cadrage : découpe du toit et point « Meuse · R+2 » inchangés. Ancienne photo de jour : `C:\Users\youri\Projets\sauvegardes-ardentia\accueil-photo-jour\`.
+- **Vérifié** sur la version de Codex avec ces deux changements : `astro check` sans erreur, `npm run build`, captures à 390, 1440 et 2560 px, tour complet, passage de l'accueil au vol.
+- Mise en ligne demandée par Youri le 20/12/2026 au soir (« publie »).

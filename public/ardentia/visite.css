@@ -54,7 +54,14 @@ video.layer{opacity:0}video.layer.on{opacity:1}
 #hotg g.st-sold .glow{opacity:0!important}
 #hotg g.st-sold .tag2{text-decoration:line-through;fill:#e2dfd6}
 #hotg .sold-mark{font:700 1.7px var(--texte);fill:#fff;letter-spacing:.25px;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:.35;pointer-events:none}
-#hotg g.ard-pick .edge{stroke:var(--ivoire)!important;stroke-width:.5!important;opacity:1}
+/* Survol et clavier : lit(k) pose .on sur le <g>. Ces règles viennent après les st-* pour ne pas être écrasées. */
+#hotg .edge{transition:opacity .35s,stroke .35s,stroke-width .35s,filter .35s}
+#hotg g.on .glow{opacity:.95}
+#hotg g.on:not(.st-sold) .edge{opacity:1;stroke:#efd19b;stroke-width:.4;filter:drop-shadow(0 0 .45px #ffd59a)}
+#hotg g.st-sold.on .edge{stroke:#e2dfd6}
+/* Appartement choisi : toujours plus marqué que le simple survol. */
+#hotg g.ard-pick .glow{opacity:1}
+#hotg g.ard-pick .edge,#hotg g.ard-pick.on .edge{opacity:1;stroke:var(--ivoire);stroke-width:.6;filter:drop-shadow(0 0 .6px #ffd59a)}
 #tag{position:absolute;left:12px;bottom:12px;font-size:12px;letter-spacing:.01em;color:#f1ece0;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
 #hint{position:absolute;left:12px;top:12px;font-size:13px;padding:7px 13px;border-radius:100px;background:rgba(17,16,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
 #hint:empty,#tag:empty,#load:empty{display:none}

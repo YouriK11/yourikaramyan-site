@@ -273,3 +273,12 @@ La page `/ardentia/` est en ligne depuis le commit 13ea324 (travail de Codex, su
 - **Photo d'accueil** : la photo de rue de la V5 au coucher du soleil (`public/ardentia/medias/rue-*`), qui est la première image du film drone. Le passage de l'accueil au vol n'a plus de faux raccord. Même cadrage : découpe du toit et point « Meuse · R+2 » inchangés. Ancienne photo de jour : `C:\Users\youri\Projets\sauvegardes-ardentia\accueil-photo-jour\`.
 - **Vérifié** sur la version de Codex avec ces deux changements : `astro check` sans erreur, `npm run build`, captures à 390, 1440 et 2560 px, tour complet, passage de l'accueil au vol.
 - Mise en ligne demandée par Youri le 20/12/2026 au soir (« publie »).
+
+## Ardentia : survol des appartements sur le plan vu du dessus (21/12/2026)
+
+Problème signalé par Youri : sur `/ardentia/visite`, à un étage de Meuse, le survol d'un appartement ne l'éclairait pas en doré. Le clic marchait.
+- **Cause** : les règles `#hotg g.st-dispo`, `st-res` et `st-sold` avaient la même force que la règle de survol `#hot g.on` et venaient après. Elles l'écrasaient.
+- **Corrigé dans `public/ardentia/visite.css` seulement** : un bloc placé après les règles `st-*`. Disponible ou réservé : contour doré #efd19b plus épais, ombre #ffd59a et lueur à 0,95. Vendu : le contour passe seulement à #e2dfd6, sans lueur. Appartement choisi (`ard-pick`) : contour ivoire plus épais et lueur pleine, plus marqué que le survol. Transition de 0,35 s comme avant.
+- **Remplacé** : une règle non enregistrée du 21/12 au matin (`#hotg g.st-dispo:is(:hover,…)`, contour jaune #ffcf40), qui aurait imposé son jaune sur les appartements disponibles.
+- **Vérifié en local** : à 1440 px, survol à la souris aux étages R+3 (disponibles et réservé) et Rez (vendus) ; clavier (Tab puis Entrée) ; à 390 px en tactile, toucher un appartement ouvre bien sa fiche, vendu compris. Captures dans `captures/ardentia-survol/`.
+- **Publié** le 21/12/2026 à la demande de Youri (« publie »), après sa vérification en local.
